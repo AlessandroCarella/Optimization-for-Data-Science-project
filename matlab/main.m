@@ -15,3 +15,18 @@ allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx f
 
 % Print the info of the file
 printFileData(allFilesInInstancesFolder(1).name, matrix, numNodes, numArcs);
+
+
+% Define additional variables for optimization
+Q = diag(ones(numArcs, 1)); % Example: identity matrix for Q
+q = zeros(numArcs, 1); % Example: zero vector for q
+b = zeros(numNodes, 1); % Example: zero vector for b
+u = ones(numArcs, 1) * 10000; % Example: upper bounds for x
+
+lambda = zeros(size(b)); % Dual variables
+mu = 0.1; % Smoothing parameter
+
+% Call optimization function
+[optimalFlow, optimalCost] = optimizeFlow(Q, q, matrix, b, u, lambda, mu);
+disp(['Optimal Flow: ', num2str(optimalFlow)]);
+disp(['Optimal Cost: ', num2str(optimalCost)]);
