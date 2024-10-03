@@ -1,0 +1,121 @@
+\documentclass[11pt]{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{ragged2e}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{ stmaryrd }
+\usepackage{subcaption}
+\usepackage{verbatim} % serve per commentare piu righe insieme
+%\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+%\usepackege{tikz}
+\usepackage{array}
+\linespread{1.05}
+\renewcommand{\arraystretch}{1.5}
+\usepackage{geometry}
+\geometry{
+a4paper,
+left=25mm,
+right=25mm,
+top=20mm,
+bottom=20mm,
+}
+
+\usepackage{amssymb}
+\usepackage{wasysym}
+\usepackage{amsmath}
+\usepackage{centernot}
+
+
+\title{Smooth}
+\author{e.neri12 }
+\date{10 11 2023}
+\newcommand\norm[1]{\lVert#1\rVert}
+\newcommand{\ps}[1]{\left\langle #1 \right\rangle}
+\newcommand{\eps}{\epsilon}
+\newcommand\LRA{\Rightarrow}
+\newcommand{\LLA}{\Longleftarrow}
+\newcommand{\nLongleftarrow}{\mathrlap{\;\;\;\not}\LLA}
+\newcommand{\nLongrightarrow}{\mathrlap{\;\;\,\not}\LRA}
+\newcommand{\numberset}{\mathbb}  %questi tre seguenti ti permettono di scrivere \R invece di tutto quello schifo lungo 10 km
+\newcommand{\N}{\numberset{N}}
+\newcommand{\R}{\numberset{R}}
+\newcommand{\Z}{\numberset{Z}}
+\newcommand{\ball}[2]{\mathcal{B}( \, {#1} \,,\, {#2} \, )}
+\newcommand{\ballp}[3]{\mathcal{B}_{#1}( \, {#2} \,,\, {#3} \, )}
+\newcommand{\indef}{\mathrlap{\succ}\prec}
+
+
+\newtheorem{teo}{Theorem}
+\newtheorem{definizione}{Definition}
+\newtheorem{oss}{Observation}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{es}{Example}
+\newtheorem{ex}{Exercise}
+\newtheorem{mydef}{Definition}[section]
+
+\begin{document}
+\include{localsettings.tex}
+\include{commondefs.tex}
+
+
+\begin{titlepage}
+
+\begin{figure}
+    \centering\includegraphics[scale=0.5]{marchio_unipi.png}
+    \vspace{1.0 cm}
+    \hrule
+    \vspace{3mm}
+\end{figure}
+
+\begin{center}
+    \Huge{\textbf{Optimization for Data Science}}\\
+    %\vspace{5mm}
+    \textit{\huge{Project 41}}\par
+\end{center}
+%\begin{center}
+    %\linespread{1.0}
+ %   \huge{\textbf{Data Mining 1 2023/2024 project report}}\\
+  %  \vspace{5mm}
+   % \textit{\LARGE{The Spotify Dataset}}\par
+%\end{center}
+
+%\begin{center}
+ %   Erica Neri \\
+  %  Ilaria Ritelli \\
+   % Virginia Marletta 
+% \end{center}
+
+\vspace{95mm}
+\begin{minipage}[t]{0.47\textwidth}
+	{\Large{Professor:}{\normalsize\vspace{3mm}
+	\bf\\ \Large{Antonio Frangioni}}} 
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}\raggedleft
+	%{\Large{Candidates:}{\normalsize\vspace{3mm} 
+ \textbf{ \Large{Alessandro Carella}} \\
+ (matricola)\\\vspace{4mm} \textbf{Erica Neri }\\(682010)
+\end{minipage}
+\vfill
+
+\begin{center}
+    \large November 2024
+\end{center}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\include{Description}
+\include{A1}
+%\include{A2}
+%\include{Conclusions}
+%\include{Bib}
+\end{document}
+
