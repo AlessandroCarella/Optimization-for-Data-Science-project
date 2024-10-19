@@ -64,6 +64,18 @@ function [bestResult, bestParams] = update_best_result(finalValue, bestResult, b
     end
 end
 
+function save_results_to_json (results)
+    % Save the results dictionary to a JSON file
+    fid = fopen("results.json", 'w');
+    if fid ~= -1
+        fwrite(fid, jsonencode(results), 'char');
+        fclose(fid);
+        fprintf('Saved results to %s\n', "results.json");
+    else
+        fprintf('Error saving results to %s\n', "results.json");
+    end
+end
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MAIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -112,14 +124,22 @@ for fileIndex = fileIndexValues
                 % Call the fast gradient method
                 [lambda_opt, history] = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
 
-                fprintf('Plotting the convergence of the Lagrangian.\n');
+                %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                %DECIDED NOT TO COMPILE THE PLOTS SINCE IT (PROBABLY) TAKES A LONG TIME AND, SINCE WE HAVE THE VALUES TO 
+                %RECREATE IT WE CAN JUST RUN THE PROGRAM ONCE MORE (ONLY WITH THE SPECIFIC PARAMETERS) AND SAVE THE PLOT  
+                
+                %fprintf('Plotting the convergence of the Lagrangian.\n');
                 % Save the convergence plot to a file
-                plotFilePath = plot_convergence_lagrangian(history, fileIndex, mu, epsilon, max_iter);
+                % plotFilePath = plot_convergence_lagrangian(history, fileIndex, mu, epsilon, max_iter);
+
+                plotFilePath = sprintf('plot_fileIndex%d_mu%.1e_epsilon%.1e_maxIter%d.png', fileIndex, mu, epsilon, max_iter)
+                %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
                 % Evaluate the result (e.g., using the final Lagrangian value)
                 finalValue = history(end);
                 
                 results = update_results(results, fileIndex, mu, epsilon, max_iter, finalValue, plotFilePath);
+                save_results_to_json (results)
 
                 % Update the best result if the current one is better
                 [bestResult, bestParams] = update_best_result(finalValue, bestResult, bestParams, fileIndex, mu, epsilon, max_iter);
