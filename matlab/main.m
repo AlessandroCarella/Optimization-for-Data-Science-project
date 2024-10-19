@@ -1,30 +1,28 @@
-function L = calculate_lipschitz_constant(E, Q, mu)
-    % Approximate the spectral norm of E using power iteration
-    spectral_norm_E = norm(E);
-    
-    % Calculate the maximum eigenvalue of Q + mu*I
-    max_eigenvalue_Q_mu = max(diag(Q)) + mu;
-    
-    % The Lipschitz constant L is the product of the spectral norm of E
-    % and the maximum eigenvalue of Q + mu*I
-    L = spectral_norm_E * max_eigenvalue_Q_mu;
-end
-
-% Function to save the Lipschitz constant
-function save_lipschitz_constant(L, filename)
-    save(filename, 'L', '-mat');
-end
-
-% Function to load the Lipschitz constant
-function L = load_lipschitz_constant(filename)
-    if isfile(filename)
-        data = load(filename, '-mat');
+function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder)
+    % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
+    % Derive the filename for saving/loading the Lipschitz constant
+    lipschitz_filename = fullfile(folderPath, [allFilesInInstancesFolder(fileIndex).name, '_lipschitz.mat']);
+    % Check if the Lipschitz constant file exists and load it, otherwise calculate and save it
+    if isfile(lipschitz_filename)
+        fprintf('Loading Lipschitz constant from file: %s\n', lipschitz_filename);
+        data = load(lipschitz_filename, '-mat');
         L = data.L;
     else
-        error('File does not exist: %s', filename);
+        fprintf('Calculating Lipschitz constant.\n');
+        % Approximate the spectral norm of E using power iteration
+        spectral_norm_E = norm(E);
+
+        % Calculate the maximum eigenvalue of Q + mu*I
+        max_eigenvalue_Q_mu = max(diag(Q)) + mu;
+        
+        % The Lipschitz constant L is the product of the spectral norm of E
+        % and the maximum eigenvalue of Q + mu*I
+        L = spectral_norm_E * max_eigenvalue_Q_mu;
+
+        fprintf('Saving Lipschitz constant to file: %s\n', lipschitz_filename);
+        save(lipschitz_filename, 'L', '-mat');
     end
 end
-
 folderPath = '../instances generation (fortran)'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
@@ -46,18 +44,7 @@ epsilon = 1e-6; % Stopping tolerance
 max_iter = 1000; % Maximum number of iterations
 
 % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
-% Derive the filename for saving/loading the Lipschitz constant
-lipschitz_filename = fullfile(folderPath, [allFilesInInstancesFolder(fileIndex).name, '_lipschitz.mat']);
-% Check if the Lipschitz constant file exists and load it, otherwise calculate and save it
-if isfile(lipschitz_filename)
-    fprintf('Loading Lipschitz constant from file: %s\n', lipschitz_filename);
-    L = load_lipschitz_constant(lipschitz_filename);
-else
-    fprintf('Calculating Lipschitz constant.\n');
-    L = calculate_lipschitz_constant(E, Q, mu);
-    fprintf('Saving Lipschitz constant to file: %s\n', lipschitz_filename);
-    save_lipschitz_constant(L, lipschitz_filename);
-end
+L = get_lipschitz_constant(folderPath, allFilesInInstancesFolder(fileIndex))
 
 % Step size
 t = 1/L; % Step size, where L is the Lipschitz constant
