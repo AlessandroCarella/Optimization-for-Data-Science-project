@@ -1,0 +1,11 @@
+nice
+
+for a in 4 8; do
+for b in 4 8 16; do
+for c in 100 500; do
+
+src/genrmf -out $a-$b-$c -a $a -b $b -c1 0 -c2 $c -cost 100 -dem 1000 -seed 3141592
+
+done
+done
+done
