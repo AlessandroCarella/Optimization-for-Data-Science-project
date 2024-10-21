@@ -23,14 +23,19 @@ function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInI
         save(lipschitz_filename, 'L', '-mat');
     end
 end
-folderPath = '../instances generation (fortran)'; 
+
+folderPath = '../instances generation/A gridGraph'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
 %Read the FIRST file (the 1 here), can change this index if you prefer
 fileIndex = 1;
 
+alpha = 100;
+p = 0.3;
+
 fprintf('Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
-[E, q, u, b, Q] = generate_data_from_file(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
+[Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
+
 
 fprintf('Converting E and Q to sparse matrices\n');
 E_sparse = sparse(E);
@@ -44,7 +49,7 @@ epsilon = 1e-6; % Stopping tolerance
 max_iter = 1000; % Maximum number of iterations
 
 % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
-L = get_lipschitz_constant(folderPath, allFilesInInstancesFolder(fileIndex))
+L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder);
 
 % Step size
 t = 1/L; % Step size, where L is the Lipschitz constant

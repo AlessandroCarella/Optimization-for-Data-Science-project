@@ -89,6 +89,9 @@ fileIndexValues = 1:length(allFilesInInstancesFolder); % Assuming you want to te
 muValues = [1e-3, 1e-2, 1e-1]; % Example values for mu
 epsilonValues = [1e-6, 1e-5, 1e-4]; % Example values for epsilon
 maxIterValues = [500, 1000, 2000]; % Example values for max_iter
+alphas = [100, 1000];
+ps = [0.3, 0.5];
+
 
 % Initialize a variable to store the best result
 bestResult = Inf;
@@ -102,48 +105,52 @@ for fileIndex = fileIndexValues
     for mu = muValues
         for epsilon = epsilonValues
             for max_iter = maxIterValues
-                fprintf('Testing with fileIndex=%d, mu=%.1e, epsilon=%.1e, max_iter=%d\n', ...
-                        fileIndex, mu, epsilon, max_iter);
+                for alpha = alphas
+                    for p = ps
+                        fprintf('Testing with fileIndex=%d, mu=%.1e, epsilon=%.1e, max_iter=%d\n', ...
+                                fileIndex, mu, epsilon, max_iter);
 
-                fprintf('Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
-                [E, q, u, b, Q] = generate_data_from_file(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
+                        fprintf('Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
+                        [Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
 
-                fprintf('Initializing lambda.\n');
-                lambda = zeros(size(b)); % Dual variable
-                
-                fprintf('Converting E and Q to sparse matrices\n');
-                E_sparse = sparse(E);
-                Q_sparse = sparse(Q);
+                        fprintf('Initializing lambda.\n');
+                        lambda = zeros(size(b)); % Dual variable
+                        
+                        fprintf('Converting E and Q to sparse matrices\n');
+                        E_sparse = sparse(E);
+                        Q_sparse = sparse(Q);
 
-                L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder);
+                        L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder);
 
-                % Step size
-                t = 1/L; % Step size, where L is the Lipschitz constant
+                        % Step size
+                        t = 1/L; % Step size, where L is the Lipschitz constant
 
-                fprintf('Starting fast gradient method.\n');
-                % Call the fast gradient method
-                [lambda_opt, history] = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
+                        fprintf('Starting fast gradient method.\n');
+                        % Call the fast gradient method
+                        [lambda_opt, history] = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
 
-                %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-                %DECIDED NOT TO COMPILE THE PLOTS SINCE IT (PROBABLY) TAKES A LONG TIME AND, SINCE WE HAVE THE VALUES TO 
-                %RECREATE IT WE CAN JUST RUN THE PROGRAM ONCE MORE (ONLY WITH THE SPECIFIC PARAMETERS) AND SAVE THE PLOT  
-                
-                %fprintf('Plotting the convergence of the Lagrangian.\n');
-                % Save the convergence plot to a file
-                % plotFilePath = plot_convergence_lagrangian(history, fileIndex, mu, epsilon, max_iter);
+                        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                        %DECIDED NOT TO COMPILE THE PLOTS SINCE IT (PROBABLY) TAKES A LONG TIME AND, SINCE WE HAVE THE VALUES TO 
+                        %RECREATE IT WE CAN JUST RUN THE PROGRAM ONCE MORE (ONLY WITH THE SPECIFIC PARAMETERS) AND SAVE THE PLOT  
+                        
+                        %fprintf('Plotting the convergence of the Lagrangian.\n');
+                        % Save the convergence plot to a file
+                        % plotFilePath = plot_convergence_lagrangian(history, fileIndex, mu, epsilon, max_iter);
 
-                plotFilePath = sprintf('plot_fileIndex%d_mu%.1e_epsilon%.1e_maxIter%d.png', fileIndex, mu, epsilon, max_iter)
-                %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                        plotFilePath = sprintf('plot_fileIndex%d_mu%.1e_epsilon%.1e_maxIter%d.png', fileIndex, mu, epsilon, max_iter)
+                        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-                % Evaluate the result (e.g., using the final Lagrangian value)
-                finalValue = history(end);
-                
-                results = update_results(results, fileIndex, mu, epsilon, max_iter, finalValue, plotFilePath);
-                save_results_to_json (results)
+                        % Evaluate the result (e.g., using the final Lagrangian value)
+                        finalValue = history(end);
+                        
+                        results = update_results(results, fileIndex, mu, epsilon, max_iter, finalValue, plotFilePath);
+                        save_results_to_json (results)
 
-                % Update the best result if the current one is better
-                [bestResult, bestParams] = update_best_result(finalValue, bestResult, bestParams, fileIndex, mu, epsilon, max_iter);
-            end
+                        % Update the best result if the current one is better
+                        [bestResult, bestParams] = update_best_result(finalValue, bestResult, bestParams, fileIndex, mu, epsilon, max_iter);
+                    end        
+                end
+            end    
         end
     end
 end
