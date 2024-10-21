@@ -29,7 +29,7 @@ function [lambda_opt, history] = fast_gradient_method(E, q, u, b, Q, mu, max_ite
         lambda = lambda_new;
         
         % Store the Lagrangian value
-        history(k) = lagrangian(x_star, b, lambda, Q, mu, u, q);
+        history(k) = lagrangian(E, x_star, b, lambda, Q, mu, u, q);
         
         % Stopping criterion
         if norm(grad_lambda) < epsilon
@@ -80,19 +80,32 @@ function grad_lambda = compute_gradient(E, x_star, b)
 end
 
 %%%%%%%%%%%%%%%%%%TO FIX%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-function L_mu = lagrangian(x_star, b, lambda, Q, mu, u, q)
+function L_mu = lagrangian(E, x_star, b, lambda, Q, mu, u, q)
     fprintf('Calculating Lagrangian function.\n');
-    % Calculate the Lagrangian value
-    L_mu = -lambda' * b; % This term is constant
-    
+
+    % Initialize the Lagrangian with the term -lambda' * b
+    L_mu = -lambda' * b;  % This is a scalar
+
+    % Loop through all the arcs to compute the Lagrangian components
     for i = 1:length(q)
+        % Case 1: When x_star(i) = 0 (no flow on this arc)
         if x_star(i) == 0
-            continue; % Skip zero terms
+            continue; % No contribution to the Lagrangian from this arc
+        
+        % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
         elseif x_star(i) == u(i)
+            % Lagrangian contribution at the upper bound
             L_mu = L_mu + (Q(i) + mu) * u(i)^2 + (q(i) + lambda(i)) * u(i);
+        
+        % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
         else
-            % Optimal case for 0 < x_star < u
-            L_mu = L_mu + (-(q(i) + lambda(i))^2) / (4 * (Q(i) + mu));
+            % Dual variable difference (correct calculation based on E matrix)
+            lambda_diff = lambda(find(E(:, i) == -1)) - lambda(find(E(:, i) == 1));
+            
+            % Lagrangian contribution for the optimal x_star within bounds
+            L_mu = L_mu + (-(q(i) + lambda_diff)^2) / (4 * (Q(i) + mu));
         end
     end
 end
+
+

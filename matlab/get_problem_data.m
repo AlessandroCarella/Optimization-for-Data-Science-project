@@ -65,6 +65,9 @@ function [Q, q, E, u, b] = get_problem_data(file_name, alpha, p)
     
     fclose(fid); % Close the file after reading
 
+    % Ensure b is a column vector nX1 instead of 1Xn
+    b = b(:);
+    
     E = build_incidence_matrix(from_, to_, nodes_number, arcs_number);
     Q = generate_Q (alpha, u, q, arcs_number, p);
 end
