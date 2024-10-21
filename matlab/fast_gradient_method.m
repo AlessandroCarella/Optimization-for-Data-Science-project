@@ -6,7 +6,7 @@ function [lambda_opt, history] = fast_gradient_method(E, q, u, b, Q, mu, max_ite
     v = lambda; % Auxiliary variable
     
     history = zeros(max_iter, 1); % Store Lagrangian values for each iteration
-    
+
     % Start iterations
     for k = 1:max_iter
         fprintf('Iteration %d\n', k);
@@ -14,7 +14,7 @@ function [lambda_opt, history] = fast_gradient_method(E, q, u, b, Q, mu, max_ite
         y = (1 - theta) * lambda + theta * v;
         
         % b) Solve primal subproblem
-        x_star = solve_primal_subproblem(E, q, u, y, Q, mu);
+        x_star = solve_primal_subproblem(q, u, y, Q, mu, E);
         
         % c) Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
@@ -29,7 +29,7 @@ function [lambda_opt, history] = fast_gradient_method(E, q, u, b, Q, mu, max_ite
         lambda = lambda_new;
         
         % Store the Lagrangian value
-        history(k) = lagrangian(E, x_star, b, lambda, Q, mu, u, q);
+        history(k) = lagrangian(x_star, b, lambda, Q, mu, u, q);
         
         % Stopping criterion
         if norm(grad_lambda) < epsilon
@@ -45,20 +45,32 @@ function [lambda_opt, history] = fast_gradient_method(E, q, u, b, Q, mu, max_ite
     fprintf('Fast gradient method completed.\n');
 end
 
-function x_star = solve_primal_subproblem(E, q, u, lambda, Q, mu)
+function x_star = solve_primal_subproblem(q, u, lambda, Q, mu, E)
     fprintf('Solving primal subproblem.\n');
     % Initialize x_star
     x_star = zeros(size(q));
-    
-    % Loop through all variables to compute optimal x_star
+
+    % Loop through all flow variables (arcs) to compute optimal x_star
     for i = 1:length(q)
+        % Find the nodes associated with arc i using the incidence matrix E
+        % node_start = node where the arc leaves (E(node_start, i) = -1)
+        % node_end = node where the arc enters (E(node_end, i) = 1)
+        node_start = find(E(:, i) == -1);  % Outgoing node
+        node_end = find(E(:, i) == 1);     % Incoming node
+        
+        % Compute the dual variable difference (lambda_i - lambda_j)
+        lambda_diff = lambda(node_start) - lambda(node_end);
+        
         % Compute the unconstrained stationary point
-        k = q(i) + lambda(i);
+        k = q(i) + lambda_diff;
         x_ij = -k / (2 * (Q(i) + mu));
         
-        % Project onto the feasible set
+        % Project onto the feasible set (0 <= x_ij <= u_ij)
         x_star(i) = max(0, min(u(i), x_ij));
     end
+    
+    % Ensure x_star is a column vector nX1 instead of 1Xn
+    x_star = x_star(:);
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)
@@ -67,8 +79,9 @@ function grad_lambda = compute_gradient(E, x_star, b)
     grad_lambda = E * x_star - b;
 end
 
-function L_mu = lagrangian(E, x_star, b, lambda, Q, mu, u, q)
-    fprintf('Calculating Lagrangian value.\n');
+%%%%%%%%%%%%%%%%%%TO FIX%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+function L_mu = lagrangian(x_star, b, lambda, Q, mu, u, q)
+    fprintf('Calculating Lagrangian function.\n');
     % Calculate the Lagrangian value
     L_mu = -lambda' * b; % This term is constant
     
