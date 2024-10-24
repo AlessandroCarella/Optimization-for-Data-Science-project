@@ -1,7 +1,8 @@
 function [lambda_opt] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t)
     fprintf('Initializing fast gradient method.\n');
     % Initialization
-    lambda = zeros(size(q)); % Dual variable, match size with q
+    lambda = zeros(size(b)); % Dual variable, match size with q
+    lambda = lambda(:);
     theta = 1; % Initial theta
     v = lambda; % Auxiliary variable
 
@@ -10,17 +11,13 @@ function [lambda_opt] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilo
         fprintf('Iteration %d\n', k);
         % a) Extrapolated point y_k
         y = (1 - theta) * lambda + theta * v;
-        y = y(:);
-        
+
         % b1) Solve primal subproblem
         x_star = solve_primal_subproblem(q, u, y, Q, mu, E);
-        
+
         % b2) Compute gradient
         grad_lambda = compute_gradient(E, y, b);
-        fprintf('Size of y: %s\n', mat2str(size(y))); % Print the size of y
-        fprintf('Size of x_star: %s\n', mat2str(size(x_star))); % Print the size of y
         
-        %%%%%%%%%%%%%%%%TO FIX%%%%%%%%%%%%%%%%%%%
         % b) Update lambda using the gradient
         lambda_new = y - (t * grad_lambda);
         
@@ -29,8 +26,7 @@ function [lambda_opt] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilo
         
         % Update lambda
         lambda = lambda_new;
-        
-        %%%%%%%%%%%%%%%%TO FIX%%%%%%%%%%%%%%%%%%%
+
         % Stopping criterion
         if norm(grad_lambda) < epsilon
             fprintf('Convergence reached at iteration %d.\n', k);
@@ -60,6 +56,8 @@ function x_star = solve_primal_subproblem(q, u, lambda, Q, mu, E)
     fprintf('Solving primal subproblem.\n');
     % Initialize x_star
     x_star = zeros(size(q));
+    % Ensure x_star is a column vector nX1 instead of 1Xn
+    x_star = x_star(:);
 
     % Loop through all flow variables (arcs) to compute optimal x_star
     for i = 1:length(q)
@@ -71,15 +69,12 @@ function x_star = solve_primal_subproblem(q, u, lambda, Q, mu, E)
         % Project onto the feasible set (0 <= x_ij <= u_ij)
         x_star(i) = max(0, min(u(i), x_ij));
     end
-    
-    % Ensure x_star is a column vector nX1 instead of 1Xn
-    x_star = x_star(:);
 end
 
-function grad_lambda = compute_gradient(E, x_star, b)
+function grad_lambda = compute_gradient(E, y, b)
     fprintf('Computing gradient.\n');
     % Gradient of the Lagrangian with respect to lambda
-    grad_lambda = E * x_star - b;
+    grad_lambda = E * y - b;
 end
 
 function L_mu = lagrangian(E, x_star, b, lambda, Q, mu, u, q)
