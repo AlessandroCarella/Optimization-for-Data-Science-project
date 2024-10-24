@@ -1,3 +1,18 @@
+function mu = compute_mu(u, epsilon)
+    % This function calculates the value of mu based on the input vector u and tolerance epsilon.
+    % Inputs:
+    %   u - the vector of values
+    %   epsilon - the tolerance
+    % Output:
+    %   mu - the calculated value of mu
+    
+    % Calculate K = ||u||_2^2 (the squared 2-norm of the vector u)
+    K = norm(u, 2)^2;
+    
+    % Calculate mu using the formula: mu = epsilon / (2 * K)
+    mu = epsilon / (2 * K);
+end
+
 function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder)
     % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
     % Derive the filename for saving/loading the Lipschitz constant
@@ -44,9 +59,10 @@ Q_sparse = sparse(Q);
 fprintf('Initializing dual variables and parameters.\n');
 % Initialize dual variables
 lambda = zeros(size(b)); % Dual variable
-mu = 1e-3; % Smoothing parameter
 epsilon = 1e-6; % Stopping tolerance
 max_iter = 1000; % Maximum number of iterations
+
+mu = compute_mu(u, epsilon);
 
 % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
 L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder);
@@ -56,7 +72,7 @@ t = 1/L; % Step size, where L is the Lipschitz constant
 
 fprintf('Starting fast gradient method.\n');
 % Call the fast gradient method
-[lambda_opt, history] = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
+lambda_opt = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
 
 fprintf('Plotting the convergence of the Lagrangian.\n');
 % Plot the convergence of the Lagrangian
