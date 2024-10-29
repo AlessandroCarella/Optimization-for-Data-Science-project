@@ -16,7 +16,7 @@ function [lambda_opt] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilo
         x_star = solve_primal_subproblem(q, u, y, Q, mu, E);
 
         % b2) Compute gradient
-        grad_lambda = compute_gradient(E, y, b);
+        grad_lambda = compute_gradient(E, x_star, b);
         
         % b) Update lambda using the gradient
         lambda_new = y - (t * grad_lambda);
@@ -71,39 +71,8 @@ function x_star = solve_primal_subproblem(q, u, lambda, Q, mu, E)
     end
 end
 
-function grad_lambda = compute_gradient(E, y, b)
+function grad_lambda = compute_gradient(E, x_star, b)
     fprintf('Computing gradient.\n');
     % Gradient of the Lagrangian with respect to lambda
-    grad_lambda = E * y - b;
-end
-
-function L_mu = lagrangian(E, x_star, b, lambda, Q, mu, u, q)
-    fprintf('Calculating Lagrangian function.\n');
-
-    % Initialize the Lagrangian with the term -lambda' * b
-    L_mu = -lambda' * b;  % This is a scalar
-
-    % Loop through all the arcs to compute the Lagrangian components
-    for i = 1:length(q)
-        % Case 1: When x_star(i) = 0 (no flow on this arc)
-        if x_star(i) == 0
-            continue; % No contribution to the Lagrangian from this arc
-        
-        % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
-        elseif x_star(i) >= u(i)
-            % Dual variable difference   
-            lambda_diff = compute_lambda_diff(E, lambda, i);
-            
-            % Lagrangian contribution at the upper bound
-            L_mu = L_mu + ((Q(i) + mu) * u(i) + (q(i) + lambda_diff)) * u(i);
-        
-        % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
-        else
-            % Dual variable difference
-            lambda_diff = compute_lambda_diff(E, lambda, i);
-            
-            % Lagrangian contribution for the optimal x_star within bounds
-            L_mu = L_mu + (-(q(i) + lambda_diff)^2) / (4 * (Q(i) + mu));
-        end
-    end
+    grad_lambda = E * x_star - b;
 end
