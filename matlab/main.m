@@ -21,11 +21,11 @@ function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInI
     if isfile(lipschitz_filename)
         fprintf('Loading Lipschitz constant from file: %s\n', lipschitz_filename);
         data = load(lipschitz_filename, '-mat');
-        L = data.L
+        L = data.L;
     else
         fprintf('Calculating Lipschitz constant.\n');
         
-        L = norm(E, 'fro')^2 + norm(Q, 'fro')^2 + mu
+        L = norm(E, 'fro')^2 + norm(Q, 'fro')^2 + mu;
 
 
         fprintf('Saving Lipschitz constant to file: %s\n', lipschitz_filename);
@@ -37,7 +37,7 @@ folderPath = '../instances generation/A gridGraph';
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
 %Read the FIRST file (the 1 here), can change this index if you prefer
-fileIndex = 2;
+fileIndex = 1;
 
 alpha = 100;
 p = 0.3;
@@ -49,7 +49,7 @@ fprintf('Initializing dual variables and parameters.\n');
 % Initialize dual variables
 lambda = zeros(size(b)); % Dual variable
 epsilon = 1e-6; % Stopping tolerance
-max_iter = 1000; % Maximum number of iterations
+max_iter = 100; % Maximum number of iterations
 
 mu = compute_mu(u, epsilon);
 
@@ -64,3 +64,24 @@ fprintf('Starting fast gradient method.\n');
 lambda_opt = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
 
 fprintf('Optimal lambda: %s\n', mat2str(lambda_opt));
+
+function lambda_diff = compute_lambda_diff(E, lambda, i)
+    % Find the nodes associated with arc i using the incidence matrix E
+    % node_start = node where the arc leaves (E(node_start, i) = -1)
+    % node_end = node where the arc enters (E(node_end, i) = 1)
+    node_start = find(E(:, i) == -1);  % Outgoing node
+    node_end = find(E(:, i) == 1);     % Incoming node
+    
+    % Compute the dual variable difference (lambda_i - lambda_j)
+    lambda_diff = lambda(node_start) - lambda(node_end);
+end
+
+x = sparse(length(q), 1);
+
+for i = 1:length(q)
+    x(i) = -(q(i) + compute_lambda_diff(E, lambda_opt, i)) / (2 * (Q(i) + mu));
+end
+
+% Save the vector x to a text file
+fileName = sprintf('AAA_fast_gradient_method_file_index_%d.txt', fileIndex);
+writematrix(full(x), fileName, 'Delimiter', 'space');
