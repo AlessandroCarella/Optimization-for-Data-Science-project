@@ -61,6 +61,6 @@ t = 1/L; % Step size, where L is the Lipschitz constant
 
 fprintf('Starting fast gradient method.\n');
 % Call the fast gradient method
-lambda_opt = fast_gradient_method(E_sparse, q, u, b, Q_sparse, mu, max_iter, epsilon, t);
+lambda_opt = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
 
 fprintf('Optimal lambda: %s\n', mat2str(lambda_opt));
