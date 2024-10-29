@@ -46,9 +46,9 @@ function [Q, q, E, u, b] = get_problem_data(file_name, alpha, p)
                 arcs_number = str2double(parts{4});  % Set number of arcs
                 b = zeros(1, nodes_number); % Initialize supply vector with zeros
             elseif strcmp(parts{1}, 'n') % Read node supply information
-                nodo_id = str2double(parts{2}); % Node ID
+                node_id = str2double(parts{2}); % Node ID
                 supply = str2double(parts{3});   % Supply value
-                b(nodo_id) = supply; % Assign supply value to corresponding node
+                b(node_id) = supply; % Assign supply value to corresponding node
             elseif strcmp(parts{1}, 'a') % Read arc information
                 from_node = str2double(parts{2}); % From node ID
                 to_node = str2double(parts{3});   % To node ID
@@ -89,7 +89,7 @@ function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
     %                  - E(i, j) = 0 otherwise
 
     % Initialize the incidence matrix E with zeros
-    E = zeros(nodes_number, arcs_number);
+    E = sparse(nodes_number, arcs_number);
     
     % Populate the incidence matrix
     for j = 1:arcs_number
@@ -111,7 +111,7 @@ function Q = generate_Q(alpha, u, q, dimension, p)
     % p         - A proportion (between 0 and 1) indicating the fraction of diagonal entries to set to zero
 
     % Initialize a diagonal vector for the Q matrix
-    Q_diag = zeros(dimension, 1);
+    Q_diag = sparse(dimension, 1);
     
     for i = 1:dimension
         % Generate a random value based on the input parameters
@@ -120,7 +120,7 @@ function Q = generate_Q(alpha, u, q, dimension, p)
     end
     
     % Create a zero matrix of size 'dimension'
-    Q = zeros(dimension); 
+    Q = sparse(dimension, dimension); 
     Q(1:dimension+1:end) = Q_diag; % Fill the diagonal of Q with the generated values
     
     % Determine the number of entries to set to zero
