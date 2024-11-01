@@ -45,11 +45,31 @@ function lambda_diff = compute_lambda_diff(E, lambda, i)
     % Find the nodes associated with arc i using the incidence matrix E
     % node_start = node where the arc leaves (E(node_start, i) = -1)
     % node_end = node where the arc enters (E(node_end, i) = 1)
-    node_start = find(E(:, i) == -1);  % Outgoing node
-    node_end = find(E(:, i) == 1);     % Incoming node
-    
-    % Compute the dual variable difference (lambda_i - lambda_j)
-    lambda_diff = lambda(node_start) - lambda(node_end);
+    node_start = find(E(:, i) == 1);  % Outgoing node
+    node_end = find(E(:, i) == -1);   % Incoming node
+
+    % node_start and node_end are expected to be single double variables; 
+    % however, this implementation accommodates the possibility of a vector 
+    % being returned by the find method.
+    node_start_lambda_val = 0;
+    node_end_lambda_val = 0;
+
+    if isvector(node_start)
+        for idx = 1:length(node_start)
+            node_start_lambda_val = node_start_lambda_val + lambda(node_start(idx));
+        end
+    else
+        node_start_lambda_val = lambda(node_start);
+    end
+    if isvector(node_end)
+        for idx = 1:length(node_end)
+            node_end_lambda_val = node_end_lambda_val + lambda(node_end(idx)); % Corrected indexing
+        end    
+    else
+        node_end_lambda_val = lambda(node_end);
+    end
+
+    lambda_diff = node_start_lambda_val - node_end_lambda_val;
 end
 
 function x_star = solve_primal_subproblem(q, u, lambda, Q, mu, E)
