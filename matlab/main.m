@@ -13,7 +13,7 @@ function mu = compute_mu(u, epsilon)
     mu = epsilon / (2 * K);
 end
 
-function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder)
+function L = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInstancesFolder)
     % finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
     % Derive the filename for saving/loading the Lipschitz constant
     lipschitz_filename = fullfile(folderPath, [allFilesInInstancesFolder(fileIndex).name, '_lipschitz.mat']);
@@ -25,8 +25,7 @@ function L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInI
     else
         fprintf('Calculating Lipschitz constant.\n');
         
-        L = norm(E, 'fro')^2 + norm(Q, 'fro')^2 + mu;
-
+        L = ((normest(E))^2)/mu;
 
         fprintf('Saving Lipschitz constant to file: %s\n', lipschitz_filename);
         save(lipschitz_filename, 'L', '-mat');
@@ -37,7 +36,7 @@ folderPath = '../instances generation/A gridGraph';
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
 %Read the FIRST file (the 1 here), can change this index if you prefer
-fileIndex = 1;
+fileIndex = 3;
 
 alpha = 100;
 p = 0.3;
@@ -53,11 +52,9 @@ max_iter = 100; % Maximum number of iterations
 
 mu = compute_mu(u, epsilon);
 
-% finding the lipschitz constant takes a long time so if the iteration is reiterated the vaiable is loaded from file instead of finding it again
-L = get_lipschitz_constant(folderPath, fileIndex, E, Q, mu, allFilesInInstancesFolder);
-
 % Step size
-t = 1/L; % Step size, where L is the Lipschitz constant
+lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInstancesFolder);
+t = 1/lipschitzConstant; 
 
 fprintf('Starting fast gradient method.\n');
 % Call the fast gradient method
@@ -85,3 +82,7 @@ end
 % Save the vector x to a text file
 fileName = sprintf('AAA_fast_gradient_method_file_index_%d.txt', fileIndex);
 writematrix(full(x), fileName, 'Delimiter', 'space');
+
+objective = x' * Q * x + q * x; % Define the objective function
+objective_value = double(objective); % Convert sdpvar to numeric
+writematrix(objective_value, 'objective_value_main.txt', 'Delimiter', 'space'); % Save objective to file

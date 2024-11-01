@@ -42,6 +42,5 @@ fprintf('Starting optimization process...\n');
 problem = optimize(constraints, objective, ops);
 fprintf('Optimization process completed.\n'); 
 
-% Save the vector x to a text file
-fileName = sprintf('AAA_solver_file_index_%d.txt', fileIndex);
-writematrix(value(x), fileName, 'Delimiter', 'space');
+objective_value = double(objective); % Convert sdpvar to numeric
+writematrix(objective_value, 'objective_value_solver.txt', 'Delimiter', 'space'); % Save objective to file
