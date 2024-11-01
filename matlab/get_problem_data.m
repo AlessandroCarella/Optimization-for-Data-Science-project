@@ -97,8 +97,8 @@ function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
         to_node = to_(j);     % Get the to node for arc j
         
         % Update the incidence matrix
-        E(from_node, j) = -1; % Arc exits from the from_node
-        E(to_node, j) = 1;    % Arc enters into the to_node
+        E(from_node, j) = 1; % Arc exits from the from_node
+        E(to_node, j) = -1;    % Arc enters into the to_node
     end
 end
 
