@@ -1,1 +1,0 @@
-yalmiptest('sdpt3')

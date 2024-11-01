@@ -8,3 +8,6 @@ savepath
 % download the zip of the project
 % extract the zip in the matlab folder
 % open and run (in matlab) the file named install_sdpt3.m
+% you can now test if the solver has been correctly installed
+% by running the following line of code
+yalmiptest('sdpt3')
