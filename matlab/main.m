@@ -19,70 +19,121 @@ function L = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInst
     lipschitz_filename = fullfile(folderPath, [allFilesInInstancesFolder(fileIndex).name, '_lipschitz.mat']);
     % Check if the Lipschitz constant file exists and load it, otherwise calculate and save it
     if isfile(lipschitz_filename)
-        fprintf('Loading Lipschitz constant from file: %s\n', lipschitz_filename);
+        disp('Loading Lipschitz constant from file:');
+        disp(lipschitz_filename);
+
         data = load(lipschitz_filename, '-mat');
         L = data.L;
     else
-        fprintf('Calculating Lipschitz constant.\n');
+        disp('Calculating Lipschitz constant.');
         
         L = ((normest(E))^2)/mu;
 
-        fprintf('Saving Lipschitz constant to file: %s\n', lipschitz_filename);
+        disp('Saving Lipschitz constant to file');
         save(lipschitz_filename, 'L', '-mat');
     end
 end
 
+%Read the FIRST file (the 1 here), can change this index if you prefer
+fileIndex = 1;
+
+logFileName = sprintf('log_fast_gradient_method_%d.txt', fileIndex);
+fileID = fopen(logFileName, 'w');
+
 folderPath = '../instances generation/A gridGraph'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
-
-%Read the FIRST file (the 1 here), can change this index if you prefer
-fileIndex = 3;
 
 alpha = 100;
 p = 0.3;
 
-fprintf('Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
+disp('Reading data from file:');
+disp(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
+%fprintf(fileID, 'Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
 [Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
 
-fprintf('Initializing dual variables and parameters.\n');
 % Initialize dual variables
 lambda = zeros(size(b)); % Dual variable
 epsilon = 1e-6; % Stopping tolerance
 max_iter = 100; % Maximum number of iterations
 
 mu = compute_mu(u, epsilon);
+%fprintf(fileID, 'mu: %f\n', mu);
 
 % Step size
 lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInstancesFolder);
+%fprintf(fileID, 'Lipschitz Constant: %f\n', lipschitzConstant);
+
 t = 1/lipschitzConstant; 
+%fprintf(fileID, 'Step size t: %f\n', t);
 
-fprintf('Starting fast gradient method.\n');
+disp('Starting fast gradient method.');
+%fprintf(fileID, 'Starting fast gradient method.\n');
 % Call the fast gradient method
-lambda_opt = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
-
-fprintf('Optimal lambda: %s\n', mat2str(lambda_opt));
-
-function lambda_diff = compute_lambda_diff(E, lambda, i)
-    % Find the nodes associated with arc i using the incidence matrix E
-    % node_start = node where the arc leaves (E(node_start, i) = -1)
-    % node_end = node where the arc enters (E(node_end, i) = 1)
-    node_start = find(E(:, i) == -1);  % Outgoing node
-    node_end = find(E(:, i) == 1);     % Incoming node
-    
-    % Compute the dual variable difference (lambda_i - lambda_j)
-    lambda_diff = lambda(node_start) - lambda(node_end);
-end
+lambda_opt = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t, fileID);
+%fprintf(fileID, 'Optimal lambda: %s\n', mat2str(lambda_opt));
 
 x = sparse(length(q), 1);
 
-for i = 1:length(q)
-    x(i) = -(q(i) + compute_lambda_diff(E, lambda_opt, i)) / (2 * (Q(i) + mu));
+function lambda_diff = compute_lambda_diff(E, lambda, i, fileID)
+    %fprintf(fileID, 'Computing lambda diff for arc %d\n', i);
+    %fprintf(fileID, 'lambda is:\n%s\n', mat2str(lambda));
+        
+    % Find the nodes associated with arc i using the incidence matrix E
+    % node_start = node where the arc leaves (E(node_start, i) = -1)
+    % node_end = node where the arc enters (E(node_end, i) = 1)
+    node_start = find(E(:, i) == 1);  % Outgoing node
+    node_end = find(E(:, i) == -1);   % Incoming node
+
+    % node_start and node_end are expected to be single double variables; 
+    % however, this implementation accommodates the possibility of a vector 
+    % being returned by the find method.
+    node_start_lambda_val = 0;
+    node_end_lambda_val = 0;
+
+    %fprintf(fileID, 'node_start:\n%s\n', mat2str(node_start));
+    if isvector(node_start) && length(node_start) > 1
+        disp('node_start is a vector of length')
+        disp(length(node_start))
+        %fprintf(fileID, 'node_start is a vector\n');
+        for idx = 1:length(node_start)
+            node_start_lambda_val = node_start_lambda_val + lambda(node_start(idx));
+        end
+    else
+        node_start_lambda_val = lambda(node_start);
+    end
+    %fprintf(fileID, 'node_start_lambda_val:\n%s\n', mat2str(node_start_lambda_val));
+
+    %fprintf(fileID, 'node_end:\n%s\n', mat2str(node_end));
+    if isvector(node_end) && length(node_end) > 1
+        disp('node_end is a vector of length')
+        disp(length(node_end))
+        %fprintf(fileID, 'node_end is a vector\n');
+        for idx = 1:length(node_end)
+            node_end_lambda_val = node_end_lambda_val + lambda(node_end(idx));
+        end    
+    else
+        node_end_lambda_val = lambda(node_end);
+    end    
+    %fprintf(fileID, 'node_end_lambda_val:\n%s\n', mat2str(node_end_lambda_val));
+
+    lambda_diff = node_start_lambda_val - node_end_lambda_val;
+    %fprintf(fileID, 'lambda_diff:\n%s\n', mat2str(lambda_diff));
 end
 
-% Save the vector x to a text file
-fileName = sprintf('AAA_fast_gradient_method_file_index_%d.txt', fileIndex);
-writematrix(full(x), fileName, 'Delimiter', 'space');
+for i = 1:length(q)
+    x(i) = -(q(i) + compute_lambda_diff(E, lambda_opt, i, fileID)) / (2 * (Q(i) + mu));
+end
 
+% % Save the vector x to a text file
+% fileName = sprintf('AAA_fast_gradient_method_file_index_%d.txt', fileIndex);
+% writematrix(full(x), fileName, 'Delimiter', 'space');
+%fprintf(fileID, 'value of x:\n%s\n', mat2str(full(x)));
+
+% % Save the objective function value to a txt file
 objective = x' * Q * x + q * x; % Define the objective function
 objective_value = double(objective); % Convert sdpvar to numeric
-writematrix(objective_value, 'objective_value_main.txt', 'Delimiter', 'space'); % Save objective to file
+% writematrix(objective_value, 'objective_value_main.txt', 'Delimiter', 'space'); % Save objective to file
+%fprintf(fileID, 'value of the objective function (x'' * Q * x + q * x): %f\n', objective_value);
+
+% Close the file
+fclose(fileID);

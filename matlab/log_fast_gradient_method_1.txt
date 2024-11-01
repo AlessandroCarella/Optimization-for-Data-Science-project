@@ -1,0 +1,9569 @@
+Reading data from file: ..\instances generation\A gridGraph\AAA.dmx
+mu: 0.000000
+Lipschitz Constant: 127999938.964902
+Step size t: 0.000000
+Starting fast gradient method.
+Initializing fast gradient method.
+lambda:
+[0;0;0;0]
+theta:
+1.000000
+v:
+[0;0;0;0]
+
+________________________________________________________________
+Iteration 1
+y:
+[0;0;0;0]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[0;0;0;0]
+node_start:
+1
+node_start_lambda_val:
+0
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 1:
+0
+x_ij for arc 1:
+-48000000
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[0;0;0;0]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[0;0;0;0]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 3:
+0
+x_ij for arc 3:
+-16000000
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[0;0;0;0]
+node_start:
+1
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 4:
+0
+x_ij for arc 4:
+-32000000
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+v:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+updated theta at the end of the cycle:
+0.666666666666667
+
+________________________________________________________________
+Iteration 2
+y:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+node_start:
+1
+node_start_lambda_val:
+2.34375111758656e-08
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.34375111758656e-08
+lambda_diff for arc 1:
+2.34375111758656e-08
+x_ij for arc 1:
+-48000000.3750002
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.34375111758656e-08
+lambda_diff:
+2.34375111758656e-08
+lambda_diff for arc 3:
+2.34375111758656e-08
+x_ij for arc 3:
+-16000000.3750002
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.34375111758656e-08;0;0;-2.34375111758656e-08]
+node_start:
+1
+node_start_lambda_val:
+2.34375111758656e-08
+node_end:
+4
+node_end_lambda_val:
+-2.34375111758656e-08
+lambda_diff:
+4.68750223517311e-08
+lambda_diff for arc 4:
+4.68750223517311e-08
+x_ij for arc 4:
+-32000000.7500004
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.68750223517311e-08;0;0;-4.68750223517311e-08]
+v:
+[5.85937779396639e-08;0;0;-5.85937779396639e-08]
+updated theta at the end of the cycle:
+0.5
+
+________________________________________________________________
+Iteration 3
+y:
+[5.27344001456975e-08;0;0;-5.27344001456975e-08]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.27344001456975e-08;0;0;-5.27344001456975e-08]
+node_start:
+1
+node_start_lambda_val:
+5.27344001456975e-08
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.27344001456975e-08
+lambda_diff for arc 1:
+5.27344001456975e-08
+x_ij for arc 1:
+-48000000.8437504
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.27344001456975e-08;0;0;-5.27344001456975e-08]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.27344001456975e-08;0;0;-5.27344001456975e-08]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.27344001456975e-08
+lambda_diff:
+5.27344001456975e-08
+lambda_diff for arc 3:
+5.27344001456975e-08
+x_ij for arc 3:
+-16000000.8437504
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.27344001456975e-08;0;0;-5.27344001456975e-08]
+node_start:
+1
+node_start_lambda_val:
+5.27344001456975e-08
+node_end:
+4
+node_end_lambda_val:
+-5.27344001456975e-08
+lambda_diff:
+1.05468800291395e-07
+lambda_diff for arc 4:
+1.05468800291395e-07
+x_ij for arc 4:
+-32000001.6875008
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[7.61719113215631e-08;0;0;-7.61719113215631e-08]
+v:
+[1.05468800291395e-07;0;0;-1.05468800291395e-07]
+updated theta at the end of the cycle:
+0.4
+
+________________________________________________________________
+Iteration 4
+y:
+[8.78906669094959e-08;0;0;-8.78906669094959e-08]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.78906669094959e-08;0;0;-8.78906669094959e-08]
+node_start:
+1
+node_start_lambda_val:
+8.78906669094959e-08
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.78906669094959e-08
+lambda_diff for arc 1:
+8.78906669094959e-08
+x_ij for arc 1:
+-48000001.4062507
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.78906669094959e-08;0;0;-8.78906669094959e-08]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.78906669094959e-08;0;0;-8.78906669094959e-08]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.78906669094959e-08
+lambda_diff:
+8.78906669094959e-08
+lambda_diff for arc 3:
+8.78906669094959e-08
+x_ij for arc 3:
+-16000001.4062507
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.78906669094959e-08;0;0;-8.78906669094959e-08]
+node_start:
+1
+node_start_lambda_val:
+8.78906669094959e-08
+node_end:
+4
+node_end_lambda_val:
+-8.78906669094959e-08
+lambda_diff:
+1.75781333818992e-07
+lambda_diff for arc 4:
+1.75781333818992e-07
+x_ij for arc 4:
+-32000002.8125013
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.11328178085361e-07;0;0;-1.11328178085361e-07]
+v:
+[1.64062578231059e-07;0;0;-1.64062578231059e-07]
+updated theta at the end of the cycle:
+0.333333333333333
+
+________________________________________________________________
+Iteration 5
+y:
+[1.28906311467261e-07;0;0;-1.28906311467261e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.28906311467261e-07;0;0;-1.28906311467261e-07]
+node_start:
+1
+node_start_lambda_val:
+1.28906311467261e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.28906311467261e-07
+lambda_diff for arc 1:
+1.28906311467261e-07
+x_ij for arc 1:
+-48000002.062501
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.28906311467261e-07;0;0;-1.28906311467261e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.28906311467261e-07;0;0;-1.28906311467261e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.28906311467261e-07
+lambda_diff:
+1.28906311467261e-07
+lambda_diff for arc 3:
+1.28906311467261e-07
+x_ij for arc 3:
+-16000002.062501
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.28906311467261e-07;0;0;-1.28906311467261e-07]
+node_start:
+1
+node_start_lambda_val:
+1.28906311467261e-07
+node_end:
+4
+node_end_lambda_val:
+-1.28906311467261e-07
+lambda_diff:
+2.57812622934521e-07
+lambda_diff for arc 4:
+2.57812622934521e-07
+x_ij for arc 4:
+-32000004.125002
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.52343822643126e-07;0;0;-1.52343822643126e-07]
+v:
+[2.34375111758656e-07;0;0;-2.34375111758656e-07]
+updated theta at the end of the cycle:
+0.285714285714286
+
+________________________________________________________________
+Iteration 6
+y:
+[1.75781333818992e-07;0;0;-1.75781333818992e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.75781333818992e-07;0;0;-1.75781333818992e-07]
+node_start:
+1
+node_start_lambda_val:
+1.75781333818992e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.75781333818992e-07
+lambda_diff for arc 1:
+1.75781333818992e-07
+x_ij for arc 1:
+-48000002.8125013
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.75781333818992e-07;0;0;-1.75781333818992e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.75781333818992e-07;0;0;-1.75781333818992e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.75781333818992e-07
+lambda_diff:
+1.75781333818992e-07
+lambda_diff for arc 3:
+1.75781333818992e-07
+x_ij for arc 3:
+-16000002.8125013
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.75781333818992e-07;0;0;-1.75781333818992e-07]
+node_start:
+1
+node_start_lambda_val:
+1.75781333818992e-07
+node_end:
+4
+node_end_lambda_val:
+-1.75781333818992e-07
+lambda_diff:
+3.51562667637983e-07
+lambda_diff for arc 4:
+3.51562667637983e-07
+x_ij for arc 4:
+-32000005.6250027
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.99218844994857e-07;0;0;-1.99218844994857e-07]
+v:
+[3.16406400874185e-07;0;0;-3.16406400874185e-07]
+updated theta at the end of the cycle:
+0.25
+
+________________________________________________________________
+Iteration 7
+y:
+[2.28515733964689e-07;0;0;-2.28515733964689e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.28515733964689e-07;0;0;-2.28515733964689e-07]
+node_start:
+1
+node_start_lambda_val:
+2.28515733964689e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.28515733964689e-07
+lambda_diff for arc 1:
+2.28515733964689e-07
+x_ij for arc 1:
+-48000003.6562517
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.28515733964689e-07;0;0;-2.28515733964689e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.28515733964689e-07;0;0;-2.28515733964689e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.28515733964689e-07
+lambda_diff:
+2.28515733964689e-07
+lambda_diff for arc 3:
+2.28515733964689e-07
+x_ij for arc 3:
+-16000003.6562517
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.28515733964689e-07;0;0;-2.28515733964689e-07]
+node_start:
+1
+node_start_lambda_val:
+2.28515733964689e-07
+node_end:
+4
+node_end_lambda_val:
+-2.28515733964689e-07
+lambda_diff:
+4.57031467929379e-07
+lambda_diff for arc 4:
+4.57031467929379e-07
+x_ij for arc 4:
+-32000007.3125035
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.51953245140555e-07;0;0;-2.51953245140555e-07]
+v:
+[4.10156445577647e-07;0;0;-4.10156445577647e-07]
+updated theta at the end of the cycle:
+0.222222222222222
+
+________________________________________________________________
+Iteration 8
+y:
+[2.87109511904353e-07;0;0;-2.87109511904353e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.87109511904353e-07;0;0;-2.87109511904353e-07]
+node_start:
+1
+node_start_lambda_val:
+2.87109511904353e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.87109511904353e-07
+lambda_diff for arc 1:
+2.87109511904353e-07
+x_ij for arc 1:
+-48000004.5937522
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.87109511904353e-07;0;0;-2.87109511904353e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.87109511904353e-07;0;0;-2.87109511904353e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.87109511904353e-07
+lambda_diff:
+2.87109511904353e-07
+lambda_diff for arc 3:
+2.87109511904353e-07
+x_ij for arc 3:
+-16000004.5937522
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.87109511904353e-07;0;0;-2.87109511904353e-07]
+node_start:
+1
+node_start_lambda_val:
+2.87109511904353e-07
+node_end:
+4
+node_end_lambda_val:
+-2.87109511904353e-07
+lambda_diff:
+5.74219023808706e-07
+lambda_diff for arc 4:
+5.74219023808706e-07
+x_ij for arc 4:
+-32000009.1875044
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.10547023080219e-07;0;0;-3.10547023080219e-07]
+v:
+[5.15625245869043e-07;0;0;-5.15625245869043e-07]
+updated theta at the end of the cycle:
+0.2
+
+________________________________________________________________
+Iteration 9
+y:
+[3.51562667637984e-07;0;0;-3.51562667637984e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.51562667637984e-07;0;0;-3.51562667637984e-07]
+node_start:
+1
+node_start_lambda_val:
+3.51562667637984e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.51562667637984e-07
+lambda_diff for arc 1:
+3.51562667637984e-07
+x_ij for arc 1:
+-48000005.6250027
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.51562667637984e-07;0;0;-3.51562667637984e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.51562667637984e-07;0;0;-3.51562667637984e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.51562667637984e-07
+lambda_diff:
+3.51562667637984e-07
+lambda_diff for arc 3:
+3.51562667637984e-07
+x_ij for arc 3:
+-16000005.6250027
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.51562667637984e-07;0;0;-3.51562667637984e-07]
+node_start:
+1
+node_start_lambda_val:
+3.51562667637984e-07
+node_end:
+4
+node_end_lambda_val:
+-3.51562667637984e-07
+lambda_diff:
+7.03125335275967e-07
+lambda_diff for arc 4:
+7.03125335275967e-07
+x_ij for arc 4:
+-32000011.2500054
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.75000178813849e-07;0;0;-3.75000178813849e-07]
+v:
+[6.3281280174837e-07;0;0;-6.3281280174837e-07]
+updated theta at the end of the cycle:
+0.181818181818182
+
+________________________________________________________________
+Iteration 10
+y:
+[4.2187520116558e-07;0;0;-4.2187520116558e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.2187520116558e-07;0;0;-4.2187520116558e-07]
+node_start:
+1
+node_start_lambda_val:
+4.2187520116558e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.2187520116558e-07
+lambda_diff for arc 1:
+4.2187520116558e-07
+x_ij for arc 1:
+-48000006.7500032
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.2187520116558e-07;0;0;-4.2187520116558e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.2187520116558e-07;0;0;-4.2187520116558e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.2187520116558e-07
+lambda_diff:
+4.2187520116558e-07
+lambda_diff for arc 3:
+4.2187520116558e-07
+x_ij for arc 3:
+-16000006.7500032
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.2187520116558e-07;0;0;-4.2187520116558e-07]
+node_start:
+1
+node_start_lambda_val:
+4.2187520116558e-07
+node_end:
+4
+node_end_lambda_val:
+-4.2187520116558e-07
+lambda_diff:
+8.4375040233116e-07
+lambda_diff for arc 4:
+8.4375040233116e-07
+x_ij for arc 4:
+-32000013.5000064
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.45312712341446e-07;0;0;-4.45312712341446e-07]
+v:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+updated theta at the end of the cycle:
+0.166666666666667
+
+________________________________________________________________
+Iteration 11
+y:
+[4.98047112487143e-07;0;0;-4.98047112487143e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.98047112487143e-07;0;0;-4.98047112487143e-07]
+node_start:
+1
+node_start_lambda_val:
+4.98047112487143e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.98047112487143e-07
+lambda_diff for arc 1:
+4.98047112487143e-07
+x_ij for arc 1:
+-48000007.9687538
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.98047112487143e-07;0;0;-4.98047112487143e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.98047112487143e-07;0;0;-4.98047112487143e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.98047112487143e-07
+lambda_diff:
+4.98047112487143e-07
+lambda_diff for arc 3:
+4.98047112487143e-07
+x_ij for arc 3:
+-16000007.9687538
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.98047112487143e-07;0;0;-4.98047112487143e-07]
+node_start:
+1
+node_start_lambda_val:
+4.98047112487143e-07
+node_end:
+4
+node_end_lambda_val:
+-4.98047112487143e-07
+lambda_diff:
+9.96094224974286e-07
+lambda_diff for arc 4:
+9.96094224974286e-07
+x_ij for arc 4:
+-32000015.9375076
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[5.21484623663009e-07;0;0;-5.21484623663009e-07]
+v:
+[9.02344180270824e-07;0;0;-9.02344180270824e-07]
+updated theta at the end of the cycle:
+0.153846153846154
+
+________________________________________________________________
+Iteration 12
+y:
+[5.80078401602673e-07;0;0;-5.80078401602673e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.80078401602673e-07;0;0;-5.80078401602673e-07]
+node_start:
+1
+node_start_lambda_val:
+5.80078401602673e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.80078401602673e-07
+lambda_diff for arc 1:
+5.80078401602673e-07
+x_ij for arc 1:
+-48000009.2812544
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.80078401602673e-07;0;0;-5.80078401602673e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.80078401602673e-07;0;0;-5.80078401602673e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.80078401602673e-07
+lambda_diff:
+5.80078401602673e-07
+lambda_diff for arc 3:
+5.80078401602673e-07
+x_ij for arc 3:
+-16000009.2812544
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.80078401602673e-07;0;0;-5.80078401602673e-07]
+node_start:
+1
+node_start_lambda_val:
+5.80078401602673e-07
+node_end:
+4
+node_end_lambda_val:
+-5.80078401602673e-07
+lambda_diff:
+1.16015680320535e-06
+lambda_diff for arc 4:
+1.16015680320535e-06
+x_ij for arc 4:
+-32000018.5625089
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.03515912778538e-07;0;0;-6.03515912778538e-07]
+v:
+[1.05468800291395e-06;0;0;-1.05468800291395e-06]
+updated theta at the end of the cycle:
+0.142857142857143
+
+________________________________________________________________
+Iteration 13
+y:
+[6.67969068512169e-07;0;0;-6.67969068512169e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[6.67969068512169e-07;0;0;-6.67969068512169e-07]
+node_start:
+1
+node_start_lambda_val:
+6.67969068512169e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+6.67969068512169e-07
+lambda_diff for arc 1:
+6.67969068512169e-07
+x_ij for arc 1:
+-48000010.6875051
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[6.67969068512169e-07;0;0;-6.67969068512169e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[6.67969068512169e-07;0;0;-6.67969068512169e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-6.67969068512169e-07
+lambda_diff:
+6.67969068512169e-07
+lambda_diff for arc 3:
+6.67969068512169e-07
+x_ij for arc 3:
+-16000010.6875051
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[6.67969068512169e-07;0;0;-6.67969068512169e-07]
+node_start:
+1
+node_start_lambda_val:
+6.67969068512169e-07
+node_end:
+4
+node_end_lambda_val:
+-6.67969068512169e-07
+lambda_diff:
+1.33593813702434e-06
+lambda_diff for arc 4:
+1.33593813702434e-06
+x_ij for arc 4:
+-32000021.3750102
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.91406579688034e-07;0;0;-6.91406579688034e-07]
+v:
+[1.21875058114501e-06;0;0;-1.21875058114501e-06]
+updated theta at the end of the cycle:
+0.133333333333333
+
+________________________________________________________________
+Iteration 14
+y:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+node_start:
+1
+node_start_lambda_val:
+7.61719113215631e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+7.61719113215631e-07
+lambda_diff for arc 1:
+7.61719113215631e-07
+x_ij for arc 1:
+-48000012.1875058
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-7.61719113215631e-07
+lambda_diff:
+7.61719113215631e-07
+lambda_diff for arc 3:
+7.61719113215631e-07
+x_ij for arc 3:
+-16000012.1875058
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[7.61719113215631e-07;0;0;-7.61719113215631e-07]
+node_start:
+1
+node_start_lambda_val:
+7.61719113215631e-07
+node_end:
+4
+node_end_lambda_val:
+-7.61719113215631e-07
+lambda_diff:
+1.52343822643126e-06
+lambda_diff for arc 4:
+1.52343822643126e-06
+x_ij for arc 4:
+-32000024.3750116
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[7.85156624391497e-07;0;0;-7.85156624391497e-07]
+v:
+[1.394531914964e-06;0;0;-1.394531914964e-06]
+updated theta at the end of the cycle:
+0.125
+
+________________________________________________________________
+Iteration 15
+y:
+[8.6132853571306e-07;0;0;-8.6132853571306e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.6132853571306e-07;0;0;-8.6132853571306e-07]
+node_start:
+1
+node_start_lambda_val:
+8.6132853571306e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.6132853571306e-07
+lambda_diff for arc 1:
+8.6132853571306e-07
+x_ij for arc 1:
+-48000013.7812566
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.6132853571306e-07;0;0;-8.6132853571306e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.6132853571306e-07;0;0;-8.6132853571306e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.6132853571306e-07
+lambda_diff:
+8.6132853571306e-07
+lambda_diff for arc 3:
+8.6132853571306e-07
+x_ij for arc 3:
+-16000013.7812566
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.6132853571306e-07;0;0;-8.6132853571306e-07]
+node_start:
+1
+node_start_lambda_val:
+8.6132853571306e-07
+node_end:
+4
+node_end_lambda_val:
+-8.6132853571306e-07
+lambda_diff:
+1.72265707142612e-06
+lambda_diff for arc 4:
+1.72265707142612e-06
+x_ij for arc 4:
+-32000027.5625131
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[8.84766046888926e-07;0;0;-8.84766046888926e-07]
+v:
+[1.58203200437093e-06;0;0;-1.58203200437093e-06]
+updated theta at the end of the cycle:
+0.117647058823529
+
+________________________________________________________________
+Iteration 16
+y:
+[9.66797336004455e-07;0;0;-9.66797336004455e-07]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[9.66797336004455e-07;0;0;-9.66797336004455e-07]
+node_start:
+1
+node_start_lambda_val:
+9.66797336004455e-07
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+9.66797336004455e-07
+lambda_diff for arc 1:
+9.66797336004455e-07
+x_ij for arc 1:
+-48000015.4687574
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[9.66797336004455e-07;0;0;-9.66797336004455e-07]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[9.66797336004455e-07;0;0;-9.66797336004455e-07]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-9.66797336004455e-07
+lambda_diff:
+9.66797336004455e-07
+lambda_diff for arc 3:
+9.66797336004455e-07
+x_ij for arc 3:
+-16000015.4687574
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[9.66797336004455e-07;0;0;-9.66797336004455e-07]
+node_start:
+1
+node_start_lambda_val:
+9.66797336004455e-07
+node_end:
+4
+node_end_lambda_val:
+-9.66797336004455e-07
+lambda_diff:
+1.93359467200891e-06
+lambda_diff for arc 4:
+1.93359467200891e-06
+x_ij for arc 4:
+-32000030.9375148
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[9.90234847180321e-07;0;0;-9.90234847180321e-07]
+v:
+[1.78125084936578e-06;0;0;-1.78125084936578e-06]
+updated theta at the end of the cycle:
+0.111111111111111
+
+________________________________________________________________
+Iteration 17
+y:
+[1.07812551408982e-06;0;0;-1.07812551408982e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.07812551408982e-06;0;0;-1.07812551408982e-06]
+node_start:
+1
+node_start_lambda_val:
+1.07812551408982e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.07812551408982e-06
+lambda_diff for arc 1:
+1.07812551408982e-06
+x_ij for arc 1:
+-48000017.2500082
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.07812551408982e-06;0;0;-1.07812551408982e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.07812551408982e-06;0;0;-1.07812551408982e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.07812551408982e-06
+lambda_diff:
+1.07812551408982e-06
+lambda_diff for arc 3:
+1.07812551408982e-06
+x_ij for arc 3:
+-16000017.2500082
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.07812551408982e-06;0;0;-1.07812551408982e-06]
+node_start:
+1
+node_start_lambda_val:
+1.07812551408982e-06
+node_end:
+4
+node_end_lambda_val:
+-1.07812551408982e-06
+lambda_diff:
+2.15625102817963e-06
+lambda_diff for arc 4:
+2.15625102817963e-06
+x_ij for arc 4:
+-32000034.5000165
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.10156302526568e-06;0;0;-1.10156302526568e-06]
+v:
+[1.99218844994857e-06;0;0;-1.99218844994857e-06]
+updated theta at the end of the cycle:
+0.105263157894737
+
+________________________________________________________________
+Iteration 18
+y:
+[1.19531306996914e-06;0;0;-1.19531306996914e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.19531306996914e-06;0;0;-1.19531306996914e-06]
+node_start:
+1
+node_start_lambda_val:
+1.19531306996914e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.19531306996914e-06
+lambda_diff for arc 1:
+1.19531306996914e-06
+x_ij for arc 1:
+-48000019.1250091
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.19531306996914e-06;0;0;-1.19531306996914e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.19531306996914e-06;0;0;-1.19531306996914e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.19531306996914e-06
+lambda_diff:
+1.19531306996914e-06
+lambda_diff for arc 3:
+1.19531306996914e-06
+x_ij for arc 3:
+-16000019.1250091
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.19531306996914e-06;0;0;-1.19531306996914e-06]
+node_start:
+1
+node_start_lambda_val:
+1.19531306996914e-06
+node_end:
+4
+node_end_lambda_val:
+-1.19531306996914e-06
+lambda_diff:
+2.39062613993829e-06
+lambda_diff for arc 4:
+2.39062613993829e-06
+x_ij for arc 4:
+-32000038.2500182
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.21875058114501e-06;0;0;-1.21875058114501e-06]
+v:
+[2.21484480611929e-06;0;0;-2.21484480611929e-06]
+updated theta at the end of the cycle:
+0.1
+
+________________________________________________________________
+Iteration 19
+y:
+[1.31836000364244e-06;0;0;-1.31836000364244e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.31836000364244e-06;0;0;-1.31836000364244e-06]
+node_start:
+1
+node_start_lambda_val:
+1.31836000364244e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.31836000364244e-06
+lambda_diff for arc 1:
+1.31836000364244e-06
+x_ij for arc 1:
+-48000021.0937601
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.31836000364244e-06;0;0;-1.31836000364244e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.31836000364244e-06;0;0;-1.31836000364244e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.31836000364244e-06
+lambda_diff:
+1.31836000364244e-06
+lambda_diff for arc 3:
+1.31836000364244e-06
+x_ij for arc 3:
+-16000021.0937601
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.31836000364244e-06;0;0;-1.31836000364244e-06]
+node_start:
+1
+node_start_lambda_val:
+1.31836000364244e-06
+node_end:
+4
+node_end_lambda_val:
+-1.31836000364244e-06
+lambda_diff:
+2.63672000728488e-06
+lambda_diff for arc 4:
+2.63672000728488e-06
+x_ij for arc 4:
+-32000042.1875201
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.3417975148183e-06;0;0;-1.3417975148183e-06]
+v:
+[2.44921991787795e-06;0;0;-2.44921991787795e-06]
+updated theta at the end of the cycle:
+0.0952380952380952
+
+________________________________________________________________
+Iteration 20
+y:
+[1.4472663151097e-06;0;0;-1.4472663151097e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.4472663151097e-06;0;0;-1.4472663151097e-06]
+node_start:
+1
+node_start_lambda_val:
+1.4472663151097e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.4472663151097e-06
+lambda_diff for arc 1:
+1.4472663151097e-06
+x_ij for arc 1:
+-48000023.156261
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.4472663151097e-06;0;0;-1.4472663151097e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.4472663151097e-06;0;0;-1.4472663151097e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.4472663151097e-06
+lambda_diff:
+1.4472663151097e-06
+lambda_diff for arc 3:
+1.4472663151097e-06
+x_ij for arc 3:
+-16000023.156261
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.4472663151097e-06;0;0;-1.4472663151097e-06]
+node_start:
+1
+node_start_lambda_val:
+1.4472663151097e-06
+node_end:
+4
+node_end_lambda_val:
+-1.4472663151097e-06
+lambda_diff:
+2.8945326302194e-06
+lambda_diff for arc 4:
+2.8945326302194e-06
+x_ij for arc 4:
+-32000046.3125221
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.47070382628556e-06;0;0;-1.47070382628556e-06]
+v:
+[2.69531378522454e-06;0;0;-2.69531378522454e-06]
+updated theta at the end of the cycle:
+0.0909090909090909
+
+________________________________________________________________
+Iteration 21
+y:
+[1.58203200437092e-06;0;0;-1.58203200437092e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.58203200437092e-06;0;0;-1.58203200437092e-06]
+node_start:
+1
+node_start_lambda_val:
+1.58203200437092e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.58203200437092e-06
+lambda_diff for arc 1:
+1.58203200437092e-06
+x_ij for arc 1:
+-48000025.3125121
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.58203200437092e-06;0;0;-1.58203200437092e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.58203200437092e-06;0;0;-1.58203200437092e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.58203200437092e-06
+lambda_diff:
+1.58203200437092e-06
+lambda_diff for arc 3:
+1.58203200437092e-06
+x_ij for arc 3:
+-16000025.3125121
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.58203200437092e-06;0;0;-1.58203200437092e-06]
+node_start:
+1
+node_start_lambda_val:
+1.58203200437092e-06
+node_end:
+4
+node_end_lambda_val:
+-1.58203200437092e-06
+lambda_diff:
+3.16406400874185e-06
+lambda_diff for arc 4:
+3.16406400874185e-06
+x_ij for arc 4:
+-32000050.6250241
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.60546951554679e-06;0;0;-1.60546951554679e-06]
+v:
+[2.95312640815906e-06;0;0;-2.95312640815906e-06]
+updated theta at the end of the cycle:
+0.0869565217391304
+
+________________________________________________________________
+Iteration 22
+y:
+[1.72265707142612e-06;0;0;-1.72265707142612e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.72265707142612e-06;0;0;-1.72265707142612e-06]
+node_start:
+1
+node_start_lambda_val:
+1.72265707142612e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.72265707142612e-06
+lambda_diff for arc 1:
+1.72265707142612e-06
+x_ij for arc 1:
+-48000027.5625131
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.72265707142612e-06;0;0;-1.72265707142612e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.72265707142612e-06;0;0;-1.72265707142612e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.72265707142612e-06
+lambda_diff:
+1.72265707142612e-06
+lambda_diff for arc 3:
+1.72265707142612e-06
+x_ij for arc 3:
+-16000027.5625131
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.72265707142612e-06;0;0;-1.72265707142612e-06]
+node_start:
+1
+node_start_lambda_val:
+1.72265707142612e-06
+node_end:
+4
+node_end_lambda_val:
+-1.72265707142612e-06
+lambda_diff:
+3.44531414285224e-06
+lambda_diff for arc 4:
+3.44531414285224e-06
+x_ij for arc 4:
+-32000055.1250263
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.74609458260198e-06;0;0;-1.74609458260198e-06]
+v:
+[3.22265778668151e-06;0;0;-3.22265778668151e-06]
+updated theta at the end of the cycle:
+0.0833333333333333
+
+________________________________________________________________
+Iteration 23
+y:
+[1.86914151627528e-06;0;0;-1.86914151627528e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.86914151627528e-06;0;0;-1.86914151627528e-06]
+node_start:
+1
+node_start_lambda_val:
+1.86914151627528e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.86914151627528e-06
+lambda_diff for arc 1:
+1.86914151627528e-06
+x_ij for arc 1:
+-48000029.9062643
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.86914151627528e-06;0;0;-1.86914151627528e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.86914151627528e-06;0;0;-1.86914151627528e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.86914151627528e-06
+lambda_diff:
+1.86914151627528e-06
+lambda_diff for arc 3:
+1.86914151627528e-06
+x_ij for arc 3:
+-16000029.9062643
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.86914151627528e-06;0;0;-1.86914151627528e-06]
+node_start:
+1
+node_start_lambda_val:
+1.86914151627528e-06
+node_end:
+4
+node_end_lambda_val:
+-1.86914151627528e-06
+lambda_diff:
+3.73828303255055e-06
+lambda_diff for arc 4:
+3.73828303255055e-06
+x_ij for arc 4:
+-32000059.8125285
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.89257902745114e-06;0;0;-1.89257902745114e-06]
+v:
+[3.50390792079189e-06;0;0;-3.50390792079189e-06]
+updated theta at the end of the cycle:
+0.08
+
+________________________________________________________________
+Iteration 24
+y:
+[2.0214853389184e-06;0;0;-2.0214853389184e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.0214853389184e-06;0;0;-2.0214853389184e-06]
+node_start:
+1
+node_start_lambda_val:
+2.0214853389184e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.0214853389184e-06
+lambda_diff for arc 1:
+2.0214853389184e-06
+x_ij for arc 1:
+-48000032.3437654
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.0214853389184e-06;0;0;-2.0214853389184e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.0214853389184e-06;0;0;-2.0214853389184e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.0214853389184e-06
+lambda_diff:
+2.0214853389184e-06
+lambda_diff for arc 3:
+2.0214853389184e-06
+x_ij for arc 3:
+-16000032.3437654
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.0214853389184e-06;0;0;-2.0214853389184e-06]
+node_start:
+1
+node_start_lambda_val:
+2.0214853389184e-06
+node_end:
+4
+node_end_lambda_val:
+-2.0214853389184e-06
+lambda_diff:
+4.04297067783681e-06
+lambda_diff for arc 4:
+4.04297067783681e-06
+x_ij for arc 4:
+-32000064.6875308
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.04492285009427e-06;0;0;-2.04492285009427e-06]
+v:
+[3.79687681049022e-06;0;0;-3.79687681049022e-06]
+updated theta at the end of the cycle:
+0.0769230769230769
+
+________________________________________________________________
+Iteration 25
+y:
+[2.1796885393555e-06;0;0;-2.1796885393555e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.1796885393555e-06;0;0;-2.1796885393555e-06]
+node_start:
+1
+node_start_lambda_val:
+2.1796885393555e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.1796885393555e-06
+lambda_diff for arc 1:
+2.1796885393555e-06
+x_ij for arc 1:
+-48000034.8750166
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.1796885393555e-06;0;0;-2.1796885393555e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.1796885393555e-06;0;0;-2.1796885393555e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.1796885393555e-06
+lambda_diff:
+2.1796885393555e-06
+lambda_diff for arc 3:
+2.1796885393555e-06
+x_ij for arc 3:
+-16000034.8750166
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.1796885393555e-06;0;0;-2.1796885393555e-06]
+node_start:
+1
+node_start_lambda_val:
+2.1796885393555e-06
+node_end:
+4
+node_end_lambda_val:
+-2.1796885393555e-06
+lambda_diff:
+4.35937707871099e-06
+lambda_diff for arc 4:
+4.35937707871099e-06
+x_ij for arc 4:
+-32000069.7500333
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.20312605053136e-06;0;0;-2.20312605053136e-06]
+v:
+[4.10156445577647e-06;0;0;-4.10156445577647e-06]
+updated theta at the end of the cycle:
+0.0740740740740741
+
+________________________________________________________________
+Iteration 26
+y:
+[2.34375111758655e-06;0;0;-2.34375111758655e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.34375111758655e-06;0;0;-2.34375111758655e-06]
+node_start:
+1
+node_start_lambda_val:
+2.34375111758655e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.34375111758655e-06
+lambda_diff for arc 1:
+2.34375111758655e-06
+x_ij for arc 1:
+-48000037.5000179
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.34375111758655e-06;0;0;-2.34375111758655e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.34375111758655e-06;0;0;-2.34375111758655e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.34375111758655e-06
+lambda_diff:
+2.34375111758655e-06
+lambda_diff for arc 3:
+2.34375111758655e-06
+x_ij for arc 3:
+-16000037.5000179
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.34375111758655e-06;0;0;-2.34375111758655e-06]
+node_start:
+1
+node_start_lambda_val:
+2.34375111758655e-06
+node_end:
+4
+node_end_lambda_val:
+-2.34375111758655e-06
+lambda_diff:
+4.68750223517311e-06
+lambda_diff for arc 4:
+4.68750223517311e-06
+x_ij for arc 4:
+-32000075.0000358
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.36718862876242e-06;0;0;-2.36718862876242e-06]
+v:
+[4.41797085665066e-06;0;0;-4.41797085665066e-06]
+updated theta at the end of the cycle:
+0.0714285714285714
+
+________________________________________________________________
+Iteration 27
+y:
+[2.51367307361158e-06;0;0;-2.51367307361158e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.51367307361158e-06;0;0;-2.51367307361158e-06]
+node_start:
+1
+node_start_lambda_val:
+2.51367307361158e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.51367307361158e-06
+lambda_diff for arc 1:
+2.51367307361158e-06
+x_ij for arc 1:
+-48000040.2187692
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.51367307361158e-06;0;0;-2.51367307361158e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.51367307361158e-06;0;0;-2.51367307361158e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.51367307361158e-06
+lambda_diff:
+2.51367307361158e-06
+lambda_diff for arc 3:
+2.51367307361158e-06
+x_ij for arc 3:
+-16000040.2187692
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.51367307361158e-06;0;0;-2.51367307361158e-06]
+node_start:
+1
+node_start_lambda_val:
+2.51367307361158e-06
+node_end:
+4
+node_end_lambda_val:
+-2.51367307361158e-06
+lambda_diff:
+5.02734614722316e-06
+lambda_diff for arc 4:
+5.02734614722316e-06
+x_ij for arc 4:
+-32000080.4375384
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.53711058478745e-06;0;0;-2.53711058478745e-06]
+v:
+[4.74609601311278e-06;0;0;-4.74609601311278e-06]
+updated theta at the end of the cycle:
+0.0689655172413793
+
+________________________________________________________________
+Iteration 28
+y:
+[2.68945440743057e-06;0;0;-2.68945440743057e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.68945440743057e-06;0;0;-2.68945440743057e-06]
+node_start:
+1
+node_start_lambda_val:
+2.68945440743057e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.68945440743057e-06
+lambda_diff for arc 1:
+2.68945440743057e-06
+x_ij for arc 1:
+-48000043.0312705
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.68945440743057e-06;0;0;-2.68945440743057e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.68945440743057e-06;0;0;-2.68945440743057e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.68945440743057e-06
+lambda_diff:
+2.68945440743057e-06
+lambda_diff for arc 3:
+2.68945440743057e-06
+x_ij for arc 3:
+-16000043.0312705
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.68945440743057e-06;0;0;-2.68945440743057e-06]
+node_start:
+1
+node_start_lambda_val:
+2.68945440743057e-06
+node_end:
+4
+node_end_lambda_val:
+-2.68945440743057e-06
+lambda_diff:
+5.37890881486114e-06
+lambda_diff for arc 4:
+5.37890881486114e-06
+x_ij for arc 4:
+-32000086.062541
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.71289191860644e-06;0;0;-2.71289191860644e-06]
+v:
+[5.08593992516283e-06;0;0;-5.08593992516283e-06]
+updated theta at the end of the cycle:
+0.0666666666666667
+
+________________________________________________________________
+Iteration 29
+y:
+[2.87109511904353e-06;0;0;-2.87109511904353e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.87109511904353e-06;0;0;-2.87109511904353e-06]
+node_start:
+1
+node_start_lambda_val:
+2.87109511904353e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.87109511904353e-06
+lambda_diff for arc 1:
+2.87109511904353e-06
+x_ij for arc 1:
+-48000045.9375219
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.87109511904353e-06;0;0;-2.87109511904353e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.87109511904353e-06;0;0;-2.87109511904353e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.87109511904353e-06
+lambda_diff:
+2.87109511904353e-06
+lambda_diff for arc 3:
+2.87109511904353e-06
+x_ij for arc 3:
+-16000045.9375219
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.87109511904353e-06;0;0;-2.87109511904353e-06]
+node_start:
+1
+node_start_lambda_val:
+2.87109511904353e-06
+node_end:
+4
+node_end_lambda_val:
+-2.87109511904353e-06
+lambda_diff:
+5.74219023808706e-06
+lambda_diff for arc 4:
+5.74219023808706e-06
+x_ij for arc 4:
+-32000091.8750438
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.8945326302194e-06;0;0;-2.8945326302194e-06]
+v:
+[5.43750259280081e-06;0;0;-5.43750259280081e-06]
+updated theta at the end of the cycle:
+0.0645161290322581
+
+________________________________________________________________
+Iteration 30
+y:
+[3.05859520845046e-06;0;0;-3.05859520845046e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.05859520845046e-06;0;0;-3.05859520845046e-06]
+node_start:
+1
+node_start_lambda_val:
+3.05859520845046e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.05859520845046e-06
+lambda_diff for arc 1:
+3.05859520845046e-06
+x_ij for arc 1:
+-48000048.9375233
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.05859520845046e-06;0;0;-3.05859520845046e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.05859520845046e-06;0;0;-3.05859520845046e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.05859520845046e-06
+lambda_diff:
+3.05859520845046e-06
+lambda_diff for arc 3:
+3.05859520845046e-06
+x_ij for arc 3:
+-16000048.9375233
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.05859520845046e-06;0;0;-3.05859520845046e-06]
+node_start:
+1
+node_start_lambda_val:
+3.05859520845046e-06
+node_end:
+4
+node_end_lambda_val:
+-3.05859520845046e-06
+lambda_diff:
+6.11719041690091e-06
+lambda_diff for arc 4:
+6.11719041690091e-06
+x_ij for arc 4:
+-32000097.8750467
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.08203271962632e-06;0;0;-3.08203271962632e-06]
+v:
+[5.80078401602673e-06;0;0;-5.80078401602673e-06]
+updated theta at the end of the cycle:
+0.0625
+
+________________________________________________________________
+Iteration 31
+y:
+[3.25195467565135e-06;0;0;-3.25195467565135e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.25195467565135e-06;0;0;-3.25195467565135e-06]
+node_start:
+1
+node_start_lambda_val:
+3.25195467565135e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.25195467565135e-06
+lambda_diff for arc 1:
+3.25195467565135e-06
+x_ij for arc 1:
+-48000052.0312748
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.25195467565135e-06;0;0;-3.25195467565135e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.25195467565135e-06;0;0;-3.25195467565135e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.25195467565135e-06
+lambda_diff:
+3.25195467565135e-06
+lambda_diff for arc 3:
+3.25195467565135e-06
+x_ij for arc 3:
+-16000052.0312748
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.25195467565135e-06;0;0;-3.25195467565135e-06]
+node_start:
+1
+node_start_lambda_val:
+3.25195467565135e-06
+node_end:
+4
+node_end_lambda_val:
+-3.25195467565135e-06
+lambda_diff:
+6.50390935130269e-06
+lambda_diff for arc 4:
+6.50390935130269e-06
+x_ij for arc 4:
+-32000104.0625496
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.27539218682721e-06;0;0;-3.27539218682721e-06]
+v:
+[6.17578419484058e-06;0;0;-6.17578419484058e-06]
+updated theta at the end of the cycle:
+0.0606060606060606
+
+________________________________________________________________
+Iteration 32
+y:
+[3.4511735206462e-06;0;0;-3.4511735206462e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.4511735206462e-06;0;0;-3.4511735206462e-06]
+node_start:
+1
+node_start_lambda_val:
+3.4511735206462e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.4511735206462e-06
+lambda_diff for arc 1:
+3.4511735206462e-06
+x_ij for arc 1:
+-48000055.2187763
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.4511735206462e-06;0;0;-3.4511735206462e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.4511735206462e-06;0;0;-3.4511735206462e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.4511735206462e-06
+lambda_diff:
+3.4511735206462e-06
+lambda_diff for arc 3:
+3.4511735206462e-06
+x_ij for arc 3:
+-16000055.2187763
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.4511735206462e-06;0;0;-3.4511735206462e-06]
+node_start:
+1
+node_start_lambda_val:
+3.4511735206462e-06
+node_end:
+4
+node_end_lambda_val:
+-3.4511735206462e-06
+lambda_diff:
+6.90234704129241e-06
+lambda_diff for arc 4:
+6.90234704129241e-06
+x_ij for arc 4:
+-32000110.4375527
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.47461103182207e-06;0;0;-3.47461103182207e-06]
+v:
+[6.56250312924237e-06;0;0;-6.56250312924237e-06]
+updated theta at the end of the cycle:
+0.0588235294117647
+
+________________________________________________________________
+Iteration 33
+y:
+[3.65625174343503e-06;0;0;-3.65625174343503e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.65625174343503e-06;0;0;-3.65625174343503e-06]
+node_start:
+1
+node_start_lambda_val:
+3.65625174343503e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.65625174343503e-06
+lambda_diff for arc 1:
+3.65625174343503e-06
+x_ij for arc 1:
+-48000058.5000279
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.65625174343503e-06;0;0;-3.65625174343503e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.65625174343503e-06;0;0;-3.65625174343503e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.65625174343503e-06
+lambda_diff:
+3.65625174343503e-06
+lambda_diff for arc 3:
+3.65625174343503e-06
+x_ij for arc 3:
+-16000058.5000279
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.65625174343503e-06;0;0;-3.65625174343503e-06]
+node_start:
+1
+node_start_lambda_val:
+3.65625174343503e-06
+node_end:
+4
+node_end_lambda_val:
+-3.65625174343503e-06
+lambda_diff:
+7.31250348687006e-06
+lambda_diff for arc 4:
+7.31250348687006e-06
+x_ij for arc 4:
+-32000117.0000558
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.67968925461089e-06;0;0;-3.67968925461089e-06]
+v:
+[6.96094081923208e-06;0;0;-6.96094081923208e-06]
+updated theta at the end of the cycle:
+0.0571428571428571
+
+________________________________________________________________
+Iteration 34
+y:
+[3.86718934401782e-06;0;0;-3.86718934401782e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.86718934401782e-06;0;0;-3.86718934401782e-06]
+node_start:
+1
+node_start_lambda_val:
+3.86718934401782e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.86718934401782e-06
+lambda_diff for arc 1:
+3.86718934401782e-06
+x_ij for arc 1:
+-48000061.8750295
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.86718934401782e-06;0;0;-3.86718934401782e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.86718934401782e-06;0;0;-3.86718934401782e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.86718934401782e-06
+lambda_diff:
+3.86718934401782e-06
+lambda_diff for arc 3:
+3.86718934401782e-06
+x_ij for arc 3:
+-16000061.8750295
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.86718934401782e-06;0;0;-3.86718934401782e-06]
+node_start:
+1
+node_start_lambda_val:
+3.86718934401782e-06
+node_end:
+4
+node_end_lambda_val:
+-3.86718934401782e-06
+lambda_diff:
+7.73437868803564e-06
+lambda_diff for arc 4:
+7.73437868803564e-06
+x_ij for arc 4:
+-32000123.750059
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.89062685519369e-06;0;0;-3.89062685519369e-06]
+v:
+[7.37109726480973e-06;0;0;-7.37109726480973e-06]
+updated theta at the end of the cycle:
+0.0555555555555556
+
+________________________________________________________________
+Iteration 35
+y:
+[4.08398632239458e-06;0;0;-4.08398632239458e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.08398632239458e-06;0;0;-4.08398632239458e-06]
+node_start:
+1
+node_start_lambda_val:
+4.08398632239458e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.08398632239458e-06
+lambda_diff for arc 1:
+4.08398632239458e-06
+x_ij for arc 1:
+-48000065.3437812
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.08398632239458e-06;0;0;-4.08398632239458e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.08398632239458e-06;0;0;-4.08398632239458e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.08398632239458e-06
+lambda_diff:
+4.08398632239458e-06
+lambda_diff for arc 3:
+4.08398632239458e-06
+x_ij for arc 3:
+-16000065.3437812
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.08398632239458e-06;0;0;-4.08398632239458e-06]
+node_start:
+1
+node_start_lambda_val:
+4.08398632239458e-06
+node_end:
+4
+node_end_lambda_val:
+-4.08398632239458e-06
+lambda_diff:
+8.16797264478915e-06
+lambda_diff for arc 4:
+8.16797264478915e-06
+x_ij for arc 4:
+-32000130.6875623
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.10742383357044e-06;0;0;-4.10742383357044e-06]
+v:
+[7.79297246597532e-06;0;0;-7.79297246597532e-06]
+updated theta at the end of the cycle:
+0.0540540540540541
+
+________________________________________________________________
+Iteration 36
+y:
+[4.3066426785653e-06;0;0;-4.3066426785653e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.3066426785653e-06;0;0;-4.3066426785653e-06]
+node_start:
+1
+node_start_lambda_val:
+4.3066426785653e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.3066426785653e-06
+lambda_diff for arc 1:
+4.3066426785653e-06
+x_ij for arc 1:
+-48000068.9062829
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.3066426785653e-06;0;0;-4.3066426785653e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.3066426785653e-06;0;0;-4.3066426785653e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.3066426785653e-06
+lambda_diff:
+4.3066426785653e-06
+lambda_diff for arc 3:
+4.3066426785653e-06
+x_ij for arc 3:
+-16000068.9062829
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.3066426785653e-06;0;0;-4.3066426785653e-06]
+node_start:
+1
+node_start_lambda_val:
+4.3066426785653e-06
+node_end:
+4
+node_end_lambda_val:
+-4.3066426785653e-06
+lambda_diff:
+8.6132853571306e-06
+lambda_diff for arc 4:
+8.6132853571306e-06
+x_ij for arc 4:
+-32000137.8125657
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.33008018974117e-06;0;0;-4.33008018974117e-06]
+v:
+[8.22656642272883e-06;0;0;-8.22656642272883e-06]
+updated theta at the end of the cycle:
+0.0526315789473684
+
+________________________________________________________________
+Iteration 37
+y:
+[4.53515841252999e-06;0;0;-4.53515841252999e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.53515841252999e-06;0;0;-4.53515841252999e-06]
+node_start:
+1
+node_start_lambda_val:
+4.53515841252999e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.53515841252999e-06
+lambda_diff for arc 1:
+4.53515841252999e-06
+x_ij for arc 1:
+-48000072.5625346
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.53515841252999e-06;0;0;-4.53515841252999e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.53515841252999e-06;0;0;-4.53515841252999e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.53515841252999e-06
+lambda_diff:
+4.53515841252999e-06
+lambda_diff for arc 3:
+4.53515841252999e-06
+x_ij for arc 3:
+-16000072.5625346
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.53515841252999e-06;0;0;-4.53515841252999e-06]
+node_start:
+1
+node_start_lambda_val:
+4.53515841252999e-06
+node_end:
+4
+node_end_lambda_val:
+-4.53515841252999e-06
+lambda_diff:
+9.07031682505998e-06
+lambda_diff for arc 4:
+9.07031682505998e-06
+x_ij for arc 4:
+-32000145.1250692
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.55859592370586e-06;0;0;-4.55859592370586e-06]
+v:
+[8.67187913507029e-06;0;0;-8.67187913507029e-06]
+updated theta at the end of the cycle:
+0.0512820512820513
+
+________________________________________________________________
+Iteration 38
+y:
+[4.76953352428865e-06;0;0;-4.76953352428865e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[4.76953352428865e-06;0;0;-4.76953352428865e-06]
+node_start:
+1
+node_start_lambda_val:
+4.76953352428865e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+4.76953352428865e-06
+lambda_diff for arc 1:
+4.76953352428865e-06
+x_ij for arc 1:
+-48000076.3125364
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[4.76953352428865e-06;0;0;-4.76953352428865e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[4.76953352428865e-06;0;0;-4.76953352428865e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-4.76953352428865e-06
+lambda_diff:
+4.76953352428865e-06
+lambda_diff for arc 3:
+4.76953352428865e-06
+x_ij for arc 3:
+-16000076.3125364
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[4.76953352428865e-06;0;0;-4.76953352428865e-06]
+node_start:
+1
+node_start_lambda_val:
+4.76953352428865e-06
+node_end:
+4
+node_end_lambda_val:
+-4.76953352428865e-06
+lambda_diff:
+9.5390670485773e-06
+lambda_diff for arc 4:
+9.5390670485773e-06
+x_ij for arc 4:
+-32000152.6250728
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[4.79297103546451e-06;0;0;-4.79297103546451e-06]
+v:
+[9.12891060299967e-06;0;0;-9.12891060299967e-06]
+updated theta at the end of the cycle:
+0.05
+
+________________________________________________________________
+Iteration 39
+y:
+[5.00976801384127e-06;0;0;-5.00976801384127e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.00976801384127e-06;0;0;-5.00976801384127e-06]
+node_start:
+1
+node_start_lambda_val:
+5.00976801384127e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.00976801384127e-06
+lambda_diff for arc 1:
+5.00976801384127e-06
+x_ij for arc 1:
+-48000080.1562882
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.00976801384127e-06;0;0;-5.00976801384127e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.00976801384127e-06;0;0;-5.00976801384127e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.00976801384127e-06
+lambda_diff:
+5.00976801384127e-06
+lambda_diff for arc 3:
+5.00976801384127e-06
+x_ij for arc 3:
+-16000080.1562882
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.00976801384127e-06;0;0;-5.00976801384127e-06]
+node_start:
+1
+node_start_lambda_val:
+5.00976801384127e-06
+node_end:
+4
+node_end_lambda_val:
+-5.00976801384127e-06
+lambda_diff:
+1.00195360276825e-05
+lambda_diff for arc 4:
+1.00195360276825e-05
+x_ij for arc 4:
+-32000160.3125764
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[5.03320552501714e-06;0;0;-5.03320552501714e-06]
+v:
+[9.59766082651699e-06;0;0;-9.59766082651699e-06]
+updated theta at the end of the cycle:
+0.0487804878048781
+
+________________________________________________________________
+Iteration 40
+y:
+[5.25586188118786e-06;0;0;-5.25586188118786e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.25586188118786e-06;0;0;-5.25586188118786e-06]
+node_start:
+1
+node_start_lambda_val:
+5.25586188118786e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.25586188118786e-06
+lambda_diff for arc 1:
+5.25586188118786e-06
+x_ij for arc 1:
+-48000084.0937901
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.25586188118786e-06;0;0;-5.25586188118786e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.25586188118786e-06;0;0;-5.25586188118786e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.25586188118786e-06
+lambda_diff:
+5.25586188118786e-06
+lambda_diff for arc 3:
+5.25586188118786e-06
+x_ij for arc 3:
+-16000084.0937901
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.25586188118786e-06;0;0;-5.25586188118786e-06]
+node_start:
+1
+node_start_lambda_val:
+5.25586188118786e-06
+node_end:
+4
+node_end_lambda_val:
+-5.25586188118786e-06
+lambda_diff:
+1.05117237623757e-05
+lambda_diff for arc 4:
+1.05117237623757e-05
+x_ij for arc 4:
+-32000168.1875802
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[5.27929939236373e-06;0;0;-5.27929939236373e-06]
+v:
+[1.00781298056222e-05;0;0;-1.00781298056222e-05]
+updated theta at the end of the cycle:
+0.0476190476190476
+
+________________________________________________________________
+Iteration 41
+y:
+[5.50781512632842e-06;0;0;-5.50781512632842e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.50781512632842e-06;0;0;-5.50781512632842e-06]
+node_start:
+1
+node_start_lambda_val:
+5.50781512632842e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.50781512632842e-06
+lambda_diff for arc 1:
+5.50781512632842e-06
+x_ij for arc 1:
+-48000088.125042
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.50781512632842e-06;0;0;-5.50781512632842e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.50781512632842e-06;0;0;-5.50781512632842e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.50781512632842e-06
+lambda_diff:
+5.50781512632842e-06
+lambda_diff for arc 3:
+5.50781512632842e-06
+x_ij for arc 3:
+-16000088.125042
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.50781512632842e-06;0;0;-5.50781512632842e-06]
+node_start:
+1
+node_start_lambda_val:
+5.50781512632842e-06
+node_end:
+4
+node_end_lambda_val:
+-5.50781512632842e-06
+lambda_diff:
+1.10156302526568e-05
+lambda_diff for arc 4:
+1.10156302526568e-05
+x_ij for arc 4:
+-32000176.250084
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[5.53125263750428e-06;0;0;-5.53125263750428e-06]
+v:
+[1.05703175403154e-05;0;0;-1.05703175403154e-05]
+updated theta at the end of the cycle:
+0.0465116279069767
+
+________________________________________________________________
+Iteration 42
+y:
+[5.76562774926294e-06;0;0;-5.76562774926294e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[5.76562774926294e-06;0;0;-5.76562774926294e-06]
+node_start:
+1
+node_start_lambda_val:
+5.76562774926294e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+5.76562774926294e-06
+lambda_diff for arc 1:
+5.76562774926294e-06
+x_ij for arc 1:
+-48000092.250044
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[5.76562774926294e-06;0;0;-5.76562774926294e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[5.76562774926294e-06;0;0;-5.76562774926294e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-5.76562774926294e-06
+lambda_diff:
+5.76562774926294e-06
+lambda_diff for arc 3:
+5.76562774926294e-06
+x_ij for arc 3:
+-16000092.250044
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[5.76562774926294e-06;0;0;-5.76562774926294e-06]
+node_start:
+1
+node_start_lambda_val:
+5.76562774926294e-06
+node_end:
+4
+node_end_lambda_val:
+-5.76562774926294e-06
+lambda_diff:
+1.15312554985259e-05
+lambda_diff for arc 4:
+1.15312554985259e-05
+x_ij for arc 4:
+-32000184.500088
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[5.78906526043881e-06;0;0;-5.78906526043881e-06]
+v:
+[1.10742240305965e-05;0;0;-1.10742240305965e-05]
+updated theta at the end of the cycle:
+0.0454545454545455
+
+________________________________________________________________
+Iteration 43
+y:
+[6.02929974999143e-06;0;0;-6.02929974999143e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[6.02929974999143e-06;0;0;-6.02929974999143e-06]
+node_start:
+1
+node_start_lambda_val:
+6.02929974999143e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+6.02929974999143e-06
+lambda_diff for arc 1:
+6.02929974999143e-06
+x_ij for arc 1:
+-48000096.468796
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[6.02929974999143e-06;0;0;-6.02929974999143e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[6.02929974999143e-06;0;0;-6.02929974999143e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-6.02929974999143e-06
+lambda_diff:
+6.02929974999143e-06
+lambda_diff for arc 3:
+6.02929974999143e-06
+x_ij for arc 3:
+-16000096.468796
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[6.02929974999143e-06;0;0;-6.02929974999143e-06]
+node_start:
+1
+node_start_lambda_val:
+6.02929974999143e-06
+node_end:
+4
+node_end_lambda_val:
+-6.02929974999143e-06
+lambda_diff:
+1.20585994999829e-05
+lambda_diff for arc 4:
+1.20585994999829e-05
+x_ij for arc 4:
+-32000192.937592
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.05273726116729e-06;0;0;-6.05273726116729e-06]
+v:
+[1.15898492764656e-05;0;0;-1.15898492764656e-05]
+updated theta at the end of the cycle:
+0.0444444444444444
+
+________________________________________________________________
+Iteration 44
+y:
+[6.29883112851388e-06;0;0;-6.29883112851388e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[6.29883112851388e-06;0;0;-6.29883112851388e-06]
+node_start:
+1
+node_start_lambda_val:
+6.29883112851388e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+6.29883112851388e-06
+lambda_diff for arc 1:
+6.29883112851388e-06
+x_ij for arc 1:
+-48000100.7812981
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[6.29883112851388e-06;0;0;-6.29883112851388e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[6.29883112851388e-06;0;0;-6.29883112851388e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-6.29883112851388e-06
+lambda_diff:
+6.29883112851388e-06
+lambda_diff for arc 3:
+6.29883112851388e-06
+x_ij for arc 3:
+-16000100.7812981
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[6.29883112851388e-06;0;0;-6.29883112851388e-06]
+node_start:
+1
+node_start_lambda_val:
+6.29883112851388e-06
+node_end:
+4
+node_end_lambda_val:
+-6.29883112851388e-06
+lambda_diff:
+1.25976622570278e-05
+lambda_diff for arc 4:
+1.25976622570278e-05
+x_ij for arc 4:
+-32000201.5625961
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.32226863968975e-06;0;0;-6.32226863968975e-06]
+v:
+[1.21171932779225e-05;0;0;-1.21171932779225e-05]
+updated theta at the end of the cycle:
+0.0434782608695652
+
+________________________________________________________________
+Iteration 45
+y:
+[6.57422188483031e-06;0;0;-6.57422188483031e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[6.57422188483031e-06;0;0;-6.57422188483031e-06]
+node_start:
+1
+node_start_lambda_val:
+6.57422188483031e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+6.57422188483031e-06
+lambda_diff for arc 1:
+6.57422188483031e-06
+x_ij for arc 1:
+-48000105.1875502
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[6.57422188483031e-06;0;0;-6.57422188483031e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[6.57422188483031e-06;0;0;-6.57422188483031e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-6.57422188483031e-06
+lambda_diff:
+6.57422188483031e-06
+lambda_diff for arc 3:
+6.57422188483031e-06
+x_ij for arc 3:
+-16000105.1875502
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[6.57422188483031e-06;0;0;-6.57422188483031e-06]
+node_start:
+1
+node_start_lambda_val:
+6.57422188483031e-06
+node_end:
+4
+node_end_lambda_val:
+-6.57422188483031e-06
+lambda_diff:
+1.31484437696606e-05
+lambda_diff for arc 4:
+1.31484437696606e-05
+x_ij for arc 4:
+-32000210.3751003
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.59765939600617e-06;0;0;-6.59765939600617e-06]
+v:
+[1.26562560349675e-05;0;0;-1.26562560349675e-05]
+updated theta at the end of the cycle:
+0.0425531914893617
+
+________________________________________________________________
+Iteration 46
+y:
+[6.8554720189407e-06;0;0;-6.8554720189407e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[6.8554720189407e-06;0;0;-6.8554720189407e-06]
+node_start:
+1
+node_start_lambda_val:
+6.8554720189407e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+6.8554720189407e-06
+lambda_diff for arc 1:
+6.8554720189407e-06
+x_ij for arc 1:
+-48000109.6875523
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[6.8554720189407e-06;0;0;-6.8554720189407e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[6.8554720189407e-06;0;0;-6.8554720189407e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-6.8554720189407e-06
+lambda_diff:
+6.8554720189407e-06
+lambda_diff for arc 3:
+6.8554720189407e-06
+x_ij for arc 3:
+-16000109.6875523
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[6.8554720189407e-06;0;0;-6.8554720189407e-06]
+node_start:
+1
+node_start_lambda_val:
+6.8554720189407e-06
+node_end:
+4
+node_end_lambda_val:
+-6.8554720189407e-06
+lambda_diff:
+1.37109440378814e-05
+lambda_diff for arc 4:
+1.37109440378814e-05
+x_ij for arc 4:
+-32000219.3751046
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[6.87890953011656e-06;0;0;-6.87890953011656e-06]
+v:
+[1.32070375476003e-05;0;0;-1.32070375476003e-05]
+updated theta at the end of the cycle:
+0.0416666666666667
+
+________________________________________________________________
+Iteration 47
+y:
+[7.14258153084505e-06;0;0;-7.14258153084505e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[7.14258153084505e-06;0;0;-7.14258153084505e-06]
+node_start:
+1
+node_start_lambda_val:
+7.14258153084505e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+7.14258153084505e-06
+lambda_diff for arc 1:
+7.14258153084505e-06
+x_ij for arc 1:
+-48000114.2813045
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[7.14258153084505e-06;0;0;-7.14258153084505e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[7.14258153084505e-06;0;0;-7.14258153084505e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-7.14258153084505e-06
+lambda_diff:
+7.14258153084505e-06
+lambda_diff for arc 3:
+7.14258153084505e-06
+x_ij for arc 3:
+-16000114.2813045
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[7.14258153084505e-06;0;0;-7.14258153084505e-06]
+node_start:
+1
+node_start_lambda_val:
+7.14258153084505e-06
+node_end:
+4
+node_end_lambda_val:
+-7.14258153084505e-06
+lambda_diff:
+1.42851630616901e-05
+lambda_diff for arc 4:
+1.42851630616901e-05
+x_ij for arc 4:
+-32000228.562609
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[7.16601904202092e-06;0;0;-7.16601904202092e-06]
+v:
+[1.37695378158211e-05;0;0;-1.37695378158211e-05]
+updated theta at the end of the cycle:
+0.0408163265306122
+
+________________________________________________________________
+Iteration 48
+y:
+[7.43555042054337e-06;0;0;-7.43555042054337e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[7.43555042054337e-06;0;0;-7.43555042054337e-06]
+node_start:
+1
+node_start_lambda_val:
+7.43555042054337e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+7.43555042054337e-06
+lambda_diff for arc 1:
+7.43555042054337e-06
+x_ij for arc 1:
+-48000118.9688067
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[7.43555042054337e-06;0;0;-7.43555042054337e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[7.43555042054337e-06;0;0;-7.43555042054337e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-7.43555042054337e-06
+lambda_diff:
+7.43555042054337e-06
+lambda_diff for arc 3:
+7.43555042054337e-06
+x_ij for arc 3:
+-16000118.9688067
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[7.43555042054337e-06;0;0;-7.43555042054337e-06]
+node_start:
+1
+node_start_lambda_val:
+7.43555042054337e-06
+node_end:
+4
+node_end_lambda_val:
+-7.43555042054337e-06
+lambda_diff:
+1.48711008410867e-05
+lambda_diff for arc 4:
+1.48711008410867e-05
+x_ij for arc 4:
+-32000237.9376135
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[7.45898793171924e-06;0;0;-7.45898793171924e-06]
+v:
+[1.43437568396298e-05;0;0;-1.43437568396298e-05]
+updated theta at the end of the cycle:
+0.04
+
+________________________________________________________________
+Iteration 49
+y:
+[7.73437868803566e-06;0;0;-7.73437868803566e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[7.73437868803566e-06;0;0;-7.73437868803566e-06]
+node_start:
+1
+node_start_lambda_val:
+7.73437868803566e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+7.73437868803566e-06
+lambda_diff for arc 1:
+7.73437868803566e-06
+x_ij for arc 1:
+-48000123.750059
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[7.73437868803566e-06;0;0;-7.73437868803566e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[7.73437868803566e-06;0;0;-7.73437868803566e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-7.73437868803566e-06
+lambda_diff:
+7.73437868803566e-06
+lambda_diff for arc 3:
+7.73437868803566e-06
+x_ij for arc 3:
+-16000123.750059
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[7.73437868803566e-06;0;0;-7.73437868803566e-06]
+node_start:
+1
+node_start_lambda_val:
+7.73437868803566e-06
+node_end:
+4
+node_end_lambda_val:
+-7.73437868803566e-06
+lambda_diff:
+1.54687573760713e-05
+lambda_diff for arc 4:
+1.54687573760713e-05
+x_ij for arc 4:
+-32000247.500118
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[7.75781619921153e-06;0;0;-7.75781619921153e-06]
+v:
+[1.49296946190264e-05;0;0;-1.49296946190264e-05]
+updated theta at the end of the cycle:
+0.0392156862745098
+
+________________________________________________________________
+Iteration 50
+y:
+[8.03906633332192e-06;0;0;-8.03906633332192e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.03906633332192e-06;0;0;-8.03906633332192e-06]
+node_start:
+1
+node_start_lambda_val:
+8.03906633332192e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.03906633332192e-06
+lambda_diff for arc 1:
+8.03906633332192e-06
+x_ij for arc 1:
+-48000128.6250613
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.03906633332192e-06;0;0;-8.03906633332192e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.03906633332192e-06;0;0;-8.03906633332192e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.03906633332192e-06
+lambda_diff:
+8.03906633332192e-06
+lambda_diff for arc 3:
+8.03906633332192e-06
+x_ij for arc 3:
+-16000128.6250613
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.03906633332192e-06;0;0;-8.03906633332192e-06]
+node_start:
+1
+node_start_lambda_val:
+8.03906633332192e-06
+node_end:
+4
+node_end_lambda_val:
+-8.03906633332192e-06
+lambda_diff:
+1.60781326666438e-05
+lambda_diff for arc 4:
+1.60781326666438e-05
+x_ij for arc 4:
+-32000257.2501227
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[8.06250384449778e-06;0;0;-8.06250384449778e-06]
+v:
+[1.5527351154011e-05;0;0;-1.5527351154011e-05]
+updated theta at the end of the cycle:
+0.0384615384615385
+
+________________________________________________________________
+Iteration 51
+y:
+[8.34961335640214e-06;0;0;-8.34961335640214e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.34961335640214e-06;0;0;-8.34961335640214e-06]
+node_start:
+1
+node_start_lambda_val:
+8.34961335640214e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.34961335640214e-06
+lambda_diff for arc 1:
+8.34961335640214e-06
+x_ij for arc 1:
+-48000133.5938137
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.34961335640214e-06;0;0;-8.34961335640214e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.34961335640214e-06;0;0;-8.34961335640214e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.34961335640214e-06
+lambda_diff:
+8.34961335640214e-06
+lambda_diff for arc 3:
+8.34961335640214e-06
+x_ij for arc 3:
+-16000133.5938137
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.34961335640214e-06;0;0;-8.34961335640214e-06]
+node_start:
+1
+node_start_lambda_val:
+8.34961335640214e-06
+node_end:
+4
+node_end_lambda_val:
+-8.34961335640214e-06
+lambda_diff:
+1.66992267128043e-05
+lambda_diff for arc 4:
+1.66992267128043e-05
+x_ij for arc 4:
+-32000267.1876274
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[8.373050867578e-06;0;0;-8.373050867578e-06]
+v:
+[1.61367264445835e-05;0;0;-1.61367264445835e-05]
+updated theta at the end of the cycle:
+0.0377358490566038
+
+________________________________________________________________
+Iteration 52
+y:
+[8.66601975727633e-06;0;0;-8.66601975727633e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.66601975727633e-06;0;0;-8.66601975727633e-06]
+node_start:
+1
+node_start_lambda_val:
+8.66601975727633e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.66601975727633e-06
+lambda_diff for arc 1:
+8.66601975727633e-06
+x_ij for arc 1:
+-48000138.6563161
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.66601975727633e-06;0;0;-8.66601975727633e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.66601975727633e-06;0;0;-8.66601975727633e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.66601975727633e-06
+lambda_diff:
+8.66601975727633e-06
+lambda_diff for arc 3:
+8.66601975727633e-06
+x_ij for arc 3:
+-16000138.6563161
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.66601975727633e-06;0;0;-8.66601975727633e-06]
+node_start:
+1
+node_start_lambda_val:
+8.66601975727633e-06
+node_end:
+4
+node_end_lambda_val:
+-8.66601975727633e-06
+lambda_diff:
+1.73320395145527e-05
+lambda_diff for arc 4:
+1.73320395145527e-05
+x_ij for arc 4:
+-32000277.3126322
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[8.68945726845219e-06;0;0;-8.68945726845219e-06]
+v:
+[1.6757820490744e-05;0;0;-1.6757820490744e-05]
+updated theta at the end of the cycle:
+0.037037037037037
+
+________________________________________________________________
+Iteration 53
+y:
+[8.98828553594448e-06;0;0;-8.98828553594448e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[8.98828553594448e-06;0;0;-8.98828553594448e-06]
+node_start:
+1
+node_start_lambda_val:
+8.98828553594448e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+8.98828553594448e-06
+lambda_diff for arc 1:
+8.98828553594448e-06
+x_ij for arc 1:
+-48000143.8125686
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[8.98828553594448e-06;0;0;-8.98828553594448e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[8.98828553594448e-06;0;0;-8.98828553594448e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-8.98828553594448e-06
+lambda_diff:
+8.98828553594448e-06
+lambda_diff for arc 3:
+8.98828553594448e-06
+x_ij for arc 3:
+-16000143.8125686
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[8.98828553594448e-06;0;0;-8.98828553594448e-06]
+node_start:
+1
+node_start_lambda_val:
+8.98828553594448e-06
+node_end:
+4
+node_end_lambda_val:
+-8.98828553594448e-06
+lambda_diff:
+1.7976571071889e-05
+lambda_diff for arc 4:
+1.7976571071889e-05
+x_ij for arc 4:
+-32000287.6251372
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[9.01172304712034e-06;0;0;-9.01172304712034e-06]
+v:
+[1.73906332924923e-05;0;0;-1.73906332924923e-05]
+updated theta at the end of the cycle:
+0.0363636363636364
+
+________________________________________________________________
+Iteration 54
+y:
+[9.3164106924066e-06;0;0;-9.3164106924066e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[9.3164106924066e-06;0;0;-9.3164106924066e-06]
+node_start:
+1
+node_start_lambda_val:
+9.3164106924066e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+9.3164106924066e-06
+lambda_diff for arc 1:
+9.3164106924066e-06
+x_ij for arc 1:
+-48000149.0625711
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[9.3164106924066e-06;0;0;-9.3164106924066e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[9.3164106924066e-06;0;0;-9.3164106924066e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-9.3164106924066e-06
+lambda_diff:
+9.3164106924066e-06
+lambda_diff for arc 3:
+9.3164106924066e-06
+x_ij for arc 3:
+-16000149.0625711
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[9.3164106924066e-06;0;0;-9.3164106924066e-06]
+node_start:
+1
+node_start_lambda_val:
+9.3164106924066e-06
+node_end:
+4
+node_end_lambda_val:
+-9.3164106924066e-06
+lambda_diff:
+1.86328213848132e-05
+lambda_diff for arc 4:
+1.86328213848132e-05
+x_ij for arc 4:
+-32000298.1251422
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[9.33984820358246e-06;0;0;-9.33984820358246e-06]
+v:
+[1.80351648498286e-05;0;0;-1.80351648498286e-05]
+updated theta at the end of the cycle:
+0.0357142857142857
+
+________________________________________________________________
+Iteration 55
+y:
+[9.65039522666268e-06;0;0;-9.65039522666268e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[9.65039522666268e-06;0;0;-9.65039522666268e-06]
+node_start:
+1
+node_start_lambda_val:
+9.65039522666268e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+9.65039522666268e-06
+lambda_diff for arc 1:
+9.65039522666268e-06
+x_ij for arc 1:
+-48000154.4063236
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[9.65039522666268e-06;0;0;-9.65039522666268e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[9.65039522666268e-06;0;0;-9.65039522666268e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-9.65039522666268e-06
+lambda_diff:
+9.65039522666268e-06
+lambda_diff for arc 3:
+9.65039522666268e-06
+x_ij for arc 3:
+-16000154.4063236
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[9.65039522666268e-06;0;0;-9.65039522666268e-06]
+node_start:
+1
+node_start_lambda_val:
+9.65039522666268e-06
+node_end:
+4
+node_end_lambda_val:
+-9.65039522666268e-06
+lambda_diff:
+1.93007904533254e-05
+lambda_diff for arc 4:
+1.93007904533254e-05
+x_ij for arc 4:
+-32000308.8126473
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[9.67383273783855e-06;0;0;-9.67383273783855e-06]
+v:
+[1.86914151627529e-05;0;0;-1.86914151627529e-05]
+updated theta at the end of the cycle:
+0.0350877192982456
+
+________________________________________________________________
+Iteration 56
+y:
+[9.99023913871274e-06;0;0;-9.99023913871274e-06]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[9.99023913871274e-06;0;0;-9.99023913871274e-06]
+node_start:
+1
+node_start_lambda_val:
+9.99023913871274e-06
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+9.99023913871274e-06
+lambda_diff for arc 1:
+9.99023913871274e-06
+x_ij for arc 1:
+-48000159.8438262
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[9.99023913871274e-06;0;0;-9.99023913871274e-06]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[9.99023913871274e-06;0;0;-9.99023913871274e-06]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-9.99023913871274e-06
+lambda_diff:
+9.99023913871274e-06
+lambda_diff for arc 3:
+9.99023913871274e-06
+x_ij for arc 3:
+-16000159.8438262
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[9.99023913871274e-06;0;0;-9.99023913871274e-06]
+node_start:
+1
+node_start_lambda_val:
+9.99023913871274e-06
+node_end:
+4
+node_end_lambda_val:
+-9.99023913871274e-06
+lambda_diff:
+1.99804782774255e-05
+lambda_diff for arc 4:
+1.99804782774255e-05
+x_ij for arc 4:
+-32000319.6876524
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.00136766498886e-05;0;0;-1.00136766498886e-05]
+v:
+[1.9359384231265e-05;0;0;-1.9359384231265e-05]
+updated theta at the end of the cycle:
+0.0344827586206897
+
+________________________________________________________________
+Iteration 57
+y:
+[1.03359424285568e-05;0;0;-1.03359424285568e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.03359424285568e-05;0;0;-1.03359424285568e-05]
+node_start:
+1
+node_start_lambda_val:
+1.03359424285568e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.03359424285568e-05
+lambda_diff for arc 1:
+1.03359424285568e-05
+x_ij for arc 1:
+-48000165.3750789
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.03359424285568e-05;0;0;-1.03359424285568e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.03359424285568e-05;0;0;-1.03359424285568e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.03359424285568e-05
+lambda_diff:
+1.03359424285568e-05
+lambda_diff for arc 3:
+1.03359424285568e-05
+x_ij for arc 3:
+-16000165.3750789
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.03359424285568e-05;0;0;-1.03359424285568e-05]
+node_start:
+1
+node_start_lambda_val:
+1.03359424285568e-05
+node_end:
+4
+node_end_lambda_val:
+-1.03359424285568e-05
+lambda_diff:
+2.06718848571135e-05
+lambda_diff for arc 4:
+2.06718848571135e-05
+x_ij for arc 4:
+-32000330.7501577
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.03593799397326e-05;0;0;-1.03593799397326e-05]
+v:
+[2.00390720553651e-05;0;0;-2.00390720553651e-05]
+updated theta at the end of the cycle:
+0.0338983050847458
+
+________________________________________________________________
+Iteration 58
+y:
+[1.06875050961947e-05;0;0;-1.06875050961947e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.06875050961947e-05;0;0;-1.06875050961947e-05]
+node_start:
+1
+node_start_lambda_val:
+1.06875050961947e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.06875050961947e-05
+lambda_diff for arc 1:
+1.06875050961947e-05
+x_ij for arc 1:
+-48000171.0000815
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.06875050961947e-05;0;0;-1.06875050961947e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.06875050961947e-05;0;0;-1.06875050961947e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.06875050961947e-05
+lambda_diff:
+1.06875050961947e-05
+lambda_diff for arc 3:
+1.06875050961947e-05
+x_ij for arc 3:
+-16000171.0000815
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.06875050961947e-05;0;0;-1.06875050961947e-05]
+node_start:
+1
+node_start_lambda_val:
+1.06875050961947e-05
+node_end:
+4
+node_end_lambda_val:
+-1.06875050961947e-05
+lambda_diff:
+2.13750101923895e-05
+lambda_diff for arc 4:
+2.13750101923895e-05
+x_ij for arc 4:
+-32000342.0001631
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.07109426073706e-05;0;0;-1.07109426073706e-05]
+v:
+[2.07304786350532e-05;0;0;-2.07304786350532e-05]
+updated theta at the end of the cycle:
+0.0333333333333333
+
+________________________________________________________________
+Iteration 59
+y:
+[1.10449271416267e-05;0;0;-1.10449271416267e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.10449271416267e-05;0;0;-1.10449271416267e-05]
+node_start:
+1
+node_start_lambda_val:
+1.10449271416267e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.10449271416267e-05
+lambda_diff for arc 1:
+1.10449271416267e-05
+x_ij for arc 1:
+-48000176.7188343
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.10449271416267e-05;0;0;-1.10449271416267e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.10449271416267e-05;0;0;-1.10449271416267e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.10449271416267e-05
+lambda_diff:
+1.10449271416267e-05
+lambda_diff for arc 3:
+1.10449271416267e-05
+x_ij for arc 3:
+-16000176.7188343
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.10449271416267e-05;0;0;-1.10449271416267e-05]
+node_start:
+1
+node_start_lambda_val:
+1.10449271416267e-05
+node_end:
+4
+node_end_lambda_val:
+-1.10449271416267e-05
+lambda_diff:
+2.20898542832534e-05
+lambda_diff for arc 4:
+2.20898542832534e-05
+x_ij for arc 4:
+-32000353.4376685
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.10683646528026e-05;0;0;-1.10683646528026e-05]
+v:
+[2.14336039703292e-05;0;0;-2.14336039703292e-05]
+updated theta at the end of the cycle:
+0.0327868852459016
+
+________________________________________________________________
+Iteration 60
+y:
+[1.14082085648526e-05;0;0;-1.14082085648526e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.14082085648526e-05;0;0;-1.14082085648526e-05]
+node_start:
+1
+node_start_lambda_val:
+1.14082085648526e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.14082085648526e-05
+lambda_diff for arc 1:
+1.14082085648526e-05
+x_ij for arc 1:
+-48000182.531337
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.14082085648526e-05;0;0;-1.14082085648526e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.14082085648526e-05;0;0;-1.14082085648526e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.14082085648526e-05
+lambda_diff:
+1.14082085648526e-05
+lambda_diff for arc 3:
+1.14082085648526e-05
+x_ij for arc 3:
+-16000182.531337
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.14082085648526e-05;0;0;-1.14082085648526e-05]
+node_start:
+1
+node_start_lambda_val:
+1.14082085648526e-05
+node_end:
+4
+node_end_lambda_val:
+-1.14082085648526e-05
+lambda_diff:
+2.28164171297052e-05
+lambda_diff for arc 4:
+2.28164171297052e-05
+x_ij for arc 4:
+-32000365.0626741
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.14316460760285e-05;0;0;-1.14316460760285e-05]
+v:
+[2.21484480611931e-05;0;0;-2.21484480611931e-05]
+updated theta at the end of the cycle:
+0.032258064516129
+
+________________________________________________________________
+Iteration 61
+y:
+[1.17773493658725e-05;0;0;-1.17773493658725e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.17773493658725e-05;0;0;-1.17773493658725e-05]
+node_start:
+1
+node_start_lambda_val:
+1.17773493658725e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.17773493658725e-05
+lambda_diff for arc 1:
+1.17773493658725e-05
+x_ij for arc 1:
+-48000188.4375899
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.17773493658725e-05;0;0;-1.17773493658725e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.17773493658725e-05;0;0;-1.17773493658725e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.17773493658725e-05
+lambda_diff:
+1.17773493658725e-05
+lambda_diff for arc 3:
+1.17773493658725e-05
+x_ij for arc 3:
+-16000188.4375899
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.17773493658725e-05;0;0;-1.17773493658725e-05]
+node_start:
+1
+node_start_lambda_val:
+1.17773493658725e-05
+node_end:
+4
+node_end_lambda_val:
+-1.17773493658725e-05
+lambda_diff:
+2.3554698731745e-05
+lambda_diff for arc 4:
+2.3554698731745e-05
+x_ij for arc 4:
+-32000376.8751797
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.18007868770484e-05;0;0;-1.18007868770484e-05]
+v:
+[2.28750109076449e-05;0;0;-2.28750109076449e-05]
+updated theta at the end of the cycle:
+0.0317460317460317
+
+________________________________________________________________
+Iteration 62
+y:
+[1.21523495446863e-05;0;0;-1.21523495446863e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.21523495446863e-05;0;0;-1.21523495446863e-05]
+node_start:
+1
+node_start_lambda_val:
+1.21523495446863e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.21523495446863e-05
+lambda_diff for arc 1:
+1.21523495446863e-05
+x_ij for arc 1:
+-48000194.4375927
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.21523495446863e-05;0;0;-1.21523495446863e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.21523495446863e-05;0;0;-1.21523495446863e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.21523495446863e-05
+lambda_diff:
+1.21523495446863e-05
+lambda_diff for arc 3:
+1.21523495446863e-05
+x_ij for arc 3:
+-16000194.4375927
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.21523495446863e-05;0;0;-1.21523495446863e-05]
+node_start:
+1
+node_start_lambda_val:
+1.21523495446863e-05
+node_end:
+4
+node_end_lambda_val:
+-1.21523495446863e-05
+lambda_diff:
+2.43046990893727e-05
+lambda_diff for arc 4:
+2.43046990893727e-05
+x_ij for arc 4:
+-32000388.8751854
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.21757870558622e-05;0;0;-1.21757870558622e-05]
+v:
+[2.36132925096847e-05;0;0;-2.36132925096847e-05]
+updated theta at the end of the cycle:
+0.03125
+
+________________________________________________________________
+Iteration 63
+y:
+[1.25332091012942e-05;0;0;-1.25332091012942e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.25332091012942e-05;0;0;-1.25332091012942e-05]
+node_start:
+1
+node_start_lambda_val:
+1.25332091012942e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.25332091012942e-05
+lambda_diff for arc 1:
+1.25332091012942e-05
+x_ij for arc 1:
+-48000200.5313456
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.25332091012942e-05;0;0;-1.25332091012942e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.25332091012942e-05;0;0;-1.25332091012942e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.25332091012942e-05
+lambda_diff:
+1.25332091012942e-05
+lambda_diff for arc 3:
+1.25332091012942e-05
+x_ij for arc 3:
+-16000200.5313456
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.25332091012942e-05;0;0;-1.25332091012942e-05]
+node_start:
+1
+node_start_lambda_val:
+1.25332091012942e-05
+node_end:
+4
+node_end_lambda_val:
+-1.25332091012942e-05
+lambda_diff:
+2.50664182025883e-05
+lambda_diff for arc 4:
+2.50664182025883e-05
+x_ij for arc 4:
+-32000401.0626912
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.255664661247e-05;0;0;-1.255664661247e-05]
+v:
+[2.43632928673124e-05;0;0;-2.43632928673124e-05]
+updated theta at the end of the cycle:
+0.0307692307692308
+
+________________________________________________________________
+Iteration 64
+y:
+[1.2919928035696e-05;0;0;-1.2919928035696e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.2919928035696e-05;0;0;-1.2919928035696e-05]
+node_start:
+1
+node_start_lambda_val:
+1.2919928035696e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.2919928035696e-05
+lambda_diff for arc 1:
+1.2919928035696e-05
+x_ij for arc 1:
+-48000206.7188486
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.2919928035696e-05;0;0;-1.2919928035696e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.2919928035696e-05;0;0;-1.2919928035696e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.2919928035696e-05
+lambda_diff:
+1.2919928035696e-05
+lambda_diff for arc 3:
+1.2919928035696e-05
+x_ij for arc 3:
+-16000206.7188486
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.2919928035696e-05;0;0;-1.2919928035696e-05]
+node_start:
+1
+node_start_lambda_val:
+1.2919928035696e-05
+node_end:
+4
+node_end_lambda_val:
+-1.2919928035696e-05
+lambda_diff:
+2.58398560713919e-05
+lambda_diff for arc 4:
+2.58398560713919e-05
+x_ij for arc 4:
+-32000413.4376971
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.29433655468718e-05;0;0;-1.29433655468718e-05]
+v:
+[2.51250119805281e-05;0;0;-2.51250119805281e-05]
+updated theta at the end of the cycle:
+0.0303030303030303
+
+________________________________________________________________
+Iteration 65
+y:
+[1.33125063478917e-05;0;0;-1.33125063478917e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.33125063478917e-05;0;0;-1.33125063478917e-05]
+node_start:
+1
+node_start_lambda_val:
+1.33125063478917e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.33125063478917e-05
+lambda_diff for arc 1:
+1.33125063478917e-05
+x_ij for arc 1:
+-48000213.0001016
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.33125063478917e-05;0;0;-1.33125063478917e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.33125063478917e-05;0;0;-1.33125063478917e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.33125063478917e-05
+lambda_diff:
+1.33125063478917e-05
+lambda_diff for arc 3:
+1.33125063478917e-05
+x_ij for arc 3:
+-16000213.0001016
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.33125063478917e-05;0;0;-1.33125063478917e-05]
+node_start:
+1
+node_start_lambda_val:
+1.33125063478917e-05
+node_end:
+4
+node_end_lambda_val:
+-1.33125063478917e-05
+lambda_diff:
+2.66250126957834e-05
+lambda_diff for arc 4:
+2.66250126957834e-05
+x_ij for arc 4:
+-32000426.0002031
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.33359438590676e-05;0;0;-1.33359438590676e-05]
+v:
+[2.58984498493316e-05;0;0;-2.58984498493316e-05]
+updated theta at the end of the cycle:
+0.0298507462686567
+
+________________________________________________________________
+Iteration 66
+y:
+[1.37109440378814e-05;0;0;-1.37109440378814e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.37109440378814e-05;0;0;-1.37109440378814e-05]
+node_start:
+1
+node_start_lambda_val:
+1.37109440378814e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.37109440378814e-05
+lambda_diff for arc 1:
+1.37109440378814e-05
+x_ij for arc 1:
+-48000219.3751046
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.37109440378814e-05;0;0;-1.37109440378814e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.37109440378814e-05;0;0;-1.37109440378814e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.37109440378814e-05
+lambda_diff:
+1.37109440378814e-05
+lambda_diff for arc 3:
+1.37109440378814e-05
+x_ij for arc 3:
+-16000219.3751046
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.37109440378814e-05;0;0;-1.37109440378814e-05]
+node_start:
+1
+node_start_lambda_val:
+1.37109440378814e-05
+node_end:
+4
+node_end_lambda_val:
+-1.37109440378814e-05
+lambda_diff:
+2.74218880757628e-05
+lambda_diff for arc 4:
+2.74218880757628e-05
+x_ij for arc 4:
+-32000438.7502092
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.37343815490573e-05;0;0;-1.37343815490573e-05]
+v:
+[2.66836064737232e-05;0;0;-2.66836064737232e-05]
+updated theta at the end of the cycle:
+0.0294117647058824
+
+________________________________________________________________
+Iteration 67
+y:
+[1.41152411056651e-05;0;0;-1.41152411056651e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.41152411056651e-05;0;0;-1.41152411056651e-05]
+node_start:
+1
+node_start_lambda_val:
+1.41152411056651e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.41152411056651e-05
+lambda_diff for arc 1:
+1.41152411056651e-05
+x_ij for arc 1:
+-48000225.8438577
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.41152411056651e-05;0;0;-1.41152411056651e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.41152411056651e-05;0;0;-1.41152411056651e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.41152411056651e-05
+lambda_diff:
+1.41152411056651e-05
+lambda_diff for arc 3:
+1.41152411056651e-05
+x_ij for arc 3:
+-16000225.8438577
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.41152411056651e-05;0;0;-1.41152411056651e-05]
+node_start:
+1
+node_start_lambda_val:
+1.41152411056651e-05
+node_end:
+4
+node_end_lambda_val:
+-1.41152411056651e-05
+lambda_diff:
+2.82304822113302e-05
+lambda_diff for arc 4:
+2.82304822113302e-05
+x_ij for arc 4:
+-32000451.6877154
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.4138678616841e-05;0;0;-1.4138678616841e-05]
+v:
+[2.74804818537026e-05;0;0;-2.74804818537026e-05]
+updated theta at the end of the cycle:
+0.0289855072463768
+
+________________________________________________________________
+Iteration 68
+y:
+[1.45253975512428e-05;0;0;-1.45253975512428e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.45253975512428e-05;0;0;-1.45253975512428e-05]
+node_start:
+1
+node_start_lambda_val:
+1.45253975512428e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.45253975512428e-05
+lambda_diff for arc 1:
+1.45253975512428e-05
+x_ij for arc 1:
+-48000232.4063608
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.45253975512428e-05;0;0;-1.45253975512428e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.45253975512428e-05;0;0;-1.45253975512428e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.45253975512428e-05
+lambda_diff:
+1.45253975512428e-05
+lambda_diff for arc 3:
+1.45253975512428e-05
+x_ij for arc 3:
+-16000232.4063608
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.45253975512428e-05;0;0;-1.45253975512428e-05]
+node_start:
+1
+node_start_lambda_val:
+1.45253975512428e-05
+node_end:
+4
+node_end_lambda_val:
+-1.45253975512428e-05
+lambda_diff:
+2.90507951024855e-05
+lambda_diff for arc 4:
+2.90507951024855e-05
+x_ij for arc 4:
+-32000464.8127216
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.45488350624186e-05;0;0;-1.45488350624186e-05]
+v:
+[2.82890759892699e-05;0;0;-2.82890759892699e-05]
+updated theta at the end of the cycle:
+0.0285714285714286
+
+________________________________________________________________
+Iteration 69
+y:
+[1.49414133746144e-05;0;0;-1.49414133746144e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.49414133746144e-05;0;0;-1.49414133746144e-05]
+node_start:
+1
+node_start_lambda_val:
+1.49414133746144e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.49414133746144e-05
+lambda_diff for arc 1:
+1.49414133746144e-05
+x_ij for arc 1:
+-48000239.062614
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.49414133746144e-05;0;0;-1.49414133746144e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.49414133746144e-05;0;0;-1.49414133746144e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.49414133746144e-05
+lambda_diff:
+1.49414133746144e-05
+lambda_diff for arc 3:
+1.49414133746144e-05
+x_ij for arc 3:
+-16000239.062614
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.49414133746144e-05;0;0;-1.49414133746144e-05]
+node_start:
+1
+node_start_lambda_val:
+1.49414133746144e-05
+node_end:
+4
+node_end_lambda_val:
+-1.49414133746144e-05
+lambda_diff:
+2.98828267492288e-05
+lambda_diff for arc 4:
+2.98828267492288e-05
+x_ij for arc 4:
+-32000478.125228
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.49648508857902e-05;0;0;-1.49648508857902e-05]
+v:
+[2.91093888804253e-05;0;0;-2.91093888804253e-05]
+updated theta at the end of the cycle:
+0.028169014084507
+
+________________________________________________________________
+Iteration 70
+y:
+[1.536328857578e-05;0;0;-1.536328857578e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.536328857578e-05;0;0;-1.536328857578e-05]
+node_start:
+1
+node_start_lambda_val:
+1.536328857578e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.536328857578e-05
+lambda_diff for arc 1:
+1.536328857578e-05
+x_ij for arc 1:
+-48000245.8126172
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.536328857578e-05;0;0;-1.536328857578e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.536328857578e-05;0;0;-1.536328857578e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.536328857578e-05
+lambda_diff:
+1.536328857578e-05
+lambda_diff for arc 3:
+1.536328857578e-05
+x_ij for arc 3:
+-16000245.8126172
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.536328857578e-05;0;0;-1.536328857578e-05]
+node_start:
+1
+node_start_lambda_val:
+1.536328857578e-05
+node_end:
+4
+node_end_lambda_val:
+-1.536328857578e-05
+lambda_diff:
+3.07265771515599e-05
+lambda_diff for arc 4:
+3.07265771515599e-05
+x_ij for arc 4:
+-32000491.6252344
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.53867260869558e-05;0;0;-1.53867260869558e-05]
+v:
+[2.99414205271685e-05;0;0;-2.99414205271685e-05]
+updated theta at the end of the cycle:
+0.0277777777777778
+
+________________________________________________________________
+Iteration 71
+y:
+[1.57910231547395e-05;0;0;-1.57910231547395e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.57910231547395e-05;0;0;-1.57910231547395e-05]
+node_start:
+1
+node_start_lambda_val:
+1.57910231547395e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.57910231547395e-05
+lambda_diff for arc 1:
+1.57910231547395e-05
+x_ij for arc 1:
+-48000252.6563705
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.57910231547395e-05;0;0;-1.57910231547395e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.57910231547395e-05;0;0;-1.57910231547395e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.57910231547395e-05
+lambda_diff:
+1.57910231547395e-05
+lambda_diff for arc 3:
+1.57910231547395e-05
+x_ij for arc 3:
+-16000252.6563705
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.57910231547395e-05;0;0;-1.57910231547395e-05]
+node_start:
+1
+node_start_lambda_val:
+1.57910231547395e-05
+node_end:
+4
+node_end_lambda_val:
+-1.57910231547395e-05
+lambda_diff:
+3.1582046309479e-05
+lambda_diff for arc 4:
+3.1582046309479e-05
+x_ij for arc 4:
+-32000505.3127409
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.58144606659154e-05;0;0;-1.58144606659154e-05]
+v:
+[3.07851709294995e-05;0;0;-3.07851709294995e-05]
+updated theta at the end of the cycle:
+0.0273972602739726
+
+________________________________________________________________
+Iteration 72
+y:
+[1.6224617111493e-05;0;0;-1.6224617111493e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.6224617111493e-05;0;0;-1.6224617111493e-05]
+node_start:
+1
+node_start_lambda_val:
+1.6224617111493e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.6224617111493e-05
+lambda_diff for arc 1:
+1.6224617111493e-05
+x_ij for arc 1:
+-48000259.5938738
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.6224617111493e-05;0;0;-1.6224617111493e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.6224617111493e-05;0;0;-1.6224617111493e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.6224617111493e-05
+lambda_diff:
+1.6224617111493e-05
+lambda_diff for arc 3:
+1.6224617111493e-05
+x_ij for arc 3:
+-16000259.5938738
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.6224617111493e-05;0;0;-1.6224617111493e-05]
+node_start:
+1
+node_start_lambda_val:
+1.6224617111493e-05
+node_end:
+4
+node_end_lambda_val:
+-1.6224617111493e-05
+lambda_diff:
+3.2449234222986e-05
+lambda_diff for arc 4:
+3.2449234222986e-05
+x_ij for arc 4:
+-32000519.1877476
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.62480546226689e-05;0;0;-1.62480546226689e-05]
+v:
+[3.16406400874186e-05;0;0;-3.16406400874186e-05]
+updated theta at the end of the cycle:
+0.027027027027027
+
+________________________________________________________________
+Iteration 73
+y:
+[1.66640704460405e-05;0;0;-1.66640704460405e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.66640704460405e-05;0;0;-1.66640704460405e-05]
+node_start:
+1
+node_start_lambda_val:
+1.66640704460405e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.66640704460405e-05
+lambda_diff for arc 1:
+1.66640704460405e-05
+x_ij for arc 1:
+-48000266.6251271
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.66640704460405e-05;0;0;-1.66640704460405e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.66640704460405e-05;0;0;-1.66640704460405e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.66640704460405e-05
+lambda_diff:
+1.66640704460405e-05
+lambda_diff for arc 3:
+1.66640704460405e-05
+x_ij for arc 3:
+-16000266.6251271
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.66640704460405e-05;0;0;-1.66640704460405e-05]
+node_start:
+1
+node_start_lambda_val:
+1.66640704460405e-05
+node_end:
+4
+node_end_lambda_val:
+-1.66640704460405e-05
+lambda_diff:
+3.3328140892081e-05
+lambda_diff for arc 4:
+3.3328140892081e-05
+x_ij for arc 4:
+-32000533.2502543
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.66875079572164e-05;0;0;-1.66875079572164e-05]
+v:
+[3.25078280009256e-05;0;0;-3.25078280009256e-05]
+updated theta at the end of the cycle:
+0.0266666666666667
+
+________________________________________________________________
+Iteration 74
+y:
+[1.71093831583819e-05;0;0;-1.71093831583819e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.71093831583819e-05;0;0;-1.71093831583819e-05]
+node_start:
+1
+node_start_lambda_val:
+1.71093831583819e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.71093831583819e-05
+lambda_diff for arc 1:
+1.71093831583819e-05
+x_ij for arc 1:
+-48000273.7501305
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.71093831583819e-05;0;0;-1.71093831583819e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.71093831583819e-05;0;0;-1.71093831583819e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.71093831583819e-05
+lambda_diff:
+1.71093831583819e-05
+lambda_diff for arc 3:
+1.71093831583819e-05
+x_ij for arc 3:
+-16000273.7501305
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.71093831583819e-05;0;0;-1.71093831583819e-05]
+node_start:
+1
+node_start_lambda_val:
+1.71093831583819e-05
+node_end:
+4
+node_end_lambda_val:
+-1.71093831583819e-05
+lambda_diff:
+3.42187663167639e-05
+lambda_diff for arc 4:
+3.42187663167639e-05
+x_ij for arc 4:
+-32000547.5002611
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.71328206695578e-05;0;0;-1.71328206695578e-05]
+v:
+[3.33867346700205e-05;0;0;-3.33867346700205e-05]
+updated theta at the end of the cycle:
+0.0263157894736842
+
+________________________________________________________________
+Iteration 75
+y:
+[1.75605552485174e-05;0;0;-1.75605552485174e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.75605552485174e-05;0;0;-1.75605552485174e-05]
+node_start:
+1
+node_start_lambda_val:
+1.75605552485174e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.75605552485174e-05
+lambda_diff for arc 1:
+1.75605552485174e-05
+x_ij for arc 1:
+-48000280.968884
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.75605552485174e-05;0;0;-1.75605552485174e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.75605552485174e-05;0;0;-1.75605552485174e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.75605552485174e-05
+lambda_diff:
+1.75605552485174e-05
+lambda_diff for arc 3:
+1.75605552485174e-05
+x_ij for arc 3:
+-16000280.968884
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.75605552485174e-05;0;0;-1.75605552485174e-05]
+node_start:
+1
+node_start_lambda_val:
+1.75605552485174e-05
+node_end:
+4
+node_end_lambda_val:
+-1.75605552485174e-05
+lambda_diff:
+3.51211104970347e-05
+lambda_diff for arc 4:
+3.51211104970347e-05
+x_ij for arc 4:
+-32000561.937768
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.75839927596932e-05;0;0;-1.75839927596932e-05]
+v:
+[3.42773600947033e-05;0;0;-3.42773600947033e-05]
+updated theta at the end of the cycle:
+0.025974025974026
+
+________________________________________________________________
+Iteration 76
+y:
+[1.80175867164467e-05;0;0;-1.80175867164467e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.80175867164467e-05;0;0;-1.80175867164467e-05]
+node_start:
+1
+node_start_lambda_val:
+1.80175867164467e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.80175867164467e-05
+lambda_diff for arc 1:
+1.80175867164467e-05
+x_ij for arc 1:
+-48000288.2813875
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.80175867164467e-05;0;0;-1.80175867164467e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.80175867164467e-05;0;0;-1.80175867164467e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.80175867164467e-05
+lambda_diff:
+1.80175867164467e-05
+lambda_diff for arc 3:
+1.80175867164467e-05
+x_ij for arc 3:
+-16000288.2813875
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.80175867164467e-05;0;0;-1.80175867164467e-05]
+node_start:
+1
+node_start_lambda_val:
+1.80175867164467e-05
+node_end:
+4
+node_end_lambda_val:
+-1.80175867164467e-05
+lambda_diff:
+3.60351734328935e-05
+lambda_diff for arc 4:
+3.60351734328935e-05
+x_ij for arc 4:
+-32000576.5627749
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.80410242276226e-05;0;0;-1.80410242276226e-05]
+v:
+[3.51797042749741e-05;0;0;-3.51797042749741e-05]
+updated theta at the end of the cycle:
+0.0256410256410256
+
+________________________________________________________________
+Iteration 77
+y:
+[1.84804775621701e-05;0;0;-1.84804775621701e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.84804775621701e-05;0;0;-1.84804775621701e-05]
+node_start:
+1
+node_start_lambda_val:
+1.84804775621701e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.84804775621701e-05
+lambda_diff for arc 1:
+1.84804775621701e-05
+x_ij for arc 1:
+-48000295.687641
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.84804775621701e-05;0;0;-1.84804775621701e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.84804775621701e-05;0;0;-1.84804775621701e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.84804775621701e-05
+lambda_diff:
+1.84804775621701e-05
+lambda_diff for arc 3:
+1.84804775621701e-05
+x_ij for arc 3:
+-16000295.687641
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.84804775621701e-05;0;0;-1.84804775621701e-05]
+node_start:
+1
+node_start_lambda_val:
+1.84804775621701e-05
+node_end:
+4
+node_end_lambda_val:
+-1.84804775621701e-05
+lambda_diff:
+3.69609551243401e-05
+lambda_diff for arc 4:
+3.69609551243401e-05
+x_ij for arc 4:
+-32000591.375282
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.85039150733459e-05;0;0;-1.85039150733459e-05]
+v:
+[3.60937672108327e-05;0;0;-3.60937672108327e-05]
+updated theta at the end of the cycle:
+0.0253164556962025
+
+________________________________________________________________
+Iteration 78
+y:
+[1.89492277856874e-05;0;0;-1.89492277856874e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.89492277856874e-05;0;0;-1.89492277856874e-05]
+node_start:
+1
+node_start_lambda_val:
+1.89492277856874e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.89492277856874e-05
+lambda_diff for arc 1:
+1.89492277856874e-05
+x_ij for arc 1:
+-48000303.1876446
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.89492277856874e-05;0;0;-1.89492277856874e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.89492277856874e-05;0;0;-1.89492277856874e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.89492277856874e-05
+lambda_diff:
+1.89492277856874e-05
+lambda_diff for arc 3:
+1.89492277856874e-05
+x_ij for arc 3:
+-16000303.1876446
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.89492277856874e-05;0;0;-1.89492277856874e-05]
+node_start:
+1
+node_start_lambda_val:
+1.89492277856874e-05
+node_end:
+4
+node_end_lambda_val:
+-1.89492277856874e-05
+lambda_diff:
+3.78984555713747e-05
+lambda_diff for arc 4:
+3.78984555713747e-05
+x_ij for arc 4:
+-32000606.3752891
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.89726652968632e-05;0;0;-1.89726652968632e-05]
+v:
+[3.70195489022793e-05;0;0;-3.70195489022793e-05]
+updated theta at the end of the cycle:
+0.025
+
+________________________________________________________________
+Iteration 79
+y:
+[1.94238373869986e-05;0;0;-1.94238373869986e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.94238373869986e-05;0;0;-1.94238373869986e-05]
+node_start:
+1
+node_start_lambda_val:
+1.94238373869986e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.94238373869986e-05
+lambda_diff for arc 1:
+1.94238373869986e-05
+x_ij for arc 1:
+-48000310.7813982
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.94238373869986e-05;0;0;-1.94238373869986e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.94238373869986e-05;0;0;-1.94238373869986e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.94238373869986e-05
+lambda_diff:
+1.94238373869986e-05
+lambda_diff for arc 3:
+1.94238373869986e-05
+x_ij for arc 3:
+-16000310.7813982
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.94238373869986e-05;0;0;-1.94238373869986e-05]
+node_start:
+1
+node_start_lambda_val:
+1.94238373869986e-05
+node_end:
+4
+node_end_lambda_val:
+-1.94238373869986e-05
+lambda_diff:
+3.88476747739973e-05
+lambda_diff for arc 4:
+3.88476747739973e-05
+x_ij for arc 4:
+-32000621.5627964
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.94472748981745e-05;0;0;-1.94472748981745e-05]
+v:
+[3.79570493493139e-05;0;0;-3.79570493493139e-05]
+updated theta at the end of the cycle:
+0.0246913580246914
+
+________________________________________________________________
+Iteration 80
+y:
+[1.99043063661039e-05;0;0;-1.99043063661039e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[1.99043063661039e-05;0;0;-1.99043063661039e-05]
+node_start:
+1
+node_start_lambda_val:
+1.99043063661039e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+1.99043063661039e-05
+lambda_diff for arc 1:
+1.99043063661039e-05
+x_ij for arc 1:
+-48000318.4689019
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[1.99043063661039e-05;0;0;-1.99043063661039e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[1.99043063661039e-05;0;0;-1.99043063661039e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-1.99043063661039e-05
+lambda_diff:
+1.99043063661039e-05
+lambda_diff for arc 3:
+1.99043063661039e-05
+x_ij for arc 3:
+-16000318.4689019
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[1.99043063661039e-05;0;0;-1.99043063661039e-05]
+node_start:
+1
+node_start_lambda_val:
+1.99043063661039e-05
+node_end:
+4
+node_end_lambda_val:
+-1.99043063661039e-05
+lambda_diff:
+3.98086127322077e-05
+lambda_diff for arc 4:
+3.98086127322077e-05
+x_ij for arc 4:
+-32000636.9378037
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[1.99277438772797e-05;0;0;-1.99277438772797e-05]
+v:
+[3.89062685519363e-05;0;0;-3.89062685519363e-05]
+updated theta at the end of the cycle:
+0.024390243902439
+
+________________________________________________________________
+Iteration 81
+y:
+[2.03906347230031e-05;0;0;-2.03906347230031e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.03906347230031e-05;0;0;-2.03906347230031e-05]
+node_start:
+1
+node_start_lambda_val:
+2.03906347230031e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.03906347230031e-05
+lambda_diff for arc 1:
+2.03906347230031e-05
+x_ij for arc 1:
+-48000326.2501556
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.03906347230031e-05;0;0;-2.03906347230031e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.03906347230031e-05;0;0;-2.03906347230031e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.03906347230031e-05
+lambda_diff:
+2.03906347230031e-05
+lambda_diff for arc 3:
+2.03906347230031e-05
+x_ij for arc 3:
+-16000326.2501556
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.03906347230031e-05;0;0;-2.03906347230031e-05]
+node_start:
+1
+node_start_lambda_val:
+2.03906347230031e-05
+node_end:
+4
+node_end_lambda_val:
+-2.03906347230031e-05
+lambda_diff:
+4.07812694460061e-05
+lambda_diff for arc 4:
+4.07812694460061e-05
+x_ij for arc 4:
+-32000652.5003111
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.04140722341789e-05;0;0;-2.04140722341789e-05]
+v:
+[3.98672065101467e-05;0;0;-3.98672065101467e-05]
+updated theta at the end of the cycle:
+0.0240963855421687
+
+________________________________________________________________
+Iteration 82
+y:
+[2.08828224576962e-05;0;0;-2.08828224576962e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.08828224576962e-05;0;0;-2.08828224576962e-05]
+node_start:
+1
+node_start_lambda_val:
+2.08828224576962e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.08828224576962e-05
+lambda_diff for arc 1:
+2.08828224576962e-05
+x_ij for arc 1:
+-48000334.1251593
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.08828224576962e-05;0;0;-2.08828224576962e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.08828224576962e-05;0;0;-2.08828224576962e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.08828224576962e-05
+lambda_diff:
+2.08828224576962e-05
+lambda_diff for arc 3:
+2.08828224576962e-05
+x_ij for arc 3:
+-16000334.1251593
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.08828224576962e-05;0;0;-2.08828224576962e-05]
+node_start:
+1
+node_start_lambda_val:
+2.08828224576962e-05
+node_end:
+4
+node_end_lambda_val:
+-2.08828224576962e-05
+lambda_diff:
+4.17656449153924e-05
+lambda_diff for arc 4:
+4.17656449153924e-05
+x_ij for arc 4:
+-32000668.2503186
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.09062599688721e-05;0;0;-2.09062599688721e-05]
+v:
+[4.08398632239452e-05;0;0;-4.08398632239452e-05]
+updated theta at the end of the cycle:
+0.0238095238095238
+
+________________________________________________________________
+Iteration 83
+y:
+[2.13808695701834e-05;0;0;-2.13808695701834e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.13808695701834e-05;0;0;-2.13808695701834e-05]
+node_start:
+1
+node_start_lambda_val:
+2.13808695701834e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.13808695701834e-05
+lambda_diff for arc 1:
+2.13808695701834e-05
+x_ij for arc 1:
+-48000342.0939131
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.13808695701834e-05;0;0;-2.13808695701834e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.13808695701834e-05;0;0;-2.13808695701834e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.13808695701834e-05
+lambda_diff:
+2.13808695701834e-05
+lambda_diff for arc 3:
+2.13808695701834e-05
+x_ij for arc 3:
+-16000342.0939131
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.13808695701834e-05;0;0;-2.13808695701834e-05]
+node_start:
+1
+node_start_lambda_val:
+2.13808695701834e-05
+node_end:
+4
+node_end_lambda_val:
+-2.13808695701834e-05
+lambda_diff:
+4.27617391403667e-05
+lambda_diff for arc 4:
+4.27617391403667e-05
+x_ij for arc 4:
+-32000684.1878262
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.14043070813592e-05;0;0;-2.14043070813592e-05]
+v:
+[4.18242386933316e-05;0;0;-4.18242386933316e-05]
+updated theta at the end of the cycle:
+0.0235294117647059
+
+________________________________________________________________
+Iteration 84
+y:
+[2.18847760604644e-05;0;0;-2.18847760604644e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.18847760604644e-05;0;0;-2.18847760604644e-05]
+node_start:
+1
+node_start_lambda_val:
+2.18847760604644e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.18847760604644e-05
+lambda_diff for arc 1:
+2.18847760604644e-05
+x_ij for arc 1:
+-48000350.156417
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.18847760604644e-05;0;0;-2.18847760604644e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.18847760604644e-05;0;0;-2.18847760604644e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.18847760604644e-05
+lambda_diff:
+2.18847760604644e-05
+lambda_diff for arc 3:
+2.18847760604644e-05
+x_ij for arc 3:
+-16000350.156417
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.18847760604644e-05;0;0;-2.18847760604644e-05]
+node_start:
+1
+node_start_lambda_val:
+2.18847760604644e-05
+node_end:
+4
+node_end_lambda_val:
+-2.18847760604644e-05
+lambda_diff:
+4.37695521209289e-05
+lambda_diff for arc 4:
+4.37695521209289e-05
+x_ij for arc 4:
+-32000700.3128339
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.19082135716403e-05;0;0;-2.19082135716403e-05]
+v:
+[4.28203329183059e-05;0;0;-4.28203329183059e-05]
+updated theta at the end of the cycle:
+0.0232558139534884
+
+________________________________________________________________
+Iteration 85
+y:
+[2.23945419285395e-05;0;0;-2.23945419285395e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.23945419285395e-05;0;0;-2.23945419285395e-05]
+node_start:
+1
+node_start_lambda_val:
+2.23945419285395e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.23945419285395e-05
+lambda_diff for arc 1:
+2.23945419285395e-05
+x_ij for arc 1:
+-48000358.3126709
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.23945419285395e-05;0;0;-2.23945419285395e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.23945419285395e-05;0;0;-2.23945419285395e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.23945419285395e-05
+lambda_diff:
+2.23945419285395e-05
+lambda_diff for arc 3:
+2.23945419285395e-05
+x_ij for arc 3:
+-16000358.3126709
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.23945419285395e-05;0;0;-2.23945419285395e-05]
+node_start:
+1
+node_start_lambda_val:
+2.23945419285395e-05
+node_end:
+4
+node_end_lambda_val:
+-2.23945419285395e-05
+lambda_diff:
+4.4789083857079e-05
+lambda_diff for arc 4:
+4.4789083857079e-05
+x_ij for arc 4:
+-32000716.6253417
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.24179794397154e-05;0;0;-2.24179794397154e-05]
+v:
+[4.3828145898868e-05;0;0;-4.3828145898868e-05]
+updated theta at the end of the cycle:
+0.0229885057471264
+
+________________________________________________________________
+Iteration 86
+y:
+[2.29101671744085e-05;0;0;-2.29101671744085e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.29101671744085e-05;0;0;-2.29101671744085e-05]
+node_start:
+1
+node_start_lambda_val:
+2.29101671744085e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.29101671744085e-05
+lambda_diff for arc 1:
+2.29101671744085e-05
+x_ij for arc 1:
+-48000366.5626748
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.29101671744085e-05;0;0;-2.29101671744085e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.29101671744085e-05;0;0;-2.29101671744085e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.29101671744085e-05
+lambda_diff:
+2.29101671744085e-05
+lambda_diff for arc 3:
+2.29101671744085e-05
+x_ij for arc 3:
+-16000366.5626748
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.29101671744085e-05;0;0;-2.29101671744085e-05]
+node_start:
+1
+node_start_lambda_val:
+2.29101671744085e-05
+node_end:
+4
+node_end_lambda_val:
+-2.29101671744085e-05
+lambda_diff:
+4.58203343488171e-05
+lambda_diff for arc 4:
+4.58203343488171e-05
+x_ij for arc 4:
+-32000733.1253496
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.29336046855844e-05;0;0;-2.29336046855844e-05]
+v:
+[4.48476776350182e-05;0;0;-4.48476776350182e-05]
+updated theta at the end of the cycle:
+0.0227272727272727
+
+________________________________________________________________
+Iteration 87
+y:
+[2.34316517980715e-05;0;0;-2.34316517980715e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.34316517980715e-05;0;0;-2.34316517980715e-05]
+node_start:
+1
+node_start_lambda_val:
+2.34316517980715e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.34316517980715e-05
+lambda_diff for arc 1:
+2.34316517980715e-05
+x_ij for arc 1:
+-48000374.9064288
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.34316517980715e-05;0;0;-2.34316517980715e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.34316517980715e-05;0;0;-2.34316517980715e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.34316517980715e-05
+lambda_diff:
+2.34316517980715e-05
+lambda_diff for arc 3:
+2.34316517980715e-05
+x_ij for arc 3:
+-16000374.9064288
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.34316517980715e-05;0;0;-2.34316517980715e-05]
+node_start:
+1
+node_start_lambda_val:
+2.34316517980715e-05
+node_end:
+4
+node_end_lambda_val:
+-2.34316517980715e-05
+lambda_diff:
+4.68633035961431e-05
+lambda_diff for arc 4:
+4.68633035961431e-05
+x_ij for arc 4:
+-32000749.8128575
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.34550893092474e-05;0;0;-2.34550893092474e-05]
+v:
+[4.58789281267563e-05;0;0;-4.58789281267563e-05]
+updated theta at the end of the cycle:
+0.0224719101123595
+
+________________________________________________________________
+Iteration 88
+y:
+[2.39589957995285e-05;0;0;-2.39589957995285e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.39589957995285e-05;0;0;-2.39589957995285e-05]
+node_start:
+1
+node_start_lambda_val:
+2.39589957995285e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.39589957995285e-05
+lambda_diff for arc 1:
+2.39589957995285e-05
+x_ij for arc 1:
+-48000383.3439328
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.39589957995285e-05;0;0;-2.39589957995285e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.39589957995285e-05;0;0;-2.39589957995285e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.39589957995285e-05
+lambda_diff:
+2.39589957995285e-05
+lambda_diff for arc 3:
+2.39589957995285e-05
+x_ij for arc 3:
+-16000383.3439328
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.39589957995285e-05;0;0;-2.39589957995285e-05]
+node_start:
+1
+node_start_lambda_val:
+2.39589957995285e-05
+node_end:
+4
+node_end_lambda_val:
+-2.39589957995285e-05
+lambda_diff:
+4.7917991599057e-05
+lambda_diff for arc 4:
+4.7917991599057e-05
+x_ij for arc 4:
+-32000766.6878656
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.39824333107044e-05;0;0;-2.39824333107044e-05]
+v:
+[4.69218973740822e-05;0;0;-4.69218973740822e-05]
+updated theta at the end of the cycle:
+0.0222222222222222
+
+________________________________________________________________
+Iteration 89
+y:
+[2.44921991787794e-05;0;0;-2.44921991787794e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.44921991787794e-05;0;0;-2.44921991787794e-05]
+node_start:
+1
+node_start_lambda_val:
+2.44921991787794e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.44921991787794e-05
+lambda_diff for arc 1:
+2.44921991787794e-05
+x_ij for arc 1:
+-48000391.8751869
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.44921991787794e-05;0;0;-2.44921991787794e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.44921991787794e-05;0;0;-2.44921991787794e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.44921991787794e-05
+lambda_diff:
+2.44921991787794e-05
+lambda_diff for arc 3:
+2.44921991787794e-05
+x_ij for arc 3:
+-16000391.8751869
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.44921991787794e-05;0;0;-2.44921991787794e-05]
+node_start:
+1
+node_start_lambda_val:
+2.44921991787794e-05
+node_end:
+4
+node_end_lambda_val:
+-2.44921991787794e-05
+lambda_diff:
+4.89843983575589e-05
+lambda_diff for arc 4:
+4.89843983575589e-05
+x_ij for arc 4:
+-32000783.7503737
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.45156366899553e-05;0;0;-2.45156366899553e-05]
+v:
+[4.79765853769961e-05;0;0;-4.79765853769961e-05]
+updated theta at the end of the cycle:
+0.021978021978022
+
+________________________________________________________________
+Iteration 90
+y:
+[2.50312619358243e-05;0;0;-2.50312619358243e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.50312619358243e-05;0;0;-2.50312619358243e-05]
+node_start:
+1
+node_start_lambda_val:
+2.50312619358243e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.50312619358243e-05
+lambda_diff for arc 1:
+2.50312619358243e-05
+x_ij for arc 1:
+-48000400.500191
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.50312619358243e-05;0;0;-2.50312619358243e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.50312619358243e-05;0;0;-2.50312619358243e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.50312619358243e-05
+lambda_diff:
+2.50312619358243e-05
+lambda_diff for arc 3:
+2.50312619358243e-05
+x_ij for arc 3:
+-16000400.500191
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.50312619358243e-05;0;0;-2.50312619358243e-05]
+node_start:
+1
+node_start_lambda_val:
+2.50312619358243e-05
+node_end:
+4
+node_end_lambda_val:
+-2.50312619358243e-05
+lambda_diff:
+5.00625238716486e-05
+lambda_diff for arc 4:
+5.00625238716486e-05
+x_ij for arc 4:
+-32000801.000382
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.50546994470002e-05;0;0;-2.50546994470002e-05]
+v:
+[4.90429921354978e-05;0;0;-4.90429921354978e-05]
+updated theta at the end of the cycle:
+0.0217391304347826
+
+________________________________________________________________
+Iteration 91
+y:
+[2.55761840706632e-05;0;0;-2.55761840706632e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.55761840706632e-05;0;0;-2.55761840706632e-05]
+node_start:
+1
+node_start_lambda_val:
+2.55761840706632e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.55761840706632e-05
+lambda_diff for arc 1:
+2.55761840706632e-05
+x_ij for arc 1:
+-48000409.2189451
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.55761840706632e-05;0;0;-2.55761840706632e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.55761840706632e-05;0;0;-2.55761840706632e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.55761840706632e-05
+lambda_diff:
+2.55761840706632e-05
+lambda_diff for arc 3:
+2.55761840706632e-05
+x_ij for arc 3:
+-16000409.2189451
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.55761840706632e-05;0;0;-2.55761840706632e-05]
+node_start:
+1
+node_start_lambda_val:
+2.55761840706632e-05
+node_end:
+4
+node_end_lambda_val:
+-2.55761840706632e-05
+lambda_diff:
+5.11523681413264e-05
+lambda_diff for arc 4:
+5.11523681413264e-05
+x_ij for arc 4:
+-32000818.4378903
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.5599621581839e-05;0;0;-2.5599621581839e-05]
+v:
+[5.01211176495877e-05;0;0;-5.01211176495877e-05]
+updated theta at the end of the cycle:
+0.021505376344086
+
+________________________________________________________________
+Iteration 92
+y:
+[2.6126965583296e-05;0;0;-2.6126965583296e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.6126965583296e-05;0;0;-2.6126965583296e-05]
+node_start:
+1
+node_start_lambda_val:
+2.6126965583296e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.6126965583296e-05
+lambda_diff for arc 1:
+2.6126965583296e-05
+x_ij for arc 1:
+-48000418.0314493
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.6126965583296e-05;0;0;-2.6126965583296e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.6126965583296e-05;0;0;-2.6126965583296e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.6126965583296e-05
+lambda_diff:
+2.6126965583296e-05
+lambda_diff for arc 3:
+2.6126965583296e-05
+x_ij for arc 3:
+-16000418.0314493
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.6126965583296e-05;0;0;-2.6126965583296e-05]
+node_start:
+1
+node_start_lambda_val:
+2.6126965583296e-05
+node_end:
+4
+node_end_lambda_val:
+-2.6126965583296e-05
+lambda_diff:
+5.2253931166592e-05
+lambda_diff for arc 4:
+5.2253931166592e-05
+x_ij for arc 4:
+-32000836.0628987
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.61504030944719e-05;0;0;-2.61504030944719e-05]
+v:
+[5.12109619192653e-05;0;0;-5.12109619192653e-05]
+updated theta at the end of the cycle:
+0.0212765957446809
+
+________________________________________________________________
+Iteration 93
+y:
+[2.66836064737228e-05;0;0;-2.66836064737228e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.66836064737228e-05;0;0;-2.66836064737228e-05]
+node_start:
+1
+node_start_lambda_val:
+2.66836064737228e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.66836064737228e-05
+lambda_diff for arc 1:
+2.66836064737228e-05
+x_ij for arc 1:
+-48000426.9377036
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.66836064737228e-05;0;0;-2.66836064737228e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.66836064737228e-05;0;0;-2.66836064737228e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.66836064737228e-05
+lambda_diff:
+2.66836064737228e-05
+lambda_diff for arc 3:
+2.66836064737228e-05
+x_ij for arc 3:
+-16000426.9377036
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.66836064737228e-05;0;0;-2.66836064737228e-05]
+node_start:
+1
+node_start_lambda_val:
+2.66836064737228e-05
+node_end:
+4
+node_end_lambda_val:
+-2.66836064737228e-05
+lambda_diff:
+5.33672129474456e-05
+lambda_diff for arc 4:
+5.33672129474456e-05
+x_ij for arc 4:
+-32000853.8754072
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.67070439848987e-05;0;0;-2.67070439848987e-05]
+v:
+[5.23125249445309e-05;0;0;-5.23125249445309e-05]
+updated theta at the end of the cycle:
+0.0210526315789474
+
+________________________________________________________________
+Iteration 94
+y:
+[2.72461067419435e-05;0;0;-2.72461067419435e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.72461067419435e-05;0;0;-2.72461067419435e-05]
+node_start:
+1
+node_start_lambda_val:
+2.72461067419435e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.72461067419435e-05
+lambda_diff for arc 1:
+2.72461067419435e-05
+x_ij for arc 1:
+-48000435.9377079
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.72461067419435e-05;0;0;-2.72461067419435e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.72461067419435e-05;0;0;-2.72461067419435e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.72461067419435e-05
+lambda_diff:
+2.72461067419435e-05
+lambda_diff for arc 3:
+2.72461067419435e-05
+x_ij for arc 3:
+-16000435.9377079
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.72461067419435e-05;0;0;-2.72461067419435e-05]
+node_start:
+1
+node_start_lambda_val:
+2.72461067419435e-05
+node_end:
+4
+node_end_lambda_val:
+-2.72461067419435e-05
+lambda_diff:
+5.44922134838871e-05
+lambda_diff for arc 4:
+5.44922134838871e-05
+x_ij for arc 4:
+-32000871.8754157
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.72695442531194e-05;0;0;-2.72695442531194e-05]
+v:
+[5.34258067253845e-05;0;0;-5.34258067253845e-05]
+updated theta at the end of the cycle:
+0.0208333333333333
+
+________________________________________________________________
+Iteration 95
+y:
+[2.78144663879583e-05;0;0;-2.78144663879583e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.78144663879583e-05;0;0;-2.78144663879583e-05]
+node_start:
+1
+node_start_lambda_val:
+2.78144663879583e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.78144663879583e-05
+lambda_diff for arc 1:
+2.78144663879583e-05
+x_ij for arc 1:
+-48000445.0314622
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.78144663879583e-05;0;0;-2.78144663879583e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.78144663879583e-05;0;0;-2.78144663879583e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.78144663879583e-05
+lambda_diff:
+2.78144663879583e-05
+lambda_diff for arc 3:
+2.78144663879583e-05
+x_ij for arc 3:
+-16000445.0314622
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.78144663879583e-05;0;0;-2.78144663879583e-05]
+node_start:
+1
+node_start_lambda_val:
+2.78144663879583e-05
+node_end:
+4
+node_end_lambda_val:
+-2.78144663879583e-05
+lambda_diff:
+5.56289327759165e-05
+lambda_diff for arc 4:
+5.56289327759165e-05
+x_ij for arc 4:
+-32000890.0629244
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.78379038991341e-05;0;0;-2.78379038991341e-05]
+v:
+[5.45508072618259e-05;0;0;-5.45508072618259e-05]
+updated theta at the end of the cycle:
+0.0206185567010309
+
+________________________________________________________________
+Iteration 96
+y:
+[2.8388685411767e-05;0;0;-2.8388685411767e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.8388685411767e-05;0;0;-2.8388685411767e-05]
+node_start:
+1
+node_start_lambda_val:
+2.8388685411767e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.8388685411767e-05
+lambda_diff for arc 1:
+2.8388685411767e-05
+x_ij for arc 1:
+-48000454.2189666
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.8388685411767e-05;0;0;-2.8388685411767e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.8388685411767e-05;0;0;-2.8388685411767e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.8388685411767e-05
+lambda_diff:
+2.8388685411767e-05
+lambda_diff for arc 3:
+2.8388685411767e-05
+x_ij for arc 3:
+-16000454.2189666
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.8388685411767e-05;0;0;-2.8388685411767e-05]
+node_start:
+1
+node_start_lambda_val:
+2.8388685411767e-05
+node_end:
+4
+node_end_lambda_val:
+-2.8388685411767e-05
+lambda_diff:
+5.67773708235339e-05
+lambda_diff for arc 4:
+5.67773708235339e-05
+x_ij for arc 4:
+-32000908.4379332
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.84121229229428e-05;0;0;-2.84121229229428e-05]
+v:
+[5.56875265538555e-05;0;0;-5.56875265538555e-05]
+updated theta at the end of the cycle:
+0.0204081632653061
+
+________________________________________________________________
+Iteration 97
+y:
+[2.89687638133696e-05;0;0;-2.89687638133696e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.89687638133696e-05;0;0;-2.89687638133696e-05]
+node_start:
+1
+node_start_lambda_val:
+2.89687638133696e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.89687638133696e-05
+lambda_diff for arc 1:
+2.89687638133696e-05
+x_ij for arc 1:
+-48000463.500221
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.89687638133696e-05;0;0;-2.89687638133696e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.89687638133696e-05;0;0;-2.89687638133696e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.89687638133696e-05
+lambda_diff:
+2.89687638133696e-05
+lambda_diff for arc 3:
+2.89687638133696e-05
+x_ij for arc 3:
+-16000463.500221
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.89687638133696e-05;0;0;-2.89687638133696e-05]
+node_start:
+1
+node_start_lambda_val:
+2.89687638133696e-05
+node_end:
+4
+node_end_lambda_val:
+-2.89687638133696e-05
+lambda_diff:
+5.79375276267392e-05
+lambda_diff for arc 4:
+5.79375276267392e-05
+x_ij for arc 4:
+-32000927.000442
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.89922013245455e-05;0;0;-2.89922013245455e-05]
+v:
+[5.68359646014728e-05;0;0;-5.68359646014728e-05]
+updated theta at the end of the cycle:
+0.0202020202020202
+
+________________________________________________________________
+Iteration 98
+y:
+[2.95547015927662e-05;0;0;-2.95547015927662e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[2.95547015927662e-05;0;0;-2.95547015927662e-05]
+node_start:
+1
+node_start_lambda_val:
+2.95547015927662e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+2.95547015927662e-05
+lambda_diff for arc 1:
+2.95547015927662e-05
+x_ij for arc 1:
+-48000472.8752255
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[2.95547015927662e-05;0;0;-2.95547015927662e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[2.95547015927662e-05;0;0;-2.95547015927662e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-2.95547015927662e-05
+lambda_diff:
+2.95547015927662e-05
+lambda_diff for arc 3:
+2.95547015927662e-05
+x_ij for arc 3:
+-16000472.8752255
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[2.95547015927662e-05;0;0;-2.95547015927662e-05]
+node_start:
+1
+node_start_lambda_val:
+2.95547015927662e-05
+node_end:
+4
+node_end_lambda_val:
+-2.95547015927662e-05
+lambda_diff:
+5.91094031855324e-05
+lambda_diff for arc 4:
+5.91094031855324e-05
+x_ij for arc 4:
+-32000945.750451
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[2.95781391039421e-05;0;0;-2.95781391039421e-05]
+v:
+[5.7996121404678e-05;0;0;-5.7996121404678e-05]
+updated theta at the end of the cycle:
+0.02
+
+________________________________________________________________
+Iteration 99
+y:
+[3.01464987499568e-05;0;0;-3.01464987499568e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.01464987499568e-05;0;0;-3.01464987499568e-05]
+node_start:
+1
+node_start_lambda_val:
+3.01464987499568e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.01464987499568e-05
+lambda_diff for arc 1:
+3.01464987499568e-05
+x_ij for arc 1:
+-48000482.34398
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.01464987499568e-05;0;0;-3.01464987499568e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.01464987499568e-05;0;0;-3.01464987499568e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.01464987499568e-05
+lambda_diff:
+3.01464987499568e-05
+lambda_diff for arc 3:
+3.01464987499568e-05
+x_ij for arc 3:
+-16000482.34398
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.01464987499568e-05;0;0;-3.01464987499568e-05]
+node_start:
+1
+node_start_lambda_val:
+3.01464987499568e-05
+node_end:
+4
+node_end_lambda_val:
+-3.01464987499568e-05
+lambda_diff:
+6.02929974999136e-05
+lambda_diff for arc 4:
+6.02929974999136e-05
+x_ij for arc 4:
+-32000964.68796
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.01699362611327e-05;0;0;-3.01699362611327e-05]
+v:
+[5.91679969634711e-05;0;0;-5.91679969634711e-05]
+updated theta at the end of the cycle:
+0.0198019801980198
+
+________________________________________________________________
+Iteration 100
+y:
+[3.07441552849413e-05;0;0;-3.07441552849413e-05]
+Solving primal subproblem.
+Computing lambda diff for arc 1
+lambda is:
+[3.07441552849413e-05;0;0;-3.07441552849413e-05]
+node_start:
+1
+node_start_lambda_val:
+3.07441552849413e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.07441552849413e-05
+lambda_diff for arc 1:
+3.07441552849413e-05
+x_ij for arc 1:
+-48000491.9064846
+x_star at index 1:
+0
+Computing lambda diff for arc 2
+lambda is:
+[3.07441552849413e-05;0;0;-3.07441552849413e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+lambda_diff for arc 2:
+0
+x_ij for arc 2:
+-16000000
+x_star at index 2:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.07441552849413e-05;0;0;-3.07441552849413e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.07441552849413e-05
+lambda_diff:
+3.07441552849413e-05
+lambda_diff for arc 3:
+3.07441552849413e-05
+x_ij for arc 3:
+-16000491.9064846
+x_star at index 3:
+0
+Computing lambda diff for arc 4
+lambda is:
+[3.07441552849413e-05;0;0;-3.07441552849413e-05]
+node_start:
+1
+node_start_lambda_val:
+3.07441552849413e-05
+node_end:
+4
+node_end_lambda_val:
+-3.07441552849413e-05
+lambda_diff:
+6.14883105698827e-05
+lambda_diff for arc 4:
+6.14883105698827e-05
+x_ij for arc 4:
+-32000983.8129691
+x_star at index 4:
+0
+x_star:
+[0;0;0;0]
+Computing gradient.
+grad_lambda:
+[-3;0;0;3]
+grad_lambda:
+[-3;0;0;3]
+lambda_new:
+[3.07675927961172e-05;0;0;-3.07675927961172e-05]
+v:
+[6.03515912778523e-05;0;0;-6.03515912778523e-05]
+updated theta at the end of the cycle:
+0.0196078431372549
+Fast gradient method completed.
+Optimal lambda: [3.07675927961172e-05;0;0;-3.07675927961172e-05]
+Computing lambda diff for arc 1
+lambda is:
+[3.07675927961172e-05;0;0;-3.07675927961172e-05]
+node_start:
+1
+node_start_lambda_val:
+3.07675927961172e-05
+node_end:
+2
+node_end_lambda_val:
+0
+lambda_diff:
+3.07675927961172e-05
+Computing lambda diff for arc 2
+lambda is:
+[3.07675927961172e-05;0;0;-3.07675927961172e-05]
+node_start:
+2
+node_start_lambda_val:
+0
+node_end:
+3
+node_end_lambda_val:
+0
+lambda_diff:
+0
+Computing lambda diff for arc 3
+lambda is:
+[3.07675927961172e-05;0;0;-3.07675927961172e-05]
+node_start:
+3
+node_start_lambda_val:
+0
+node_end:
+4
+node_end_lambda_val:
+-3.07675927961172e-05
+lambda_diff:
+3.07675927961172e-05
+Computing lambda diff for arc 4
+lambda is:
+[3.07675927961172e-05;0;0;-3.07675927961172e-05]
+node_start:
+1
+node_start_lambda_val:
+3.07675927961172e-05
+node_end:
+4
+node_end_lambda_val:
+-3.07675927961172e-05
+lambda_diff:
+6.15351855922344e-05
+value of x:
+[-48000492.2814847;-16000000;-16000492.2814847;-32000984.5629695]
+value of the objective function (x' * Q * x + q * x): 72204781338588352.000000
