@@ -89,7 +89,7 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
     semilogy(0:iter-1, grad_norms, 'b-', 'LineWidth', 1.5);
     grid on;
     xlabel('Iteration');
-    ylabel('Gradient Norm (log scale)');
+    ylabel('Gradient Norm');
     title('Convergence of Gradient Norm');
 
     % Output the optimal lambda and the corresponding x

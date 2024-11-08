@@ -57,36 +57,38 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
     grad_norms = zeros(max_iter + 1, 1);
     
     % Main loop for the smoothed gradient ascent
-    while iter < max_iter                
-        y = (1 - theta) * lambda + theta * v; % from main.m
+    while iter < max_iter
+        y = (1-theta) * lambda + theta * v; 
 
         % Step 1: Compute optimal x given current lambda
         x = zeros(m, 1);
         for i = 1:m
-            % Calculate optimal x_i given lambda
-            x_star = (-q(i) - (E(:, i)' * lambda)) / (2 * (Q(i) + mu));
+            % Calculate optimal x_i given lambda (that is y in this case)
+            x_star = -(q(i) + (E(:, i)' * y)) / (2 * (Q(i) + mu));
             x(i) = max(0, min(u(i), x_star));  % Projection onto [0, u_i]
         end
         
-        % Step 2: Compute gradient of the Lagrangian with respect to lambda
+        % Step 3: Compute gradient of the Lagrangian with respect to lambda
         grad_lambda = E * x - b;
         
-        % Step 3: Update lambda using gradient ascent
-        %lambda = lambda + alpha * grad_lambda;
-        lambda = y - (alpha * grad_lambda);% from main.m (lambda=lambda_new and alpha = t)
+        % Step 4: Update lambda using gradient ascent
+        lambda_new = y + alpha * grad_lambda;
+        
+        v = lambda + (1/theta)*(lambda_new - lambda);
 
-        % Step 4: Check convergence criterion
+        lambda = lambda_new;
+
+        theta = (2/(iter + 1 + 2));
+
+        % Step 5: Check convergence criterion
         if norm(grad_lambda) < tol
             break;
         end
-
+        
         % Store the gradient norm for plotting
         grad_norms(iter + 1) = norm(grad_lambda);
-        
-        % Update theta % from main.m 
-        theta = 2 / ((iter+1) + 2); % from main.m 
-        
-        iter = iter + 1; % from main.m 
+
+        iter = iter + 1;
     end
     
     % Trim unused entries in grad_norms if we converged early
@@ -97,21 +99,20 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
     semilogy(0:iter-1, grad_norms, 'b-', 'LineWidth', 1.5);
     grid on;
     xlabel('Iteration');
-    ylabel('Gradient Norm (log scale)');
+    ylabel('Gradient Norm');
     title('Convergence of Gradient Norm');
-
-    %disp (grad_norms);
 
     % Output the optimal lambda and the corresponding x
     lambda_opt = lambda;
     x_opt = x;
 end
 
+
 % Read the FIRST file (the 1 here), can change this index if you prefer
 fileIndex = 1;
 % Initialize dual variables
 epsilon = 1e-3; % Stopping tolerance
-max_iter = 10000; % Maximum number of iterations
+max_iter = 1000; % Maximum number of iterations
 % Values for the generation of Q
 alpha = 100;
 p = 0.3;

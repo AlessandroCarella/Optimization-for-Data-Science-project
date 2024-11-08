@@ -130,7 +130,7 @@ function x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID)
         fprintf(fileID, '\ty_diff for arc %d:\n\t%s\n', i, mat2str(y_diff));
 
         % Compute the unconstrained stationary point
-        x_ij = -(q(i) + y_diff) / (2 * (full(Q(i,i)) + mu));
+        x_ij = (-q(i) + y_diff) / (2 * (full(Q(i,i)) + mu));
         fprintf(fileID, '\n\tx_ij for arc %d:\n\t%s\n', i, mat2str(x_ij));
         fprintf(fileID, '\tq(i) for arc %d:\n\t%s\n', i, mat2str(q(i)));
         fprintf(fileID, '\ty_diff for arc %d:\n\t%s\n', i, mat2str(y_diff));
