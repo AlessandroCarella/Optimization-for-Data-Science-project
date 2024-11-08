@@ -50,6 +50,9 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
     m = length(q);
     lambda = zeros(size(b));  % Start with zero vector for lambda
     iter = 0;
+
+    % Initialize storage for gradient norms
+    grad_norms = zeros(max_iter + 1, 1);
     
     % Main loop for the smoothed gradient ascent
     while iter < max_iter
@@ -59,18 +62,6 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
             % Calculate optimal x_i given lambda
             x_star = (-q(i) - (E(:, i)' * lambda)) / (2 * (Q(i) + mu));
             x(i) = max(0, min(u(i), x_star));  % Projection onto [0, u_i]
-        end
-        
-        % Step 2: Compute the Lagrangian function value
-        lagrangian_val = -lambda' * b;
-        for i = 1:m
-            if x(i) == 0
-                lagrangian_val = lagrangian_val;  % No addition for this case
-            elseif x(i) == u(i)
-                lagrangian_val = lagrangian_val + (Q(i) + mu) * u(i)^2 + q(i) * u(i) + u(i) * (E(:, i)' * lambda);
-            else
-                lagrangian_val = lagrangian_val - (q(i) + E(:, i)' * lambda)^2 / (4 * (Q(i) + mu));
-            end
         end
         
         % Step 3: Compute gradient of the Lagrangian with respect to lambda
@@ -84,9 +75,23 @@ function [lambda_opt, x_opt] = smoothed_gradient_method(Q, q, E, b, u, mu, max_i
             break;
         end
         
+        % Store the gradient norm for plotting
+        grad_norms(iter + 1) = norm(grad_lambda);
+
         iter = iter + 1;
     end
     
+    % Trim unused entries in grad_norms if we converged early
+    grad_norms = grad_norms(1:iter);
+    
+    % Create convergence plot
+    figure;
+    semilogy(0:iter-1, grad_norms, 'b-', 'LineWidth', 1.5);
+    grid on;
+    xlabel('Iteration');
+    ylabel('Gradient Norm (log scale)');
+    title('Convergence of Gradient Norm');
+
     % Output the optimal lambda and the corresponding x
     lambda_opt = lambda;
     x_opt = x;
@@ -97,7 +102,7 @@ end
 fileIndex = 1;
 % Initialize dual variables
 epsilon = 1e-3; % Stopping tolerance
-max_iter = 10000; % Maximum number of iterations
+max_iter = 100; % Maximum number of iterations
 % Values for the generation of Q
 alpha = 100;
 p = 0.3;
