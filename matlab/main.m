@@ -37,7 +37,6 @@ end
 % Read the FIRST file (the 1 here), can change this index if you prefer
 fileIndex = 1;
 % Initialize dual variables
-lambda = zeros(size(b)); % Dual variable
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 100; % Maximum number of iterations
 % Values for the generation of Q
@@ -54,6 +53,7 @@ disp('Reading data from file:');
 disp(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
 fprintf(fileID, 'Reading data from file: %s\n', fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
 [Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
+lambda = zeros(size(b)); % Dual variable
 
 % Convert Q and E to full matrices
 Q_full = full(Q);
