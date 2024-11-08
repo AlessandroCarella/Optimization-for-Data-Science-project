@@ -9,7 +9,7 @@ allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx f
 
 %Read the FIRST file (the 1 here), can change this index if you prefer
 fileIndex = 1;
-
+% Values for the generation of Q
 alpha = 100;
 p = 0.3;
 
@@ -29,7 +29,7 @@ u = sparse(u(:)); % Convert u to column vector and make sparse
 fprintf('Declaration of flow_balance_constraint \n'); 
 flow_balance_constraint = (E * x == b); % Flow balance constraints
 fprintf('Declaration of bounds_constraint \n'); 
-bounds_constraint = (0 <= x <= u);      % Bounds on flow variables
+bounds_constraint = [0 <= x, x <= u];    % Bounds on flow variables
 fprintf('Concatenation of constraints \n'); 
 constraints = [flow_balance_constraint; bounds_constraint]; % Vertically concatenate constraints
 

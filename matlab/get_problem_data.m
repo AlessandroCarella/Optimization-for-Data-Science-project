@@ -102,13 +102,20 @@ function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
     end
 end
 
-function Q = generate_Q(alpha, u, q, dimension, p)
+function Q = generate_Q(alpha, u, q, dimension, p, seed)
     % INPUTS:
     % alpha     - A scaling factor used in the random value generation
     % u         - A vector of denominators for scaling the q values
     % q         - A vector of values used to generate the diagonal of Q
     % dimension  - The size of the Q matrix (dimension x dimension)
     % p         - A proportion (between 0 and 1) indicating the fraction of diagonal entries to set to zero
+    % seed      - (Optional) An integer to set the random seed for reproducibility
+
+    % Set the random seed for reproducibility
+    if nargin < 6  % Check if seed is provided
+        seed = 0;  % Default seed value
+    end
+    rng(seed); % Set the random seed
 
     % Initialize a diagonal vector for the Q matrix
     Q_diag = sparse(dimension, 1);
