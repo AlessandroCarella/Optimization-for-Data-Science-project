@@ -25,9 +25,8 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
     % Start iterations
     for k = 1:max_iter
         if mod(k, 1000) == 0
-            disp(['Iteration: ' num2str(k)]);  
-            % Print the timestamp and iteration number
-            disp(['Timestamp: ' char(datetime("now", 'Format', 'yyyy-MM-dd HH:mm:ss'))]);
+            % disp(['Iteration: ' num2str(k)]);  
+            % disp(['Timestamp: ' char(datetime("now", 'Format', 'yyyy-MM-dd HH:mm:ss'))]);
         end
 
         % a) Extrapolated point y_k
