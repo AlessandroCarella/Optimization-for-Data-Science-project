@@ -1,6 +1,9 @@
 function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant)
     disp('Initializing fast gradient method.');
     
+    % Start timer
+    tic;
+
     % Initialization    
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
     lagrangian_values = zeros(max_iter, 1);
@@ -17,7 +20,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
     % Finding identity matrix for fast computation of x_star
     n = size(Q, 1);    
     I = speye(n);
-    denominator_x_star = diag(2 * (Q + mu * I));
+    denominator_x_star = 2 * (Q + mu * I);
 
     % Start iterations
     for k = 1:max_iter
@@ -64,12 +67,16 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         theta = 2 / (k + 2);
 
         %TO TEST
-        t = compute_new_step_size(grad_lambda, Q, lipschitzConstant); 
+        %t = compute_new_step_size(grad_lambda, Q, lipschitzConstant); 
         t_values(k) = t;
     end
     
     lambda_opt = lambda; % Return the optimal dual variable
     disp('Fast gradient method completed.');
+    
+    % End timer and display elapsed time
+    elapsed_time = toc;
+    disp(['Elapsed time: ' num2str(elapsed_time) ' seconds.']);
 end
 
 %%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -99,7 +106,7 @@ function x_star = solve_primal_subproblem(q, y_diffs, denominator_x_star, u)
     % disp("Solving primal subproblem")
 
     % x_star = max(0, min(u, (-q + y_diffs)/(2 * (Q + mu * I)))) 
-    x_star = max(0, min(u, (-q + y_diffs) ./ denominator_x_star));
+    x_star = max(0, min(u, (-q + y_diffs) / denominator_x_star));
 
     x_star = diag(x_star);
     % disp ("end")
