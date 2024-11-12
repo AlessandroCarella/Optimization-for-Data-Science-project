@@ -5,7 +5,7 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
     y_values = zeros(max_iter, length(b)); % Initialize array to store y values over time
 
-    indexes_for_y_diff = find_indexes_for_y_diff(q, E);
+    [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
     lambda = zeros(size(b));
     lambda = lambda(:);
@@ -19,7 +19,7 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
 
     % Start iterations
     for k = 1:max_iter
-        if mod(k, 100) == 0
+        if mod(k, 1000) == 0
             disp(['Iteration: ' num2str(k)]);  
             % Print the timestamp and iteration number
             disp(['Timestamp: ' char(datetime("now", 'Format', 'yyyy-MM-dd HH:mm:ss'))]);
@@ -30,7 +30,7 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
         y_values(k, :) = y;  % Store y as a row vector
 
         % b1) Solve primal subproblem
-        x_star = solve_primal_subproblem(q, y,indexes_for_y_diff, denominator_x_star, u);
+        x_star = solve_primal_subproblem(q, y, nodes_start, nodes_end, denominator_x_star, u);
         
         % b2) Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
@@ -62,42 +62,38 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
     disp('Fast gradient method completed.');
 end
 
-%%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function new_t = compute_new_step_size(grad_lambda, Q)
     new_t = (norm(grad_lambda, 2)^2)/(grad_lambda' * Q * grad_lambda);
 end
 
-function indexes_for_y_diff = find_indexes_for_y_diff(q, E)
+function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     % disp ("Finding indexes for y diff")
     
     % Initialize an empty struct
-    indexes_for_y_diff = struct();
+    nodes_start = zeros(size(q));
+    nodes_end = zeros(size(q));
     
     % Loop through each element in q
     for i = 1:length(q)
-        node_start = find(E(:, i) == 1);  % Outgoing node
-        node_end = find(E(:, i) == -1);   % Incoming node
-        
-        % Create a nested struct for each entry i with a simpler field name
-        indexes_for_y_diff.(sprintf('arc_%d', i)) = struct('node_start', node_start, 'node_end', node_end);
+        nodes_start(i) = find(E(:, i) == 1); % Outgoing node
+        nodes_end(i) = find(E(:, i) == -1); % Incoming node
     end
 end
 
-function x_star = solve_primal_subproblem(q, y, indexes_for_y_diff, denominator_x_star, u)
+function x_star = solve_primal_subproblem(q, y, nodes_start, nodes_end, denominator_x_star, u)
     % disp("Solving primal subproblem")
     
     % Compute the differences in y values for each arc.
     % arrayfun applies the anonymous function to each index in the range 1:length(q)
     % For each i, the function calculates the difference in y values between the start and end node of arc i.
-    y_diffs = arrayfun(@(i) y(indexes_for_y_diff.(sprintf('arc_%d', i)).node_start) - ...
-                          y(indexes_for_y_diff.(sprintf('arc_%d', i)).node_end), ...
-                          1:length(q))'; % The resulting y_diffs vector is transposed.
+    y_diffs = y(nodes_start) - y(nodes_end); % The resulting y_diffs vector is transposed.
 
     % x_star = max(0, min(u, (-q + y_diffs)/(2 * (Q + mu * I)))) 
     x_star = max(0, min(u, (-q + y_diffs) ./ denominator_x_star));
 
     x_star = diag(x_star);
-    disp ("end")
+    % disp ("end")
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)

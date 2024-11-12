@@ -65,7 +65,7 @@ function plotGradientNormsLogScale(grad_norms)
 end
 
 % Values to choose
-fileIndex = 2; % Read the FIRST file (the 1 here), can change this index if you prefer
+fileIndex = 1; % Read the FIRST file (the 1 here), can change this index if you prefer
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
     % Values for the generation of Q
