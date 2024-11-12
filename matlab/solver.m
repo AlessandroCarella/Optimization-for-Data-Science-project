@@ -1,6 +1,3 @@
-% Set solver options 
-ops = sdpsettings('solver', 'sdpt3', 'verbose', 2); % Set verbose option to 1
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%SAME AS MAIN START%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -18,6 +15,10 @@ fprintf('Reading data from file: %s\n', fullfile(folderPath, allFilesInInstances
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%SAME AS MAIN END%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set solver options 
+ops = sdpsettings('solver', 'sdpt3', 'verbose', 2); % Set verbose option to 1
+
 % Define decision variable using sdpvar
 x = sdpvar(size(E, 2), 1); % Decision variable vector for flows
 

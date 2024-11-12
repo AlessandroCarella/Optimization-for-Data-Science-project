@@ -64,12 +64,11 @@ function plotGradientNormsLogScale(grad_norms)
     grid on;
 end
 
-% Read the FIRST file (the 1 here), can change this index if you prefer
-fileIndex = 1;
-% Initialize dual variables
+% Values to choose
+fileIndex = 1; % Read the FIRST file (the 1 here), can change this index if you prefer
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
-% Values for the generation of Q
+    % Values for the generation of Q
 alpha = 100;
 p = 0.3;
 
@@ -78,11 +77,11 @@ logFileName = sprintf('log_fast_gradient_method_%d.txt', fileIndex);
 folderPath = '../instances generation/A gridGraph'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
-disp('Reading data from file:');
+disp('Creating data:');
 disp(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
 [Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
-lambda = zeros(size(b));
 
+%mu
 mu = compute_mu(u, epsilon);
 
 % Step size
@@ -90,7 +89,7 @@ lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFile
 t = 1/(lipschitzConstant); 
 
 disp('Starting fast gradient method.');
-[lambda_opt, grad_norms, y_values] = fast_gradient_method_no_file_prints_new(E, q, u, b, Q, mu, max_iter, epsilon, t);
+[lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
 
 plotGradientNorms(grad_norms);
 plotYValues(y_values, max_iter);
