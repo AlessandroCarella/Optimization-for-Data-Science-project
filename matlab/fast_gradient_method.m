@@ -1,9 +1,10 @@
-function [lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t)
+function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant)
     disp('Initializing fast gradient method.');
     
     % Initialization    
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
     lagrangian_values = zeros(max_iter, 1);
+    t_values = zeros(max_iter, 1);
 
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
@@ -11,6 +12,7 @@ function [lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q
     lambda = lambda(:);
     theta = 1;
     v = lambda;
+    t = 1/lipschitzConstant;
 
     % Finding identity matrix for fast computation of x_star
     n = size(Q, 1);    
@@ -62,7 +64,8 @@ function [lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q
         theta = 2 / (k + 2);
 
         %TO TEST
-        %t = compute_new_step_size(grad_lambda, Q); 
+        t = compute_new_step_size(grad_lambda, Q, lipschitzConstant); 
+        t_values(k) = t;
     end
     
     lambda_opt = lambda; % Return the optimal dual variable
@@ -70,8 +73,12 @@ function [lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q
 end
 
 %%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
-function new_t = compute_new_step_size(grad_lambda, Q)
-    new_t = (norm(grad_lambda, 2)^2)/(grad_lambda' * Q * grad_lambda);
+function new_t = compute_new_step_size(grad_lambda, Q, lipschitzConstant)
+    %new_t = (norm(grad_lambda, 2)^2)/(grad_lambda' * Q * grad_lambda);
+    new_t = (norm(grad_lambda)^2)/(grad_lambda' * Q * grad_lambda);
+    if not((new_t > 0) && (new_t < lipschitzConstant))
+        new_t = 1/lipschitzConstant;
+    end
 end
 
 function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
