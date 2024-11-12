@@ -34,8 +34,38 @@ function L = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInst
     end
 end
 
+function plotGradientNorms(grad_norms)
+    % Function to plot the gradient norms
+    figure;
+    plot(1:length(grad_norms), grad_norms, '-o');
+    xlabel('Iteration');
+    ylabel('Norm of Gradient');
+    title('Norm of Gradient over Iterations');
+    grid on;
+end
+
+function plotYValues(y_values, max_iter)
+    % Function to plot y values over iterations
+    figure;
+    plot(1:max_iter, y_values);
+    xlabel('Iteration');
+    ylabel('y values');
+    title('Evolution of y over time');
+    grid on;
+end
+
+function plotGradientNormsLogScale(grad_norms)
+    % Function to plot the gradient norms on a logarithmic scale
+    figure;
+    semilogy(1:length(grad_norms), grad_norms, '-o');
+    xlabel('Iteration');
+    ylabel('Norm of Gradient (Log Scale)');
+    title('Norm of Gradient over Iterations (Logarithmic Scale)');
+    grid on;
+end
+
 % Read the FIRST file (the 1 here), can change this index if you prefer
-fileIndex = 2;
+fileIndex = 1;
 % Initialize dual variables
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
@@ -62,26 +92,6 @@ t = 1/(lipschitzConstant);
 disp('Starting fast gradient method.');
 [lambda_opt, grad_norms, y_values] = fast_gradient_method_no_file_prints_new(E, q, u, b, Q, mu, max_iter, epsilon, t);
 
-% Plotting the gradient norms
-figure;
-plot(1:length(grad_norms), grad_norms, '-o');
-xlabel('Iteration');
-ylabel('Norm of Gradient');
-title('Norm of Gradient over Iterations');
-grid on;
-
-% Plot y over time (example after calling the function)
-figure;
-plot(1:max_iter, y_values);  % Plot each component of y over iterations
-xlabel('Iteration');
-ylabel('y values');
-title('Evolution of y over time');
-grid on;
-
-% Plotting the gradient norms on a logarithmic scale
-figure;
-semilogy(1:length(grad_norms), grad_norms, '-o');
-xlabel('Iteration');
-ylabel('Norm of Gradient (Log Scale)');
-title('Norm of Gradient over Iterations (Logarithmic Scale)');
-grid on;
+plotGradientNorms(grad_norms);
+plotYValues(y_values, max_iter);
+plotGradientNormsLogScale(grad_norms);
