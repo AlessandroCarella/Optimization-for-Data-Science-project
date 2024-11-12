@@ -80,7 +80,7 @@ logFileName = sprintf('log_fast_gradient_method_%d.txt', fileIndex);
 folderPath = '../instances generation/A gridGraph'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
-disp('Creating data:');
+disp('Loading data:');
 disp(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name));
 [Q, q, E, u, b] = get_problem_data(fullfile(folderPath, allFilesInInstancesFolder(fileIndex).name), alpha, p);
 
@@ -99,3 +99,5 @@ plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over I
 plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
 % Plot Lagrangian values
 plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
+% Plot step sizes
+plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
