@@ -1,5 +1,6 @@
 function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t)
     disp('Initializing fast gradient method.');
+    
     % Initialization
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
     y_values = zeros(max_iter, length(b)); % Initialize array to store y values over time
@@ -19,7 +20,9 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
     % Start iterations
     for k = 1:max_iter
         if mod(k, 100) == 0
-            disp(['Iteration ' num2str(k)]);  
+            disp(['Iteration: ' num2str(k)]);  
+            % Print the timestamp and iteration number
+            disp(['Timestamp: ' char(datetime("now", 'Format', 'yyyy-MM-dd HH:mm:ss'))]);
         end
 
         % a) Extrapolated point y_k
@@ -65,6 +68,8 @@ function new_t = compute_new_step_size(grad_lambda, Q)
 end
 
 function indexes_for_y_diff = find_indexes_for_y_diff(q, E)
+    % disp ("Finding indexes for y diff")
+    
     % Initialize an empty struct
     indexes_for_y_diff = struct();
     
@@ -79,6 +84,8 @@ function indexes_for_y_diff = find_indexes_for_y_diff(q, E)
 end
 
 function x_star = solve_primal_subproblem(q, y, indexes_for_y_diff, denominator_x_star, u)
+    % disp("Solving primal subproblem")
+    
     % Compute the differences in y values for each arc.
     % arrayfun applies the anonymous function to each index in the range 1:length(q)
     % For each i, the function calculates the difference in y values between the start and end node of arc i.
@@ -90,10 +97,12 @@ function x_star = solve_primal_subproblem(q, y, indexes_for_y_diff, denominator_
     x_star = max(0, min(u, (-q + y_diffs) ./ denominator_x_star));
 
     x_star = diag(x_star);
+    disp ("end")
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)
-    %disp('Computing gradient');
+    % disp('Computing gradient');
+    
     % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
 end
