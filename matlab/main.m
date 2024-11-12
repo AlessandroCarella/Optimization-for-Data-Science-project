@@ -64,6 +64,14 @@ function plotGradientNormsLogScale(grad_norms)
     grid on;
 end
 
+function plotLagrangianValues(lagrangian_values)
+    figure;
+    plot(1:length(lagrangian_values), lagrangian_values);
+    xlabel('Iteration');
+    ylabel('Lagrangian Value');
+    title('Convergence of the Lagrangian Dual Problem');
+end
+
 % Values to choose
 fileIndex = 1; % Read the FIRST file (the 1 here), can change this index if you prefer
 epsilon = 1e-3; % Stopping tolerance
@@ -89,8 +97,8 @@ lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFile
 t = 1/(lipschitzConstant); 
 
 disp('Starting fast gradient method.');
-[lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
+[lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
 
-plotGradientNorms(grad_norms);
-plotYValues(y_values, max_iter);
-plotGradientNormsLogScale(grad_norms);
+plotLagrangianValues(lagrangian_values)
+plotGradientNorms(grad_norms)
+plotGradientNormsLogScale(grad_norms)

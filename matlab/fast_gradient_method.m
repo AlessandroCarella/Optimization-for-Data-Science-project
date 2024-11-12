@@ -1,9 +1,9 @@
-function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t)
+function [lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t)
     disp('Initializing fast gradient method.');
     
-    % Initialization
+    % Initialization    
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
-    y_values = zeros(max_iter, length(b)); % Initialize array to store y values over time
+    lagrangian_values = zeros(max_iter, 1);
 
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
@@ -27,12 +27,19 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
 
         % a) Extrapolated point y_k
         y = (1 - theta) * lambda + theta * v;
-        y_values(k, :) = y;  % Store y as a row vector
+        % y_values(k, :) = y;  % Store y as a row vector
 
-        % b1) Solve primal subproblem
-        x_star = solve_primal_subproblem(q, y, nodes_start, nodes_end, denominator_x_star, u);
-        
-        % b2) Compute gradient
+        % b1)
+        % Compute the differences in y values for each arc.
+        % arrayfun applies the anonymous function to each index in the range 1:length(q)
+        % For each i, the function calculates the difference in y values between the start and end node of arc i.
+        y_diffs = y(nodes_start) - y(nodes_end); % The resulting y_diffs vector is transposed.
+
+        % b2) Solve primal subproblem
+        x_star = solve_primal_subproblem(q, y_diffs, denominator_x_star, u);
+        lagrangian_values(k) = lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
+
+        % b3) Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
         
         % b) Update lambda using the gradient
@@ -81,13 +88,8 @@ function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     end
 end
 
-function x_star = solve_primal_subproblem(q, y, nodes_start, nodes_end, denominator_x_star, u)
+function x_star = solve_primal_subproblem(q, y_diffs, denominator_x_star, u)
     % disp("Solving primal subproblem")
-    
-    % Compute the differences in y values for each arc.
-    % arrayfun applies the anonymous function to each index in the range 1:length(q)
-    % For each i, the function calculates the difference in y values between the start and end node of arc i.
-    y_diffs = y(nodes_start) - y(nodes_end); % The resulting y_diffs vector is transposed.
 
     % x_star = max(0, min(u, (-q + y_diffs)/(2 * (Q + mu * I)))) 
     x_star = max(0, min(u, (-q + y_diffs) ./ denominator_x_star));
@@ -101,4 +103,29 @@ function grad_lambda = compute_gradient(E, x_star, b)
     
     % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
+end
+
+function L_mu = lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+    % disp('Calculating Lagrangian function.');
+
+    % Initialize the Lagrangian with the term -lambda' * b
+    L_mu = -y' * b;  % This is a scalar
+
+    % Loop through all the arcs to compute the Lagrangian components
+    for i = 1:length(q)
+        % Case 1: When x_star(i) = 0 (no flow on this arc)
+        if x_star(i) == 0
+            continue; % No contribution to the Lagrangian from this arc
+        
+        % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
+        elseif x_star(i) >= u(i)
+            % Lagrangian contribution at the upper bound
+            L_mu = L_mu + ((Q(i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
+        
+        % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
+        else
+            % Lagrangian contribution for the optimal x_star within bounds
+            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i) + mu));
+        end
+    end
 end
