@@ -34,42 +34,37 @@ function L = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInst
     end
 end
 
-function plotGradientNorms(grad_norms)
-    % Function to plot the gradient norms
-    figure;
-    plot(1:length(grad_norms), grad_norms, '-o');
-    xlabel('Iteration');
-    ylabel('Norm of Gradient');
-    title('Norm of Gradient over Iterations');
-    grid on;
-end
+function plotValues(data, x_label, y_label, plot_title, varargin)
+    % Generalized function to plot data with optional logarithmic scaling.
+    % Parameters:
+    %   data: Array of y values to plot.
+    %   x_label: Label for the x-axis.
+    %   y_label: Label for the y-axis.
+    %   plot_title: Title of the plot.
+    %   varargin: Optional arguments for customization:
+    %       - 'log': if true, plots on a logarithmic scale (default false).
+    %       - 'lineStyle': specify line style (default '-o').
 
-function plotYValues(y_values, max_iter)
-    % Function to plot y values over iterations
+    % Parse optional arguments
+    p = inputParser;
+    addParameter(p, 'log', false, @islogical);
+    addParameter(p, 'lineStyle', '-o', @ischar);
+    parse(p, varargin{:});
+    log_scale = p.Results.log;
+    line_style = p.Results.lineStyle;
+    
+    % Create plot
     figure;
-    plot(1:max_iter, y_values);
-    xlabel('Iteration');
-    ylabel('y values');
-    title('Evolution of y over time');
+    x_values = 1:length(data);
+    if log_scale
+        semilogy(x_values, data, line_style);
+    else
+        plot(x_values, data, line_style);
+    end
+    xlabel(x_label);
+    ylabel(y_label);
+    title(plot_title);
     grid on;
-end
-
-function plotGradientNormsLogScale(grad_norms)
-    % Function to plot the gradient norms on a logarithmic scale
-    figure;
-    semilogy(1:length(grad_norms), grad_norms, '-o');
-    xlabel('Iteration');
-    ylabel('Norm of Gradient (Log Scale)');
-    title('Norm of Gradient over Iterations (Logarithmic Scale)');
-    grid on;
-end
-
-function plotLagrangianValues(lagrangian_values)
-    figure;
-    plot(1:length(lagrangian_values), lagrangian_values);
-    xlabel('Iteration');
-    ylabel('Lagrangian Value');
-    title('Convergence of the Lagrangian Dual Problem');
 end
 
 % Values to choose
@@ -94,11 +89,13 @@ mu = compute_mu(u, epsilon);
 
 % Step size
 lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInstancesFolder);
-t = 1/(lipschitzConstant); 
 
 disp('Starting fast gradient method.');
-[lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, t);
+[lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant);
 
-plotLagrangianValues(lagrangian_values)
-plotGradientNorms(grad_norms)
-plotGradientNormsLogScale(grad_norms)
+% Plot gradient norms (linear scale)
+plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
+% Plot gradient norms (logarithmic scale)
+plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
+% Plot Lagrangian values
+plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
