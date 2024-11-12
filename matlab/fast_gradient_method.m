@@ -11,6 +11,11 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
     theta = 1;
     v = lambda;
 
+    % Finding identity matrix for fast computation of x_star
+    n = size(Q, 1);    
+    I = speye(n);
+    denominator_x_star = diag(2 * (Q + mu * I));
+
     % Start iterations
     for k = 1:max_iter
         if mod(k, 100) == 0
@@ -22,7 +27,7 @@ function [lambda_opt, grad_norms, y_values] = fast_gradient_method(E, q, u, b, Q
         y_values(k, :) = y;  % Store y as a row vector
 
         % b1) Solve primal subproblem
-        x_star = solve_primal_subproblem(q, u, y, Q, mu, indexes_for_y_diff);
+        x_star = solve_primal_subproblem(q, y,indexes_for_y_diff, denominator_x_star, u);
         
         % b2) Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
@@ -73,28 +78,18 @@ function indexes_for_y_diff = find_indexes_for_y_diff(q, E)
     end
 end
 
-function y_diff = get_y_diff(y, i, indexes_for_y_diff)    
-    node_start = indexes_for_y_diff.(sprintf('arc_%d', i)).node_start; % Outgoing node
-    node_end = indexes_for_y_diff.(sprintf('arc_%d', i)).node_end; % Incoming node
+function x_star = solve_primal_subproblem(q, y, indexes_for_y_diff, denominator_x_star, u)
+    % Compute the differences in y values for each arc.
+    % arrayfun applies the anonymous function to each index in the range 1:length(q)
+    % For each i, the function calculates the difference in y values between the start and end node of arc i.
+    y_diffs = arrayfun(@(i) y(indexes_for_y_diff.(sprintf('arc_%d', i)).node_start) - ...
+                          y(indexes_for_y_diff.(sprintf('arc_%d', i)).node_end), ...
+                          1:length(q))'; % The resulting y_diffs vector is transposed.
 
-    y_diff = y(node_start) - y(node_end);
-end
+    % x_star = max(0, min(u, (-q + y_diffs)/(2 * (Q + mu * I)))) 
+    x_star = max(0, min(u, (-q + y_diffs) ./ denominator_x_star));
 
-function x_star = solve_primal_subproblem(q, u, y, Q, mu, indexes_for_y_diff)
-    %disp("Solving primal subproblem");
-    % Initialize x_star
-    x_star = zeros(size(q));
-    % Ensure x_star is a column vector nX1 instead of 1Xn
-    x_star = x_star(:);
-
-    % Loop through all flow variables (arcs) to compute optimal x_star
-    for i = 1:length(q)
-        y_diff = get_y_diff(y, i, indexes_for_y_diff);
-        % Compute the unconstrained stationary point
-        x_ij = (-q(i) + y_diff) / (2 * (full(Q(i,i)) + mu));
-        % Project onto the feasible set (0 <= x_ij <= u_ij)
-        x_star(i) = max(0, min(u(i), x_ij));
-    end
+    x_star = diag(x_star);
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)
