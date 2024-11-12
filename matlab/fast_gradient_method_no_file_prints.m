@@ -1,7 +1,8 @@
-function [lambda_opt, grad_norms] = fast_gradient_method_no_file_prints(E, q, u, b, Q, mu, max_iter, epsilon, t, fileID)
+function [lambda_opt, grad_norms, y_values] = fast_gradient_method_no_file_prints(E, q, u, b, Q, mu, max_iter, epsilon, t, fileID)
     disp('Initializing fast gradient method.');
     % Initialization
     grad_norms = zeros(max_iter, 1); % Initialize array to store gradient norms
+    y_values = zeros(max_iter, length(b)); % Initialize array to store y values over time
 
     lambda = zeros(size(b));
     lambda = lambda(:);
@@ -14,9 +15,10 @@ function [lambda_opt, grad_norms] = fast_gradient_method_no_file_prints(E, q, u,
 
         % a) Extrapolated point y_k
         y = (1 - theta) * lambda + theta * v;
-        
+        y_values(k, :) = y;  % Store y as a row vector
+
         % b1) Solve primal subproblem
-        x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID);
+        x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID, k);
         
         % b2) Compute gradient
         grad_lambda = compute_gradient(E, x_star, b, fileID);
@@ -32,13 +34,15 @@ function [lambda_opt, grad_norms] = fast_gradient_method_no_file_prints(E, q, u,
 
         grad_norms(k) = norm(grad_lambda); % Store the norm of the gradient
         % Stopping criterion
-        if norm(grad_lambda) < epsilon
+        if grad_norms(k) < epsilon
             fprintf(fileID, 'Convergence reached at iteration %d.\n', k);
             break;
         end
-        
+
         % Update theta
         theta = 2 / (k + 2);
+
+        %disp (grad_lambda);
     end
     
     lambda_opt = lambda; % Return the optimal dual variable
@@ -52,9 +56,7 @@ end
 % instead of finding them at each operation store them in a file related to 
 % the input file from which the matrices are computed and get the values
 % from that file
-function y_diff = compute_y_diff(E, y, i, fileID)
-    fprintf('Computing y diff for arc %d\n', i);
-        
+function y_diff = compute_y_diff(E, y, i, fileID)    
     % Find the nodes associated with arc i using the incidence matrix E
     % node_start = node where the arc leaves (E(node_start, i) = -1)
     % node_end = node where the arc enters (E(node_end, i) = 1)
@@ -87,10 +89,10 @@ function y_diff = compute_y_diff(E, y, i, fileID)
         node_end_y_val = y(node_end);
     end    
     
-    y_diff = node_start_y_val - node_end_y_val;
+    y_diff = +node_start_y_val - node_end_y_val;
 end
 
-function x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID)
+function x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID,k)
     disp("Solving primal subproblem");
     % Initialize x_star
     x_star = zeros(size(q));
@@ -100,11 +102,33 @@ function x_star = solve_primal_subproblem(q, u, y, Q, mu, E, fileID)
     % Loop through all flow variables (arcs) to compute optimal x_star
     for i = 1:length(q)
         y_diff = compute_y_diff(E, y, i, fileID);
-    
         % Compute the unconstrained stationary point
         x_ij = (-q(i) + y_diff) / (2 * (full(Q(i,i)) + mu));
         % Project onto the feasible set (0 <= x_ij <= u_ij)
         x_star(i) = max(0, min(u(i), x_ij));
+
+        % disp ("y")
+        % disp (y)
+        % disp ("q")
+        % disp (q)
+        % disp ("q(i)")
+        % disp (q(i))
+        % disp ("y_diff")
+        % disp (y_diff)
+        % disp ("Q(i,i)")
+        % disp (Q(i,i))
+        % disp ("mu")
+        % disp (mu)
+        % disp("")
+        % disp ("-(q(i) + y_diff)")
+        % disp (-(q(i) + y_diff))
+        % disp ("2 * (full(Q(i,i)) + mu)")
+        % disp (2 * (full(Q(i,i)) + mu))
+        % disp("")
+        % disp ("x_star(i)")
+        % disp (x_star(i))
+        % disp ("-------------------------------")
+        
     end
 end
 

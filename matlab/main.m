@@ -84,7 +84,7 @@ end
 fileIndex = 1;
 % Initialize dual variables
 epsilon = 1e-3; % Stopping tolerance
-max_iter = 100; % Maximum number of iterations
+max_iter = 40000; % Maximum number of iterations
 % Values for the generation of Q
 alpha = 100;
 p = 0.3;
@@ -118,13 +118,13 @@ mu = compute_mu(u, epsilon);
 lipschitzConstant = get_lipschitz_constant(E, mu, folderPath, fileIndex, allFilesInInstancesFolder);
 %fprintf(fileID, 'Lipschitz Constant: %.30f\n', lipschitzConstant);
 
-t = 1/lipschitzConstant; 
+t = 1/(lipschitzConstant); 
 %fprintf(fileID, 'Step size t: %.30f\n', t);
 
 disp('Starting fast gradient method.');
 %fprintf(fileID, 'Starting fast gradient method.\n');
 % Call the fast gradient method
-[lambda_opt, grad_norms] = fast_gradient_method_no_file_prints(E, q, u, b, Q, mu, max_iter, epsilon, t, fileID);
+[lambda_opt, grad_norms, y_values] = fast_gradient_method_no_file_prints(E, q, u, b, Q, mu, max_iter, epsilon, t, fileID);
 %fprintf(fileID, 'Optimal lambda: %s\n', mat2str(lambda_opt));
 
 % Plotting the gradient norms
@@ -133,6 +133,14 @@ plot(1:length(grad_norms), grad_norms, '-o');
 xlabel('Iteration');
 ylabel('Norm of Gradient');
 title('Norm of Gradient over Iterations');
+grid on;
+
+% Plot y over time (example after calling the function)
+figure;
+plot(1:max_iter, y_values);  % Plot each component of y over iterations
+xlabel('Iteration');
+ylabel('y values');
+title('Evolution of y over time');
 grid on;
 
 x = sparse(length(q), 1);

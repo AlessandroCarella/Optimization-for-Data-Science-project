@@ -96,8 +96,11 @@ function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
         from_node = from_(j); % Get the from node for arc j
         to_node = to_(j);     % Get the to node for arc j
         
-        % Update the incidence matrix
+        % Update the incidence matrix:
+        % USCENTI - ENTRANTI
+        % ARCS THAT EXIT FROM THE NODE HAVE A VALUE OF 1
         E(from_node, j) = 1; % Arc exits from the from_node
+        % ARCS THAT ENTERS INTO THE NODE HAVE A VALUE OF -1
         E(to_node, j) = -1;    % Arc enters into the to_node
     end
 end
@@ -123,6 +126,8 @@ function Q = generate_Q(alpha, u, q, dimension, p, seed)
     for i = 1:dimension
         % Generate a random value based on the input parameters
         Q_i = abs(rand() * (q(i) / u(i) * alpha) * 2 - (q(i) / u(i) * alpha));
+        
+        %Q_i = min(abs(rand() * (q(i) / u(i) * alpha) * 2 - (q(i) / u(i) * alpha)), max(u));
         Q_diag(i) = Q_i; % Store the generated value in the diagonal vector
     end
     
