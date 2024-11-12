@@ -1,4 +1,4 @@
-function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant)
+function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method_old(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant)
     disp('Initializing fast gradient method.');
     
     % Start timer
@@ -16,11 +16,6 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
     theta = 1;
     v = lambda;
     t = 1/lipschitzConstant;
-
-    % Finding identity matrix for fast computation of x_star
-    n = size(Q, 1);    
-    I = speye(n);
-    denominator_x_star = 2 * (Q + mu * I);
 
     % Start iterations
     for k = 1:max_iter
@@ -40,7 +35,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         y_diffs = y(nodes_start) - y(nodes_end); % The resulting y_diffs vector is transposed.
 
         % b2) Solve primal subproblem
-        x_star = solve_primal_subproblem(q, y_diffs, denominator_x_star, u);
+        x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
         lagrangian_values(k) = lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
 
         % b3) Compute gradient
@@ -101,14 +96,22 @@ function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     end
 end
 
-function x_star = solve_primal_subproblem(q, y_diffs, denominator_x_star, u)
-    % disp("Solving primal subproblem")
 
-    % x_star = max(0, min(u, (-q + y_diffs)/(2 * (Q + mu * I)))) 
-    x_star = max(0, min(u, (-q + y_diffs) / denominator_x_star));
+function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end)
+    %disp("Solving primal subproblem");
+    % Initialize x_star
+    x_star = zeros(size(q));
+    % Ensure x_star is a column vector nX1 instead of 1Xn
+    x_star = x_star(:);
 
-    x_star = diag(x_star);
-    % disp ("end")
+    % Loop through all flow variables (arcs) to compute optimal x_star
+    for i = 1:length(q)
+        y_diff = y(nodes_start(i)) - y(nodes_end(i));
+        % Compute the unconstrained stationary point
+        x_ij = (-q(i) + y_diff) / (2 * (full(Q(i,i)) + mu));
+        % Project onto the feasible set (0 <= x_ij <= u_ij)
+        x_star(i) = max(0, min(u(i), x_ij));
+    end
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)
