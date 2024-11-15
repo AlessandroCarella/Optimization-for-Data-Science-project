@@ -75,8 +75,6 @@ max_iter = 40000; % Maximum number of iterations
 alpha = 100;
 p = 0.3;
 
-logFileName = sprintf('log_fast_gradient_method_%d.txt', fileIndex);
-
 folderPath = '../instances generation/A gridGraph'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
