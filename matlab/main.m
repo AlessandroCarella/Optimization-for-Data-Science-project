@@ -69,6 +69,7 @@ end
 
 % Values to choose
 fileIndex = 1; % Read the FIRST file (the 1 here), can change this index if you prefer
+% fileIndex = 57;
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
     % Values for the generation of Q
@@ -76,6 +77,7 @@ alpha = 100;
 p = 0.3;
 
 folderPath = '../instances generation/A gridGraph'; 
+% folderPath = '../instances generation/B goto/dmx'; 
 allFilesInInstancesFolder = dir(fullfile(folderPath, '*.dmx')); % Get all .dmx files paths
 
 disp('Loading data:');

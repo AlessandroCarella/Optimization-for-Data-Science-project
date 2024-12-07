@@ -70,7 +70,7 @@ end
 mainFolderPath = '../instances generation/';
 folders = {"A gridGraph", ...
             % Skipping those folders cause they have a lot of files in them
-            % "B goto",... %"C gridgen\problems", "D netget", 
+            % "B goto/dmx",... %"C gridgen/problems", "D netget/dmx/", 
             "E rmfgen"};
 
 % Values to choose

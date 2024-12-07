@@ -29,12 +29,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
 
         % Compute gradient
-        grad_lambda = compute_gradient(E, x_star, b);
-
-        % Find step size
-        t = compute_new_step_size(grad_lambda, E);
-        t_values(k) = t;
-        t = 1/lipschitz_constant;
+        grad_lambda = compute_gradient(E, x_star, b, false);
 
         % Update lambda and auxiliary variable v
         lambda_new = y - (t * grad_lambda);
@@ -53,6 +48,10 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         if mod(k, 1000) == 0
             fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
         end
+        
+        % Find step size
+        t = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
+        t_values(k) = t;
     end
 
     lambda_opt = lambda;
@@ -62,8 +61,26 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
 end
 
 %%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
-function new_t = compute_new_step_size(g, Q)
-    new_t = (norm(g, 2)^2) / (g' * Q * g); % Step size computation
+function new_t = compute_new_step_size(g, E, lipschitz_constant, print)
+    if print
+        disp("Debug information:");
+        disp("Size of g:"); disp(size(g));
+        disp("Size of E:"); disp(size(E));
+        disp("Values in g:"); disp(g);
+        disp("First few values in E:"); disp(E(1:min(5,size(E,1)), 1:min(5,size(E,2))));
+    end
+    
+    % Simpler computation focusing on gradient
+    numerator = norm(g, 2)^2;
+    
+    % Use E*E' as an approximation of the Hessian
+    denominator = g' * E * g;
+    
+    new_t = numerator / denominator;
+    
+    if print
+        disp("Computed step size:"); disp(new_t);
+    end
 end
 
 function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
@@ -97,9 +114,16 @@ function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end
     end
 end
 
-function grad_lambda = compute_gradient(E, x_star, b)
-    % disp('Computing gradient');
-    
+function grad_lambda = compute_gradient(E, x_star, b, print)
+    if print 
+        disp('Compute grad_lambda')
+        disp ("E")
+        disp (size(E))
+        disp("x_star")
+        disp(size(x_star))
+        disp("b")
+        disp(size(b))
+    end
     % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
 end
