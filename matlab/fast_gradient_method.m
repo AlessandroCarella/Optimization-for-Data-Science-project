@@ -49,15 +49,15 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
             fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
         end
         
-        % Find step size
-        t = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
-        t_values(k) = t;
+        % Find step size (not in use)
+        t_values(k) = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
     end
 
     lambda_opt = lambda;
     fprintf('Fast gradient method completed.\n');
     elapsed_time = toc;
     fprintf('Elapsed time: %.2f seconds.\n', elapsed_time);
+    disp (t)
 end
 
 %%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
