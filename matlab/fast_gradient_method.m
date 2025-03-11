@@ -50,7 +50,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         end
         
         % Find step size (not in use)
-        t_values(k) = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
+        % t_values(k) = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
     end
 
     lambda_opt = lambda;
