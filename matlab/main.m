@@ -54,10 +54,13 @@ end
 
 % Values to choose
 epsilon = 1e-3; % Stopping tolerance
-max_iter = 40000; % Maximum number of iterations
+max_iter = 10000; % Maximum number of iterations
     % Values for the generation of Q
 alpha = 100;
 p = 0.3;
+
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/goto8_8_1.dmx";
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/AAA.dmx";
 
 % problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
 problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
@@ -77,9 +80,12 @@ disp('Starting fast gradient method.');
 
 % Plot gradient norms (linear scale)
 % plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
+
 % Plot gradient norms (logarithmic scale)
 plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
+
 % Plot Lagrangian values
-plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
+% plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
+
 % Plot step sizes
-% plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
+plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
