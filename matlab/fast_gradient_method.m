@@ -1,4 +1,4 @@
-function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant)
+function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
     fprintf('Initializing fast gradient method.\n');
     tic; % Start timer
 
@@ -13,7 +13,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
     theta = 1;
     v = lambda;
     
-    t = 1/lipschitz_constant;
+    t = 1/lipschitz_constant - 1e-6;
 
     % Iterate until convergence or max iterations
     for k = 1:max_iter
@@ -29,7 +29,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
 
         % Compute gradient
-        grad_lambda = compute_gradient(E, x_star, b, false);
+        grad_lambda = compute_gradient(E, x_star, b);
 
         % Update lambda and auxiliary variable v
         lambda_new = y - (t * grad_lambda);
@@ -48,47 +48,18 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
         if mod(k, 1000) == 0
             fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
         end
-        
-        % Find step size (not in use)
-        % t_values(k) = compute_new_step_size(grad_lambda, E, lipschitz_constant, false);
+
     end
 
     lambda_opt = lambda;
     fprintf('Fast gradient method completed.\n');
     elapsed_time = toc;
     fprintf('Elapsed time: %.2f seconds.\n', elapsed_time);
-    disp (t)
-end
-
-%%%%%%%%%%%%%%%%%%%%TO TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%
-function new_t = compute_new_step_size(g, E, lipschitz_constant, print)
-    if print
-        disp("Debug information:");
-        disp("Size of g:"); disp(size(g));
-        disp("Size of E:"); disp(size(E));
-        disp("Values in g:"); disp(g);
-        disp("First few values in E:"); disp(E(1:min(5,size(E,1)), 1:min(5,size(E,2))));
-    end
-    
-    % Simpler computation focusing on gradient
-    numerator = norm(g, 2)^2;
-    
-    % Use E*E' as an approximation of the Hessian
-    denominator = g' * E * g;
-    
-    new_t = numerator / denominator;
-    
-    if print
-        disp("Computed step size:"); disp(new_t);
-    end
 end
 
 function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     nodes_start = zeros(size(q));
     nodes_end = zeros(size(q));
-    
-    
-    % Loop through each element in q
 
     % Loop through each element in q
     for i = 1:length(q)
@@ -98,7 +69,6 @@ function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
 end
 
 function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end)
-    %disp("Solving primal subproblem");
     % Initialize x_star
     x_star = zeros(size(q));
     % Ensure x_star is a column vector nX1 instead of 1Xn
@@ -114,16 +84,7 @@ function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end
     end
 end
 
-function grad_lambda = compute_gradient(E, x_star, b, print)
-    if print 
-        disp('Compute grad_lambda')
-        disp ("E")
-        disp (size(E))
-        disp("x_star")
-        disp(size(x_star))
-        disp("b")
-        disp(size(b))
-    end
+function grad_lambda = compute_gradient(E, x_star, b)
     % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
 end
@@ -141,13 +102,12 @@ function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
         % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
         elseif x_star(i) >= u(i)
             % Lagrangian contribution at the upper bound
-            L_mu = L_mu + ((Q(i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
+            L_mu = L_mu + ((Q(i,i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
 
         % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
         else
             % Lagrangian contribution for the optimal x_star within bounds
-            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i) + mu));
+            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i,i) + mu));
         end
     end
 end
-
