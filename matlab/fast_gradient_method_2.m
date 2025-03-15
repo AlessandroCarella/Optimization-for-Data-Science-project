@@ -16,7 +16,7 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
     v = lambda;
     theta = 1;
     
-    t = 1/lipschitz_constant - 1e-6;
+    t = 1/lipschitz_constant - 1e-10;
 
     % Iterate until convergence or max iterations
     for k = 1:max_iter
@@ -27,67 +27,69 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
         % a)
         y = (1 - theta) * lambda + theta * v;
 
-        % Compute the differences in y values for each arc. 
-        y_diffs = y(nodes_start) - y(nodes_end);
-        lambda_diffs = lambda(nodes_start) - lambda(nodes_end);
-        % Solve primal subproblem
-        x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-        phi_y = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
-        phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, lambda, lambda_diffs);
+        % Compute the differences in y values for each arc
+        y_diffs = y(nodes_end) - y(nodes_start);
         
-        % Compute gradient
-        grad_lambda = compute_gradient(E, x_star, b);
+        % Solve primal subproblem for y
+        x_star_y = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
+        
+        % Compute gradient at y
+        grad_lambda = compute_gradient(E, x_star_y, b);
         norm_grad_lambda = norm(grad_lambda);
+        
+        % Compute phi(y)
+        phi_y = compute_lagrangian(Q, x_star_y, b, u, q, mu, y, y_diffs);
+        
+        % Compute lambda_k+1
+        lambda_new = y - (t * grad_lambda);
+        
+        % Compute phi(lambda_k+1)
+        lambda_new_diffs = lambda_new(nodes_end) - lambda_new(nodes_start);
+        x_star_lambda_new = solve_primal_subproblem(q, u, lambda_new, Q, mu, nodes_start, nodes_end);
+        phi_lambda_new = compute_lagrangian(Q, x_star_lambda_new, b, u, q, mu, lambda_new, lambda_new_diffs);
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % BACKTRACKING LINE SEARCH
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        % phi_y mancante
-        while phi_lambda_k_plus_1 > (phi_y - ((t/2) * (norm_grad_lambda ^ 2)))
-            % a)
+        while phi_lambda_new < (phi_y - ((t/2) * (norm_grad_lambda ^ 2)))
+            % a) Update step size
             t = beta * t;
+            fprintf('\tBacktrack line search Step Size: %.6f\n', t);
             
-            % b)
+            % b) Update theta
             theta = compute_theta_k(theta, beta);
             
-            % c)
+            % c) Recompute y
             y = (1 - theta) * lambda + theta * v;
-
-            %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-            % BACK TO FAST GRADIENT METHOD TO FIND NEW VALUES OF:
-            % phi_lambda_k_plus_1
-            % norm_grad_lambda 
-            %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-            % Compute the differences in y values for each arc. 
-            y_diffs = y(nodes_start) - y(nodes_end);
-            lambda_diffs = lambda(nodes_start) - lambda(nodes_end);
-            % Solve primal subproblem
-            x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-            phi_y = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
-            phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, lambda, lambda_diffs);
-
-            % Compute gradient
-            grad_lambda = compute_gradient(E, x_star, b);
+            y_diffs = y(nodes_end) - y(nodes_start);
+            
+            % Recompute x_star_y and phi_y
+            x_star_y = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
+            phi_y = compute_lagrangian(Q, x_star_y, b, u, q, mu, y, y_diffs);
+            
+            % Recompute gradient
+            grad_lambda = compute_gradient(E, x_star_y, b);
             norm_grad_lambda = norm(grad_lambda);
-
-            %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-            % BACK TO BACKTRACKING LINE SEARCH
-            %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
             
-            % d)
+            % d) Recompute lambda_new
             lambda_new = y - (t * grad_lambda);
-
-            % e)
-            v = lambda + (1/theta) * (lambda_new - lambda);
+            lambda_new_diffs = lambda_new(nodes_end) - lambda_new(nodes_start);
             
-            % Update previous value of lambda for next iteration
-            lambda = lambda_new;
+            % Recompute phi_lambda_new
+            x_star_lambda_new = solve_primal_subproblem(q, u, lambda_new, Q, mu, nodes_start, nodes_end);
+            phi_lambda_new = compute_lagrangian(Q, x_star_lambda_new, b, u, q, mu, lambda_new, lambda_new_diffs);
+            
+            % e) Update v
+            v = lambda + (1/theta) * (lambda_new - lambda);
         end
 
+        % Update v and lambda for next iteration
+        v = lambda + (1/theta) * (lambda_new - lambda);
+        lambda = lambda_new;
+        
         % Store values at iteration k for plots
         grad_norms(k) = norm_grad_lambda;
-        lambda_lagrangian_values(k) = phi_lambda_k_plus_1;
+        lambda_lagrangian_values(k) = phi_lambda_new;
         t_values(k) = t;
 
         % Check stopping criterion
@@ -98,7 +100,7 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
         
         % Logging output
         if mod(k, 1000) == 0
-            fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
+            fprintf('Iteration: %d, Grad Norm: %.6f, Step Size: %.6f\n', k, grad_norms(k), t);
         end
         
     end

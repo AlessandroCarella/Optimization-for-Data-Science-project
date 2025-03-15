@@ -18,8 +18,8 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
     v = lambda;
     theta = 1;
     
-    t = 1/lipschitz_constant;
- 
+    t = 1/lipschitz_constant - 1e-10;
+
     % Iterate until convergence or max iterations
     for k = 1:max_iter
         % Extrapolate y_k
