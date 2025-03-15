@@ -1,17 +1,20 @@
-function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
+function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
     fprintf('Initializing fast gradient method.\n');
     tic; % Start timer
 
+    % Get dimensions
+    [n, m] = size(E);
+
     % Initialization
     grad_norms = zeros(max_iter, 1); 
-    lagrangian_values = zeros(max_iter, 1);
+    lambda_lagrangian_values = zeros(max_iter, 1);
     t_values = zeros(max_iter, 1);
+
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
-    lambda = zeros(size(b));    
-    lambda = lambda(:);
-    theta = 1;
+    lambda = zeros(n, 1);    
     v = lambda;
+    theta = 1;
     
     t = 1/lipschitz_constant - 1e-6;
 
@@ -26,7 +29,7 @@ function [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_m
 
         % Solve primal subproblem
         x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-        lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
+        lambda_lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
 
         % Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);

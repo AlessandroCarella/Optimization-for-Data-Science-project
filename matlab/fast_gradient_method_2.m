@@ -2,6 +2,9 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
     fprintf('Initializing fast gradient method.\n');
     tic; % Start timer
 
+    % Get dimensions
+    [n, m] = size(E);
+
     % Initialization
     grad_norms = zeros(max_iter, 1); 
     lambda_lagrangian_values = zeros(max_iter, 1);
@@ -9,10 +12,9 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
 
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
-    lambda = zeros(size(b));    
-    lambda = lambda(:);
-    theta = 1;
+    lambda = zeros(n, 1);    
     v = lambda;
+    theta = 1;
     
     t = 1/lipschitz_constant - 1e-6;
 
@@ -27,10 +29,12 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
 
         % Compute the differences in y values for each arc. 
         y_diffs = y(nodes_start) - y(nodes_end);
+        lambda_diffs = lambda(nodes_start) - lambda(nodes_end);
         % Solve primal subproblem
         x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-        phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
-
+        phi_y = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
+        phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, lambda, lambda_diffs);
+        
         % Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
         norm_grad_lambda = norm(grad_lambda);
@@ -57,9 +61,11 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
 
             % Compute the differences in y values for each arc. 
             y_diffs = y(nodes_start) - y(nodes_end);
+            lambda_diffs = lambda(nodes_start) - lambda(nodes_end);
             % Solve primal subproblem
             x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-            phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
+            phi_y = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
+            phi_lambda_k_plus_1 = compute_lagrangian(Q, x_star, b, u, q, mu, lambda, lambda_diffs);
 
             % Compute gradient
             grad_lambda = compute_gradient(E, x_star, b);
@@ -143,9 +149,9 @@ function grad_lambda = compute_gradient(E, x_star, b)
     grad_lambda = E * x_star - b;
 end
 
-function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, lambda, lambda_diffs)
     % Initialize the Lagrangian with the term -lambda' * b
-    L_mu = -y' * b;
+    L_mu = -lambda' * b;
 
     % Loop through all the arcs to compute the Lagrangian components
     for i = 1:length(q)
@@ -156,12 +162,12 @@ function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
         % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
         elseif x_star(i) >= u(i)
             % Lagrangian contribution at the upper bound
-            L_mu = L_mu + ((Q(i,i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
+            L_mu = L_mu + ((Q(i,i) + mu) * u(i) + (q(i) + lambda_diffs(i))) * u(i);
 
         % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
         else
             % Lagrangian contribution for the optimal x_star within bounds
-            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i,i) + mu));
+            L_mu = L_mu + (-(q(i) + lambda_diffs(i))^2) / (4 * (Q(i,i) + mu));
         end
     end
 end
