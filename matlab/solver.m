@@ -1,27 +1,47 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%SAME AS MAIN START%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Values to choose
+%%%%%%%%%%%%%%%%%%SOLVER INSTALLATION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % go to https://it.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-fortran-compiler
+% % download and install the matlab C compiler extension
+% % run the following 2 commands
+% copyfile(fullfile(matlabroot,'extern','examples','mex','yprime.c'),'.','f')
+% mex -setup
+
+% % go to https://github.com/sqlp/sdpt3
+% % download the zip of the project
+% % extract the zip in the matlab folder
+% % open and run (in matlab) the file named install_sdpt3.m
+
+% % then run the following to check the installation
+% urlwrite('https://github.com/yalmip/yalmip/archive/master.zip','yalmip.zip');
+% unzip('yalmip.zip','yalmip')
+% addpath(genpath([pwd filesep 'yalmip']));
+% savepath
+
+% % you can now test if the solver has been correctly installed
+% % by running the following line of code
+% yalmiptest('sdpt3')
+%%%%%%%%%%%%%%%%%%END SOLVER INSTALLATION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%DATA LOAD (SAME AS MAIN)%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Parameters
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
-    % Values for the generation of Q
+% Values for the generation of Q
 alpha = 100;
 p = 0.3;
-beta = 0.5;
 
-% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/goto8_8_1.dmx";
-% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/AAA.dmx";
+% Problem files (absolute path for the 2 working machines) %TODO update to dynamic for files iteration
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/goto8_8_1.dmx";
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/AAA.dmx";
 
 % problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
 problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
 
-disp('Loading data:');
+disp('Loading data from:');
 disp(problemMdxFilePath);
 [Q, q, E, u, b] = get_problem_data(problemMdxFilePath, alpha, p);
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%SAME AS MAIN END%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%%%%%%%%%%%%%%%%%%%SOLVER CALL%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Set solver options 
 ops = sdpsettings('solver', 'sdpt3', 'verbose', 2);
 

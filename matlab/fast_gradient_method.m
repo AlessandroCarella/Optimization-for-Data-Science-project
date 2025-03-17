@@ -1,51 +1,55 @@
-function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
+function [lambda_opt, grad_norms, lambda_lagrangian_values] = fast_gradient_method(E, q, u, b, Q, max_iter, epsilon)
     fprintf('Initializing fast gradient method.\n');
+
+    mu = compute_mu(u, epsilon);
+    stepSize = 1/get_lipschitz_constant(E, mu);
+    
     tic; % Start timer
 
-    % Get dimensions
     [n, ~] = size(E);
 
-    % Initialization
+    % Trackers initialization
     grad_norms = zeros(max_iter, 1);
     lambda_lagrangian_values = zeros(max_iter, 1);
-    t_values = zeros(max_iter, 1);
 
+    % Fast retrieval of indexes for lambda delta
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
+    % Variables initialization
     lambda = zeros(n, 1);    
-    v = lambda;
     theta = 1;
-    
-    t = 1/lipschitz_constant;
+    v = lambda;
  
     % Iterate until convergence or max iterations
     for k = 1:max_iter
-        % Extrapolate y_k
+        % a)
         y = (1 - theta) * lambda + theta * v;
 
-        % Compute the differences in y values for each arc.
-        y_diffs = y(nodes_start) - y(nodes_end);
-
+        % b)
         % Solve primal subproblem
         x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
-        lambda_lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs);
-        
         % Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
-        
-        % Update lambda and auxiliary variable v
-        lambda_new = y - (t * grad_lambda);
-        v = lambda + (1/theta) * (lambda_new - lambda);
-        lambda = lambda_new;
+        % Update of lambda
+        lambda_new = y - (stepSize * grad_lambda);
 
+        % c)
+        v = lambda + (1/theta) * (lambda_new - lambda);
+        
+        % Update lambda and theta values for next iteration
+        lambda = lambda_new;
+        theta = 2 / (k + 2);
+
+        % Update trackers
         grad_norms(k) = norm(grad_lambda);
-        % Stopping criterion
+        lambda_lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y(nodes_start) - y(nodes_end));
+        
+        % Stopping criterion check
         if grad_norms(k) < epsilon
             fprintf('Convergence reached at iteration %d.\n', k);
             break;
         end
 
-        theta = 2 / (k + 2);
         if mod(k, 1000) == 0
             fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
         end
@@ -58,11 +62,20 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
     fprintf('Elapsed time: %.2f seconds.\n', elapsed_time);
 end
 
+function mu = compute_mu(u, epsilon)    
+    K = norm(u, 2)^2;
+    
+    mu = epsilon / (2 * K);
+end
+
+function L = get_lipschitz_constant(E, mu)    
+    L = ((normest(E))^2)/mu; % normest is the norm 2 of a sparse matrix
+end
+
 function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     nodes_start = zeros(size(q));
     nodes_end = zeros(size(q));
 
-    % Loop through each element in q
     for i = 1:length(q)
         nodes_start(i) = find(E(:, i) == 1); % Outgoing node
         nodes_end(i) = find(E(:, i) == -1); % Incoming node
@@ -70,44 +83,34 @@ function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
 end
 
 function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end)
-    % Initialize x_star
     x_star = zeros(size(q));
-    % Ensure x_star is a column vector nX1 instead of 1Xn
     x_star = x_star(:);
 
-    % Loop through all flow variables (arcs) to compute optimal x_star
     for i = 1:length(q)
         y_diff = y(nodes_start(i)) - y(nodes_end(i));
-        % Compute the unconstrained stationary point
         x_ij = (-q(i) + y_diff) / (2 * (Q(i, i) + mu));
-        % Project onto the feasible set (0 <= x_ij <= u_ij)
         x_star(i) = max(0, min(u(i), x_ij));
     end
 end
 
 function grad_lambda = compute_gradient(E, x_star, b)
-    % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
 end
 
 function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
-    % Initialize the Lagrangian with the term -lambda' * b
     L_mu = -y' * b;
 
-    % Loop through all the arcs to compute the Lagrangian components
     for i = 1:length(q)
-        % Case 1: When x_star(i) = 0 (no flow on this arc)
-        if x_star(i) == 0
-            continue; % No contribution to the Lagrangian from this arc
-        
-        % Case 2: When x_star(i) = u(i) (maximum flow on this arc)
+        % Lower bound
+        if x_star(i) <= 0
+            continue;
+
+        % Upper bound
         elseif x_star(i) >= u(i)
-            % Lagrangian contribution at the upper bound
             L_mu = L_mu + ((Q(i,i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
 
-        % Case 3: When 0 < x_star(i) < u(i) (interior point in the feasible region)
+        % In bounds
         else
-            % Lagrangian contribution for the optimal x_star within bounds
             L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i,i) + mu));
         end
     end
