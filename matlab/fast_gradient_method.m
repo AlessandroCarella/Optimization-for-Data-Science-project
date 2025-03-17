@@ -1,4 +1,4 @@
-function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
+function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values, theta_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
     fprintf('Initializing fast gradient method.\n');
     tic; % Start timer
 
@@ -9,6 +9,7 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
     grad_norms = zeros(max_iter, 1); 
     lambda_lagrangian_values = zeros(max_iter, 1);
     t_values = zeros(max_iter, 1);
+    theta_values = zeros(max_iter, 1);
 
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
@@ -56,7 +57,9 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gra
             break;
         end
 
-        theta = max(2 / (k + 2), 1e-3);   %theta = 2 / (k + 2);
+        % theta = max(2 / (k + 2), 1e-3);   
+        theta = 2 / (k + 2);
+        theta_values(k) = theta;
 
 
         if mod(k, 1000) == 0

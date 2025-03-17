@@ -12,7 +12,7 @@ beta = 0.5;
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/goto8_8_1.dmx";
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion-main/instances generation/B goto/dmx/AAA.dmx";
 
-problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
+% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
 problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
 
 disp('Loading data:');
@@ -23,7 +23,7 @@ disp(problemMdxFilePath);
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Set solver options 
-ops = sdpsettings('solver', 'sdpt3', 'verbose', 2); % Set verbose option to 1
+ops = sdpsettings('solver', 'sdpt3', 'verbose', 2);
 
 % Define decision variable using sdpvar
 x = sdpvar(size(E, 2), 1); % Decision variable vector for flows
@@ -50,4 +50,4 @@ problem = optimize(constraints, objective, ops);
 fprintf('Optimization process completed.\n'); 
 
 objective_value = double(objective); % Convert sdpvar to numeric
-writematrix(objective_value, 'objective_value_solver.txt', 'Delimiter', 'space'); % Save objective to file
+disp (objective_value)
