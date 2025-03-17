@@ -16,7 +16,7 @@ end
 function L = get_lipschitz_constant(E, mu)
     disp('Calculating Lipschitz constant.');
     
-    L = ((normest(E))^2)/mu;
+    L = ((normest(E))^2)/mu; % normest is the norm 2 of a sparse matrix
 end
 
 function plotValues(data, x_label, y_label, plot_title, varargin)
@@ -52,6 +52,23 @@ function plotValues(data, x_label, y_label, plot_title, varargin)
     grid on;
 end
 
+function plot_theoretical_and_real_convergence(E, lambda_opt, grad_norms, lipschitzConstant, max_iter)
+    [n, ~] = size(E);
+    k_values = 1:max_iter;
+    theoretical_convergence = (2 * norm(zeros(n, 1) - lambda_opt)^2) ./ (1/lipschitzConstant*(k_values + 1).^2);
+
+    % Plot for theoretical convergence and actual 
+    figure;
+    semilogy(k_values, grad_norms, '-o', 'DisplayName', 'Actual convergence');
+    hold on;
+    semilogy(k_values, theoretical_convergence, '--r', 'DisplayName', 'Theoretical convergence');
+    xlabel('Iterations');
+    ylabel("Gradient's norm");
+    title('Confronto tra convergenza teorica e osservata');
+    legend;
+    grid on;
+end
+
 % Values to choose
 epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
@@ -60,12 +77,11 @@ alpha = 100;
 p = 0.3;
 beta = 0.5;
 
-
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/goto8_8_1.dmx";
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/AAA.dmx";
 
-% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
-problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
+problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
+% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
 
 disp('Loading data:');
 disp(problemMdxFilePath);
@@ -79,11 +95,13 @@ lipschitzConstant = get_lipschitz_constant(E, mu);
 
 disp('Starting fast gradient method.');
 
-[lambda_opt, grad_norms, lagrangian_values, t_values, theta_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant);
-% [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method_2(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant, beta);
+[lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant, beta);
+
+% Plot for theoretical convergence and actual 
+plot_theoretical_and_real_convergence(E, lambda_opt, grad_norms, lipschitzConstant, max_iter);
 
 % Plot gradient norms (linear scale)
-% plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
+plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
 
 % Plot gradient norms (logarithmic scale)
 plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
@@ -91,25 +109,5 @@ plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gra
 % Plot Lagrangian values
 plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
 
-% Plot Theta values
-plotValues(theta_values, 'Iteration', 'Theta value', 'Value of theta across iterations');
-
 % Plot step sizes
-% plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
-
-
-% Calcolo della convergenza teorica con stepsize fisso e theta= 2/2+k
-[n, m] = size(E);
-k_values = 1:max_iter;
-theoretical_convergence = (2 * norm(zeros(n, 1) - lambda_opt)^2) ./ (1/lipschitzConstant*(k_values + 1).^2);
-% Plot confronto convergenza
-figure;
-semilogy(k_values, grad_norms, '-o', 'DisplayName', 'Convergenza Effettiva');
-hold on;
-semilogy(k_values, theoretical_convergence, '--r', 'DisplayName', 'Convergenza Teorica');
-xlabel('Iterazioni');
-ylabel('Norma del Gradiente');
-title('Confronto tra convergenza teorica e osservata');
-legend;
-grid on;
-
+%plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');

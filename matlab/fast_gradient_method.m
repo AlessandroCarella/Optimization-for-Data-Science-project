@@ -1,33 +1,29 @@
-function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values, theta_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
+function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitz_constant, beta)
     fprintf('Initializing fast gradient method.\n');
     tic; % Start timer
 
     % Get dimensions
-    [n, m] = size(E);
+    [n, ~] = size(E);
 
     % Initialization
-    grad_norms = zeros(max_iter, 1); 
+    grad_norms = zeros(max_iter, 1);
     lambda_lagrangian_values = zeros(max_iter, 1);
     t_values = zeros(max_iter, 1);
-    theta_values = zeros(max_iter, 1);
 
     [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E);
 
     lambda = zeros(n, 1);    
-    %lambda = lambda + 1e-3 * randn(size(lambda));
-
     v = lambda;
     theta = 1;
     
-    t = 1/lipschitz_constant - 1e-10;
-
+    t = 1/lipschitz_constant;
+ 
     % Iterate until convergence or max iterations
     for k = 1:max_iter
         % Extrapolate y_k
         y = (1 - theta) * lambda + theta * v;
 
-        % Compute y_diffs
-        % Compute the differences in y values for each arc. 
+        % Compute the differences in y values for each arc.
         y_diffs = y(nodes_start) - y(nodes_end);
 
         % Solve primal subproblem
@@ -37,18 +33,10 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values, theta_valu
         % Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
         
-        %fprintf('Iter %d: ||grad_lambda|| = %.5e, max(grad_lambda) = %.5e, min(grad_lambda) = %.5e\n', ...
-        %k, norm(grad_lambda), max(grad_lambda), min(grad_lambda));
-
-
-
         % Update lambda and auxiliary variable v
         lambda_new = y - (t * grad_lambda);
         v = lambda + (1/theta) * (lambda_new - lambda);
         lambda = lambda_new;
-        %fprintf('Iter %d: ||lambda_new - lambda|| = %.5e\n', k, norm(lambda_new - lambda));
-        %fprintf('Iteration %d: ||y - lambda|| = %.5e\n', k, norm(y - lambda));
-
 
         grad_norms(k) = norm(grad_lambda);
         % Stopping criterion
@@ -57,11 +45,7 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values, theta_valu
             break;
         end
 
-        % theta = max(2 / (k + 2), 1e-3);   
         theta = 2 / (k + 2);
-        theta_values(k) = theta;
-
-
         if mod(k, 1000) == 0
             fprintf('Iteration: %d\nTimestamp: %s\n', k, datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
         end
@@ -73,7 +57,6 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, t_values, theta_valu
     elapsed_time = toc;
     fprintf('Elapsed time: %.2f seconds.\n', elapsed_time);
 end
-
 
 function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     nodes_start = zeros(size(q));
@@ -105,12 +88,11 @@ end
 function grad_lambda = compute_gradient(E, x_star, b)
     % Gradient of the Lagrangian with respect to lambda
     grad_lambda = E * x_star - b;
-
 end
 
 function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
     % Initialize the Lagrangian with the term -lambda' * b
-    L_mu = -y' * b;       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    L_mu = -y' * b;
 
     % Loop through all the arcs to compute the Lagrangian components
     for i = 1:length(q)
