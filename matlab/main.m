@@ -60,11 +60,12 @@ alpha = 100;
 p = 0.3;
 beta = 0.5;
 
-%problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/goto8_8_1.dmx";
-problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/AAA.dmx";
 
-% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
-%problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/goto8_8_1.dmx";
+% problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/AAA.dmx";
+
+problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
+% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
 
 disp('Loading data:');
 disp(problemMdxFilePath);
@@ -78,16 +79,26 @@ lipschitzConstant = get_lipschitz_constant(E, mu);
 
 disp('Starting fast gradient method.');
 
-[lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant, beta);
-%disp('Starting fast gradient method with backtracking.');
-%[lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method_2(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant, beta);
+[lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant);
+% [lambda_opt, grad_norms, lagrangian_values, t_values] = fast_gradient_method_2(E, q, u, b, Q, mu, max_iter, epsilon, lipschitzConstant, beta);
+
+% Plot gradient norms (linear scale)
+% plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
+
+% Plot gradient norms (logarithmic scale)
+plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
+
+% Plot Lagrangian values
+plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
+
+% Plot step sizes
+% plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
 
 
 % Calcolo della convergenza teorica con stepsize fisso e theta= 2/2+k
 [n, m] = size(E);
 k_values = 1:max_iter;
 theoretical_convergence = (2 * norm(zeros(n, 1) - lambda_opt)^2) ./ (1/lipschitzConstant*(k_values + 1).^2);
-
 % Plot confronto convergenza
 figure;
 semilogy(k_values, grad_norms, '-o', 'DisplayName', 'Convergenza Effettiva');
@@ -99,14 +110,3 @@ title('Confronto tra convergenza teorica e osservata');
 legend;
 grid on;
 
-% Plot gradient norms (linear scale)
-% plotValues(grad_norms, 'Iteration', 'Norm of Gradient', 'Norm of Gradient over Iterations');
-
-% Plot gradient norms (logarithmic scale)
-plotValues(grad_norms, 'Iteration', 'Norm of Gradient (Log Scale)', 'Norm of Gradient over Iterations (Logarithmic Scale)', 'log', true);
-
-% Plot Lagrangian values
-% plotValues(lagrangian_values, 'Iteration', 'Lagrangian Value', 'Convergence of the Lagrangian Dual Problem');
-
-% Plot step sizes
-%plotValues(t_values, 'Iteration', 'Step size', 'Step size over Iterations');
