@@ -65,7 +65,7 @@ function plot_theoretical_and_real_convergence(E, lambda_opt, grad_norms, lipsch
     semilogy(k_values, theoretical_convergence, '--r', 'DisplayName', 'Theoretical convergence');
     xlabel('Iterations');
     ylabel("Gradient's norm");
-    title('Confronto tra convergenza teorica e osservata');
+    title('Theoretical convergence vs Actual convergence');
     legend;
     grid on;
 end
