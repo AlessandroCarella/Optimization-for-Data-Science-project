@@ -1,4 +1,4 @@
-function [Q, q, E, u, b] = get_problem_data(file_name, alpha, p)
+function [Q, q, E, u, b] = get_problem_data(file_name, alpha, rho)
     nodes_number = 0; % Number of nodes
     arcs_number = 0;  % Number of arcs
     u = [];           % Capacity of arcs
@@ -48,7 +48,7 @@ function [Q, q, E, u, b] = get_problem_data(file_name, alpha, p)
     b = b(:);
     
     E = build_incidence_matrix(from_, to_, nodes_number, arcs_number);
-    Q = generate_Q (alpha, u, q, arcs_number, p);
+    Q = generate_Q (alpha, u, q, arcs_number, rho);
 end
 
 function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
@@ -63,7 +63,7 @@ function E = build_incidence_matrix(from_, to_, nodes_number, arcs_number)
     end
 end
 
-function Q = generate_Q(alpha, u, q, dimension, p, seed)
+function Q = generate_Q(alpha, u, q, dimension, rho, seed)
     % Set random seed
     if nargin < 6
         seed = 0;
@@ -82,7 +82,7 @@ function Q = generate_Q(alpha, u, q, dimension, p, seed)
     Q(1:dimension+1:end) = Q_diag; % Fill the diagonal of Q with the generated values
     
     % Number of entries to set to zero
-    num_entrate_zero = round(p * dimension);
+    num_entrate_zero = round(rho * dimension);
     
     indexes_of_zeros = randperm(dimension, num_entrate_zero); 
     for idx = indexes_of_zeros

@@ -1,8 +1,9 @@
-function [lambda_opt, grad_norms, lambda_lagrangian_values] = fast_gradient_method(E, q, u, b, Q, max_iter, epsilon)
+function [lambda_opt, grad_norms, lambda_lagrangian_values, lipschitzConstant] = fast_gradient_method(E, q, u, b, Q, max_iter, epsilon)
     fprintf('Initializing fast gradient method.\n');
 
     mu = compute_mu(u, epsilon);
-    stepSize = 1/get_lipschitz_constant(E, mu);
+    lipschitzConstant = get_lipschitz_constant(E, mu);
+    stepSize = 1/lipschitzConstant;
     
     tic; % Start timer
 

@@ -3,22 +3,22 @@ epsilon = 1e-3; % Stopping tolerance
 max_iter = 40000; % Maximum number of iterations
 % Values for the generation of Q
 alpha = 100;
-p = 0.3;
+rho = 0.3;
 
 % Problem files (absolute path for the 2 working machines) %TODO update to dynamic for files iteration
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/goto8_8_1.dmx";
 % problemMdxFilePath = "/Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/instances generation/B goto/dmx/AAA.dmx";
 
-% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
-problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
+problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\goto8_8_1.dmx";
+% problemMdxFilePath = "C:\Users\alex1\Desktop\oppimizascion\instances generation\B goto\dmx\AAA.dmx";
 
 disp('Loading data from:');
 disp(problemMdxFilePath);
-[Q, q, E, u, b] = get_problem_data(problemMdxFilePath, alpha, p);
+[Q, q, E, u, b] = get_problem_data(problemMdxFilePath, alpha, rho);
 
 disp('Starting fast gradient method.');
 
-[lambda_opt, grad_norms, lagrangian_values] = fast_gradient_method(E, q, u, b, Q, max_iter, epsilon);
+[lambda_opt, grad_norms, lagrangian_values, lipschitzConstant] = fast_gradient_method(E, q, u, b, Q, max_iter, epsilon);
 
 % Plot for theoretical convergence and actual 
 plot_theoretical_and_real_convergence(E, lambda_opt, grad_norms, lipschitzConstant, max_iter);
