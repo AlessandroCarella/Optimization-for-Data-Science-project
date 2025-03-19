@@ -28,7 +28,8 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, lipschitzConstant] =
 
         % b)
         % Solve primal subproblem
-        x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end);
+        y_diffs = y(nodes_start) - y(nodes_end);
+        x_star = solve_primal_subproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end);
         % Compute gradient
         grad_lambda = compute_gradient(E, x_star, b);
         % Update of lambda
@@ -43,7 +44,7 @@ function [lambda_opt, grad_norms, lambda_lagrangian_values, lipschitzConstant] =
 
         % Update trackers
         grad_norms(k) = norm(grad_lambda);
-        lambda_lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y(nodes_start) - y(nodes_end));
+        lambda_lagrangian_values(k) = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end);
         
         % Stopping criterion check
         if grad_norms(k) < epsilon
@@ -83,22 +84,24 @@ function [nodes_start, nodes_end] = find_indexes_for_y_diff(q, E)
     end
 end
 
-function x_star = solve_primal_subproblem(q, u, y, Q, mu, nodes_start, nodes_end)
-    x_star = zeros(size(q));
-    x_star = x_star(:);
+function x_star = solve_primal_subproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end)
+    n = length(q);
+    x_star = zeros(n, 1);
+    
+    for i = 1:n
+        Qij = Q(nodes_start(i), nodes_end(i));
+        x_ij = (-q(i) + y_diffs(i)) / (2 * (Qij + mu));
 
-    for i = 1:length(q)
-        y_diff = y(nodes_start(i)) - y(nodes_end(i));
-        x_ij = (-q(i) + y_diff) / (2 * (Q(i, i) + mu));
-        x_star(i) = max(0, min(u(i), x_ij));
+        % Projection onto the interval [0, u(i)]
+        x_star(i) = min(max(x_ij, 0), u(i));
     end
 end
-
+    
 function grad_lambda = compute_gradient(E, x_star, b)
     grad_lambda = E * x_star - b;
 end
 
-function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end)
     L_mu = -y' * b;
 
     for i = 1:length(q)
@@ -108,11 +111,13 @@ function L_mu = compute_lagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
 
         % Upper bound
         elseif x_star(i) >= u(i)
-            L_mu = L_mu + ((Q(i,i) + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
+            Qij = Q(nodes_start(i), nodes_end(i));
+            L_mu = L_mu + ((Qij + mu) * u(i) + (q(i) + y_diffs(i))) * u(i);
 
         % In bounds
         else
-            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Q(i,i) + mu));
+            Qij = Q(nodes_start(i), nodes_end(i));
+            L_mu = L_mu + (-(q(i) + y_diffs(i))^2) / (4 * (Qij + mu));
         end
     end
 end

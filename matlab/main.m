@@ -1,6 +1,6 @@
 % Parameters
 epsilon = 1e-3; % Stopping tolerance
-max_iter = 40000; % Maximum number of iterations
+max_iter = 5000; % Maximum number of iterations
 % Values for the generation of Q
 alpha = 100;
 rho = 0.3;

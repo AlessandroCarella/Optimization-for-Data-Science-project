@@ -1,5 +1,4 @@
 import numpy as np
-from scipy import sparse
 from scipy.sparse.linalg import svds
 from datetime import datetime
 import time
@@ -32,7 +31,8 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
         y = (1 - theta) * lam + theta * v
 
         # pre b) 
-        x_star = solvePrimalSubproblem(q, u, y, Q, mu, nodes_start, nodes_end)
+        y_diffs = y[nodes_start] - y[nodes_end]
+        x_star = solvePrimalSubproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end)
         grad_lambda = computeGradient(E, x_star, b)
         # b)
         lam_new = y - stepSize * grad_lambda
@@ -46,8 +46,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
         # Update trackers
         grad_norms[k] = np.linalg.norm(grad_lambda)
-        y_diffs = y[nodes_start] - y[nodes_end]
-        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end)
 
         # Stopping criterion check
         if grad_norms[k] < epsilon:
@@ -99,15 +98,14 @@ def findIndexesForYDiff(q, E):
     
     return nodes_start, nodes_end
 
-def solvePrimalSubproblem(q, u, y, Q, mu, nodes_start, nodes_end):
+def solvePrimalSubproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end):
     n = len(q)
     x_star = np.zeros(n)
     
     for i in range(n):
-        y_diff = y[nodes_start[i]] - y[nodes_end[i]]
-        # Extract diagonal element Q[i,i]. 
-        Qii = Q[i, i]
-        x_ij = (-q[i] + y_diff) / (2 * (Qii + mu))
+        # Extract element Q[i,j]. 
+        Qij = Q[nodes_start[i], nodes_end[i]]
+        x_ij = (-q[i] + y_diffs[i]) / (2 * (Qij + mu))
 
         # Projection onto the interval [0, u[i]]
         x_star[i] = np.clip(x_ij, 0, u[i])
@@ -118,16 +116,21 @@ def computeGradient(E, x_star, b):
     grad_lambda = E.dot(x_star) - b
     return grad_lambda
 
-def computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs):
+def computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end):
     # Start with -y^T * b
     L_mu = -np.dot(y, b)
+    
     n = len(q)
     for i in range(n):
-        Qii = Q[i, i] if Q[i, i] is not None else 0
         if x_star[i] <= 0:
             continue
+        
         elif x_star[i] >= u[i]:
-            L_mu += ((Qii + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
+            Qij = Q[nodes_start[i], nodes_end[i]]
+            L_mu += ((Qij + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
+        
         else:
-            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qii + mu))
+            Qij = Q[nodes_start[i], nodes_end[i]]
+            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qij + mu))
+    
     return L_mu
