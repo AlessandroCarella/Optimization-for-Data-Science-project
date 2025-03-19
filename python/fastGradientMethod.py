@@ -104,9 +104,10 @@ def solvePrimalSubproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end):
     
     for i in range(n):
         # Extract element Q[i,j]. 
-        Qij = Q[nodes_start[i], nodes_end[i]]
-        x_ij = (-q[i] + y_diffs[i]) / (2 * (Qij + mu))
-
+        # Qij = Q[nodes_start[i], nodes_end[i]]
+        # x_ij = (-q[i] + y_diffs[i]) / (2 * (Qij + mu))
+        x_ij = (-q[i] + y_diffs[i]) / (2 * (Q[i, i] + mu))
+    
         # Projection onto the interval [0, u[i]]
         x_star[i] = np.clip(x_ij, 0, u[i])
     return x_star
@@ -126,11 +127,12 @@ def computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end
             continue
         
         elif x_star[i] >= u[i]:
-            Qij = Q[nodes_start[i], nodes_end[i]]
-            L_mu += ((Qij + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
-        
+            # Qij = Q[nodes_start[i], nodes_end[i]]
+            # L_mu += ((Qij + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
+            L_mu += ((Q[i, i] + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
         else:
-            Qij = Q[nodes_start[i], nodes_end[i]]
-            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qij + mu))
+            # Qij = Q[nodes_start[i], nodes_end[i]]
+            # L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qij + mu))
+            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Q[i,i] + mu))
     
     return L_mu
