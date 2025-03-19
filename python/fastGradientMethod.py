@@ -27,7 +27,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
     theta = 1.0
     v = lam.copy()
 
-    for k in range(1, max_iter + 1):
+    for k in range(max_iter):
         # a)
         y = (1 - theta) * lam + theta * v
 
@@ -42,19 +42,19 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
         # Update lambda and theta for next iteration
         lam = lam_new
-        theta = 2 / (k + 2)
+        theta = 2 / ((k+1) + 2) # k+1 because iterating from 0
 
         # Update trackers
-        grad_norms[k - 1] = np.linalg.norm(grad_lambda)
+        grad_norms[k] = np.linalg.norm(grad_lambda)
         y_diffs = y[nodes_start] - y[nodes_end]
-        lambda_lagrangian_values[k - 1] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
 
         # Stopping criterion check
-        if grad_norms[k - 1] < epsilon:
+        if grad_norms[k] < epsilon:
             print(f'Convergence reached at iteration {k}.')
-            # Optionally, truncate the tracker arrays to the current iteration count
-            grad_norms = grad_norms[:k]
-            lambda_lagrangian_values = lambda_lagrangian_values[:k]
+            # Truncate the tracker arrays to the current iteration count
+            grad_norms = grad_norms[:k+1]
+            lambda_lagrangian_values = lambda_lagrangian_values[:k+1]
             break
 
         if k % 1000 == 0:

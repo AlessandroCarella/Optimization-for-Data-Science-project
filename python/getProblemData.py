@@ -2,7 +2,6 @@ import numpy as np
 import random
 import scipy.sparse as sp
 
-
 def getProblemData (problemMdxFilePath, alpha, rho, seed=42):
     random.seed(seed)
     np.random.seed(seed)
@@ -31,7 +30,7 @@ def generateQ(alpha, u, q, matrixDimension, rho):
     for idx in zeroIndexes:
         Q[idx, idx] = 0
     
-    return Q
+    return Q.tocsr()
 
 def build_incidence_matrix(from_, to_, nodes_number, arcs_number):
     E = sp.lil_matrix((nodes_number, arcs_number))
