@@ -1,0 +1,133 @@
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import svds
+from datetime import datetime
+import time
+
+def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
+    print('Initializing fast gradient method.')
+    
+    mu = computeMu(u, epsilon)
+    lipschitzConstant = getLipschitzConstant(E, mu)
+    stepSize = 1 / lipschitzConstant
+
+    start_time = time.time()  # Start timer
+
+    n, _ = E.shape
+
+    # Trackers initialization
+    grad_norms = np.zeros(max_iter)
+    lambda_lagrangian_values = np.zeros(max_iter)
+
+    # Fast retrieval of indexes for lambda differences
+    nodes_start, nodes_end = findIndexesForYDiff(q, E)
+
+    # Variables initialization
+    lam = np.zeros(n)  # "lambda" is a reserved word in Python, so "lam" is used
+    theta = 1.0
+    v = lam.copy()
+
+    for k in range(1, max_iter + 1):
+        # a)
+        y = (1 - theta) * lam + theta * v
+
+        # pre b) 
+        x_star = solvePrimalSubproblem(q, u, y, Q, mu, nodes_start, nodes_end)
+        grad_lambda = computeGradient(E, x_star, b)
+        # b)
+        lam_new = y - stepSize * grad_lambda
+
+        # c)
+        v = lam + (1/theta) * (lam_new - lam)
+
+        # Update lambda and theta for next iteration
+        lam = lam_new
+        theta = 2 / (k + 2)
+
+        # Update trackers
+        grad_norms[k - 1] = np.linalg.norm(grad_lambda)
+        y_diffs = y[nodes_start] - y[nodes_end]
+        lambda_lagrangian_values[k - 1] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs)
+
+        # Stopping criterion check
+        if grad_norms[k - 1] < epsilon:
+            print(f'Convergence reached at iteration {k}.')
+            # Optionally, truncate the tracker arrays to the current iteration count
+            grad_norms = grad_norms[:k]
+            lambda_lagrangian_values = lambda_lagrangian_values[:k]
+            break
+
+        if k % 1000 == 0:
+            current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            print(f'Iteration: {k}\nTimestamp: {current_time}')
+
+    lambda_opt = lam
+    print('Fast gradient method completed.')
+    elapsed_time = time.time() - start_time
+    print(f'Elapsed time: {elapsed_time:.2f} seconds.')
+    
+    return lambda_opt, grad_norms, lambda_lagrangian_values, lipschitzConstant
+
+def computeMu(u, epsilon):
+    K = np.linalg.norm(u, 2) ** 2
+    return epsilon / (2 * K)
+
+def getLipschitzConstant(E, mu):
+    sigma_max = svds(E, k=1, return_singular_vectors=False)[0]
+    
+    return (sigma_max ** 2) / mu
+
+def findIndexesForYDiff(q, E):
+    # For each column i of E, find the row index where the value is 1 (outgoing)
+    # and the row index where the value is -1 (incoming).
+    n_cols = len(q)
+    nodes_start = np.zeros(n_cols, dtype=int)
+    nodes_end = np.zeros(n_cols, dtype=int)
+    
+    # Loop over each column of E
+    for i in range(n_cols):
+        # Convert the i-th column to a dense array for searching.
+        col = E.getcol(i).toarray().flatten()
+    
+        # Outgoing node
+        start_indices = np.where(col == 1)[0]
+        nodes_start[i] = start_indices[0]
+        
+        # Incoming node
+        end_indices = np.where(col == -1)[0]
+        nodes_end[i] = end_indices[0]
+    
+    return nodes_start, nodes_end
+
+def solvePrimalSubproblem(q, u, y, Q, mu, nodes_start, nodes_end):
+    n = len(q)
+    x_star = np.zeros(n)
+    
+    for i in range(n):
+        y_diff = y[nodes_start[i]] - y[nodes_end[i]]
+        # Extract diagonal element Q[i,i]. 
+        Qii = Q[i, i]
+        x_ij = (-q[i] + y_diff) / (2 * (Qii + mu))
+
+        # Projection onto the interval [0, u[i]]
+        x_star[i] = np.clip(x_ij, 0, u[i])
+    return x_star
+
+def computeGradient(E, x_star, b):
+    # Using the sparse matrix E for the multiplication.
+    grad_lambda = E.dot(x_star) - b
+    return grad_lambda
+
+def computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs):
+    # Start with -y^T * b
+    L_mu = -np.dot(y, b)
+    n = len(q)
+    for i in range(n):
+        Qii = Q[i, i] if Q[i, i] is not None else 0
+        if x_star[i] <= 0:
+            continue
+        elif x_star[i] >= u[i]:
+            L_mu += ((Qii + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
+        else:
+            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qii + mu))
+    return L_mu
