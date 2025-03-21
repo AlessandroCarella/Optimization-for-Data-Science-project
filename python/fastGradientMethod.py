@@ -19,7 +19,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
     lambda_lagrangian_values = np.zeros(max_iter)
 
     # Fast retrieval of indexes for lambda differences
-    nodes_start, nodes_end = findIndexesForYDiff(q, E)
+    nodes_start, nodes_end = findIndexesForLamiff(q, E)
 
     # Variables initialization
     lam = np.zeros(n)  # "lambda" is a reserved word in Python, so "lam" is used
@@ -30,9 +30,13 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
         # a)
         y = (1 - theta) * lam + theta * v
 
-        # pre b) 
-        y_diffs = y[nodes_start] - y[nodes_end]
-        x_star = solvePrimalSubproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end)
+        # pre b)
+        # y_diffs = y[nodes_start] - y[nodes_end]
+
+        lam_i = lam[nodes_start] 
+        lam_j = lam[nodes_end]
+
+        x_star = solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam)
         grad_lambda = computeGradient(E, x_star, b)
         # b)
         lam_new = y - stepSize * grad_lambda
@@ -46,7 +50,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
         # Update trackers
         grad_norms[k] = np.linalg.norm(grad_lambda)
-        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end)
+        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, lam_i, lam_j, nodes_start, nodes_end, lam)
 
         # Stopping criterion check
         if grad_norms[k] < epsilon:
@@ -57,6 +61,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
             break
 
         if k % 1000 == 0:
+            print (grad_norms[k])
             current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             print(f'Iteration: {k}\nTimestamp: {current_time}')
 
@@ -76,7 +81,7 @@ def getLipschitzConstant(E, mu):
     
     return (sigma_max ** 2) / mu
 
-def findIndexesForYDiff(q, E):
+def findIndexesForLamiff(q, E):
     # For each column i of E, find the row index where the value is 1 (outgoing)
     # and the row index where the value is -1 (incoming).
     n_cols = len(q)
@@ -98,15 +103,21 @@ def findIndexesForYDiff(q, E):
     
     return nodes_start, nodes_end
 
-def solvePrimalSubproblem(q, u, Q, mu, y_diffs, nodes_start, nodes_end):
+def solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam):
     n = len(q)
     x_star = np.zeros(n)
     
     for i in range(n):
         # Extract element Q[i,j]. 
         # Qij = Q[nodes_start[i], nodes_end[i]]
-        # x_ij = (-q[i] + y_diffs[i]) / (2 * (Qij + mu))
-        x_ij = (-q[i] + y_diffs[i]) / (2 * (Q[i, i] + mu))
+        # x_ij = -(q[i] - lam_i[i] + lam_j[i]) / (2 * (Qij + mu))
+
+        x_ij = -(q[i] - lam_i[i] + lam_j[i]) / (2 * (Q[i, i] + mu))
+        
+        # x_ij = -(q[i] - lam[i]) / (2 * (Q[i, i] + mu))
+    
+        # Qij = Q[nodes_start[i], nodes_end[i]]
+        # x_ij = -(q[i] - lam[i]) / (2 * (Qij + mu))
     
         # Projection onto the interval [0, u[i]]
         x_star[i] = np.clip(x_ij, 0, u[i])
@@ -117,22 +128,35 @@ def computeGradient(E, x_star, b):
     grad_lambda = E.dot(x_star) - b
     return grad_lambda
 
-def computeLagrangian(Q, x_star, b, u, q, mu, y, y_diffs, nodes_start, nodes_end):
+def computeLagrangian(Q, x_star, b, u, q, mu, y, lam_i, lam_j, nodes_start, nodes_end, lam):
     # Start with -y^T * b
     L_mu = -np.dot(y, b)
     
     n = len(q)
     for i in range(n):
-        if x_star[i] <= 0:
+        if x_star[i] < 0:
             continue
         
-        elif x_star[i] >= u[i]:
+        elif x_star[i] > u[i]:
             # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += ((Qij + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
-            L_mu += ((Q[i, i] + mu) * u[i] + (q[i] + y_diffs[i])) * u[i]
+            # L_mu += ((Qij + mu) * u[i] + (q[i] - lam_i[i] + lam_j[i])) * u[i]
+            
+            L_mu += ((Q[i, i] + mu) * u[i] + (q[i] - lam_i[i] + lam_j[i])) * u[i]
+        
+            # L_mu += ((Q[i, i] + mu) * u[i] + (q[i] - lam[i])) * u[i]
+            
+            # Qij = Q[nodes_start[i], nodes_end[i]]
+            # L_mu += ((Qij + mu) * u[i] + (q[i] - lam[i])) * u[i]
+            
         else:
             # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Qij + mu))
-            L_mu += -((q[i] + y_diffs[i]) ** 2) / (4 * (Q[i,i] + mu))
+            # L_mu += -((q[i] - lam_i[i] + lam_j[i]) ** 2) / (4 * (Qij + mu))
     
+            L_mu += -((q[i] - lam_i[i] + lam_j[i]) ** 2) / (4 * (Q[i,i] + mu))
+
+            # L_mu += -((q[i] - lam[i]) ** 2) / (4 * (Q[i,i] + mu))
+
+            # Qij = Q[nodes_start[i], nodes_end[i]]
+            # L_mu += -((q[i] - lam[i]) ** 2) / (4 * (Qij + mu))
+
     return L_mu
