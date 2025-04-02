@@ -23,6 +23,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
     # Variables initialization
     lam = np.zeros(n)  # "lambda" is a reserved word in Python, so "lam" is used
+    print ("Initially lambda is set to", lam)
     theta = 1.0
     v = lam.copy()
 
@@ -38,8 +39,10 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
         x_star = solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam)
         grad_lambda = computeGradient(E, x_star, b)
+        print ("Gradient value at iteration k:", k, "is", grad_lambda)
         # b)
         lam_new = y - stepSize * grad_lambda
+        print ("Lambda value at iteration k:", k, "is", lam_new)
 
         # c)
         v = lam + (1/theta) * (lam_new - lam)
@@ -51,7 +54,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
         # Update trackers
         grad_norms[k] = np.linalg.norm(grad_lambda)
         lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, lam_i, lam_j, nodes_start, nodes_end, lam)
-
+        
         # Stopping criterion check
         if grad_norms[k] < epsilon:
             print(f'Convergence reached at iteration {k}.')
@@ -61,7 +64,6 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
             break
 
         if k % 1000 == 0:
-            print (grad_norms[k])
             current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             print(f'Iteration: {k}\nTimestamp: {current_time}')
 
@@ -113,7 +115,11 @@ def solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam
         # x_ij = -(q[i] - lam_i[i] + lam_j[i]) / (2 * (Qij + mu))
 
         x_ij = -(q[i] - lam_i[i] + lam_j[i]) / (2 * (Q[i, i] + mu))
-        
+
+        print ("\n\tThe computed value of x_ij is", x_ij)
+        print ("\tThe inflows are", lam_i[i])
+        print ("\tThe outflows are", lam_j[i]) 
+
         # x_ij = -(q[i] - lam[i]) / (2 * (Q[i, i] + mu))
     
         # Qij = Q[nodes_start[i], nodes_end[i]]
@@ -121,6 +127,7 @@ def solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam
     
         # Projection onto the interval [0, u[i]]
         x_star[i] = np.clip(x_ij, 0, u[i])
+        print ("The value stored in x_star is", x_star[i])
     return x_star
 
 def computeGradient(E, x_star, b):
