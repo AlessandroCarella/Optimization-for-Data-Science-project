@@ -44,7 +44,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
         print ("Gradient value at iteration", k, "is", grad_lambda)
         # b)
         lam_new = y - stepSize * grad_lambda
-        print ("Lambda value at iteration k:", k, "is", lam_new)
+        print ("Lambda value at iteration", k, "is", lam_new)
 
         # c)
         v = lam + (1/theta) * (lam_new - lam)
@@ -55,7 +55,7 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
         # Update trackers
         grad_norms[k] = np.linalg.norm(grad_lambda)
-        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, y, lam_i, lam_j, nodes_start, nodes_end, lam)
+        lambda_lagrangian_values[k] = computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start, nodes_end)
         
         # Stopping criterion check
         if grad_norms[k] < epsilon:
@@ -139,9 +139,8 @@ def computeGradient(E, x_star, b):
     grad_lambda = E.dot(x_star) - b
     return grad_lambda
 
-def computeLagrangian(Q, x_star, b, u, q, mu, y, lam_i, lam_j, nodes_start, nodes_end, lam):
-    # Start with -y^T * b
-    L_mu = -np.dot(y, b)
+def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=[], nodes_end=[]):
+    L_mu = -np.dot(lam, b)
     
     n = len(q)
     for i in range(n):
