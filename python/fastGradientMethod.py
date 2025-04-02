@@ -5,7 +5,9 @@ import time
 
 def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
     print('Initializing fast gradient method.')
-    
+    print ("The E matrix is:\n", E.todense())
+    print ("The Q matrix is:\n", Q.todense())
+
     mu = computeMu(u, epsilon)
     lipschitzConstant = getLipschitzConstant(E, mu)
     stepSize = 1 / lipschitzConstant
@@ -28,18 +30,18 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
     v = lam.copy()
 
     for k in range(max_iter):
+        print (f"\n--------------------iteration {k}-----------------------")
         # a)
         y = (1 - theta) * lam + theta * v
-
-        # pre b)
-        # y_diffs = y[nodes_start] - y[nodes_end]
 
         lam_i = lam[nodes_start] 
         lam_j = lam[nodes_end]
 
+        print ("Remember, the value of u is", u)
         x_star = solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam)
+        print ("The final value of x* is", x_star)
         grad_lambda = computeGradient(E, x_star, b)
-        print ("Gradient value at iteration k:", k, "is", grad_lambda)
+        print ("Gradient value at iteration", k, "is", grad_lambda)
         # b)
         lam_new = y - stepSize * grad_lambda
         print ("Lambda value at iteration k:", k, "is", lam_new)
@@ -63,9 +65,9 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
             lambda_lagrangian_values = lambda_lagrangian_values[:k+1]
             break
 
-        if k % 1000 == 0:
-            current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            print(f'Iteration: {k}\nTimestamp: {current_time}')
+        # if k % 1000 == 0:
+        #     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        #     print(f'Iteration: {k}\nTimestamp: {current_time}')
 
     lambda_opt = lam
     print('Fast gradient method completed.')
@@ -116,7 +118,8 @@ def solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam
 
         x_ij = -(q[i] - lam_i[i] + lam_j[i]) / (2 * (Q[i, i] + mu))
 
-        print ("\n\tThe computed value of x_ij is", x_ij)
+        print ("\t-------------------------------------")
+        print ("\tThe computed value of x_ij is", x_ij)
         print ("\tThe inflows are", lam_i[i])
         print ("\tThe outflows are", lam_j[i]) 
 
@@ -127,7 +130,8 @@ def solvePrimalSubproblem(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam
     
         # Projection onto the interval [0, u[i]]
         x_star[i] = np.clip(x_ij, 0, u[i])
-        print ("The value stored in x_star is", x_star[i])
+        print ("\tThe value stored in x_star at inner itaration", i, "is", x_star[i])
+    print ("\t-------------------------------------")
     return x_star
 
 def computeGradient(E, x_star, b):
