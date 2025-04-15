@@ -35,7 +35,7 @@ def findIndexesForLamiff(q, E):
 
 def computeGradient(E, x_star, b):
     # Using the sparse matrix E for the multiplication.
-    grad_lambda = E.dot(x_star) - b
+    grad_lambda = b - E.dot(x_star)
     return grad_lambda
 
 def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=[], nodes_end=[]):
