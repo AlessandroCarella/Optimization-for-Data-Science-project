@@ -2,6 +2,52 @@
 import numpy as np
 from scipy.sparse.linalg import svds
 
+def findopt(q, u, lam, E, mu):  
+    # twoQ = 2*Q
+    # twoMuId = 2 * mu * np.identity(Q.shape[0], dtype = float)  
+    # denom = twoQ + twoMuId
+
+    print ("\t---------------------------------")
+    print ("\tIn find opt")    
+    print ("\tThe denominator value is", 2*mu)
+
+    lamda_E_prod = E.T.dot(lam)
+    
+    nom = -lamda_E_prod - q
+    print ("\tThe nominator value is", nom)
+
+    x_star = nom/(2*mu)
+    print ("\tThe found x* is", x_star)
+    print ("\t---------------------------------")
+
+    # x_star = (E.T.dot(lam) + q) / (2*mu)
+    return np.clip(x_star, 0, u)
+
+"""
+@DeprecationWarning
+# old findopt in fast gradient method
+def findopt(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam):
+    print ("\t-------------------------------------")
+    print ("\tRemember, the value of q is", q)
+    diag_Q = Q.diagonal()
+    print ("\tRemember, the diagonal of Q is", diag_Q)
+    
+    print ("\tThe inflows at this iteration are", lam_i)
+    print ("\tThe outflows at this iteration are", lam_j) 
+    
+    numer = -(q - lam_i + lam_j)
+    print ("\tThe computed nominator is", numer)
+
+    denom = 2.0 * (diag_Q + mu)
+    print ("\tThe computed denominator is", denom)
+
+    x_star = numer / denom
+    print ("\tSo the value of x_star is", x_star)
+    x_star = np.clip(x_star, 0.0, u)
+    print ("\tBut the value actually stored in x_star is", x_star)
+    return x_star
+"""
+
 def computeMu(u, epsilon):
     K = np.linalg.norm(u, 2) ** 2
     return epsilon / (2 * K)
@@ -38,6 +84,30 @@ def computeGradient(E, x_star, b):
     grad_lambda = b - E.dot(x_star)
     return grad_lambda
 
+def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=None, nodes_end=None):
+    L_mu = -np.dot(lam, b)
+
+    Q_diag = Q.diagonal()
+
+    grad = q - lam_i + lam_j
+
+    # pre‑compute both “over‑upper” and “interior” terms
+    term_over = ((Q_diag + mu) * u + grad) * u
+    term_mid  = -(grad**2) / (4 * (Q_diag + mu))
+
+    # build masks
+    mask_over = x_star > u
+    mask_mid  = (x_star >= 0) & (x_star <= u)
+
+    # sum up only the entries that apply
+    L_mu += term_over[mask_over].sum()
+    L_mu += term_mid[mask_mid].sum()
+
+    return L_mu
+
+"""
+@DeprecationWarning
+# old version with iterations isntead of vectorization
 def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=[], nodes_end=[]):
     L_mu = -np.dot(lam, b)
     
@@ -69,3 +139,4 @@ def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=[],
             # L_mu += -((q[i] - lam[i]) ** 2) / (4 * (Qij + mu))
 
     return L_mu
+"""
