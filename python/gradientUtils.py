@@ -4,7 +4,7 @@ from scipy.sparse.linalg import svds
 
 def findopt(q, u, lam, E, mu):  
     # twoQ = 2*Q
-    # twoMuId = 2 * mu * np.identity(Q.shape[0], dtype = float)  
+    # twoMuId = 2 * mu * np.identity(Q.shape[0], dtype = float)
     # denom = twoQ + twoMuId
 
     print ("\t---------------------------------")
@@ -57,6 +57,7 @@ def getLipschitzConstant(E, mu):
     
     return (sigma_max ** 2) / mu
 
+#secondo me non ci serve piu
 def findIndexesForLamiff(q, E):
     # For each column i of E, find the row index where the value is 1 (outgoing)
     # and the row index where the value is -1 (incoming).
@@ -84,12 +85,55 @@ def computeGradient(E, x_star, b):
     grad_lambda = b - E.dot(x_star)
     return grad_lambda
 
-def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=None, nodes_end=None):
+
+def phi_lambda(Q, q, u, E, b, mu, lam):
+    """
+    Calcola la funzione φ(λ) come definita:
+    φ(λ) = -λᵗb + sommatoria in tre casi basata sui valori di x*
+
+    Parametri:
+    - Q, q, u: dati del problema
+    - E, b: vincoli lineari
+    - mu: parametro di penalizzazione
+    - lam: moltiplicatori di Lagrange
+
+    Ritorna:
+    - valore scalare di φ(λ)
+    """
+    # Calcola x*
+    x_star = findopt(Q, q, u, lam, E, mu)
+
+    # Parte costante
+    phi = -np.dot(lam, b)
+
+    # Diagonale di Q
+    Q_diag = np.array(Q.diagonal()).flatten()
+
+    # Gradiente della lagrangiana
+    grad = q + E.T @ lam  # (q - Eᵗλ)
+
+    # Calcola termini per i diversi casi
+    term_over = ((Q_diag + mu) * u + grad) * u
+    term_mid = -(grad ** 2) / (4 * (Q_diag + mu))
+
+    # Maschere
+    mask_over = x_star >= u
+    mask_mid = (x_star > 0) & (x_star < u)
+
+    # Aggiungi i contributi
+    phi += term_over[mask_over].sum()
+    phi += term_mid[mask_mid].sum()
+
+    return phi
+
+'''
+@DeprecationWarning
+def computeLagrangian(Q, x_star, b, u, q, mu, E, lam_i, lam_j, lam, nodes_start=None, nodes_end=None):
     L_mu = -np.dot(lam, b)
 
     Q_diag = Q.diagonal()
 
-    grad = q - lam_i + lam_j
+    grad = q + E.T.dot(lam)
 
     # pre‑compute both “over‑upper” and “interior” terms
     term_over = ((Q_diag + mu) * u + grad) * u
@@ -104,6 +148,7 @@ def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=Non
     L_mu += term_mid[mask_mid].sum()
 
     return L_mu
+'''
 
 """
 @DeprecationWarning
