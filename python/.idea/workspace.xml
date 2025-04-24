@@ -8,7 +8,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/fast gradient method.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/fast gradient method.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/normal gradient.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/normal gradient.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/normal gradientWolfe.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,7 +76,7 @@
       <updated>1744704710442</updated>
       <workItem from="1744704714395" duration="349000" />
       <workItem from="1744715698927" duration="3079000" />
-      <workItem from="1745406289579" duration="26085000" />
+      <workItem from="1745406289579" duration="28747000" />
     </task>
     <servers />
   </component>
@@ -89,7 +88,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="jupyter-line">
           <url>notebook:///Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/python/normal gradient.ipynb</url>
-          <line>237</line>
+          <line>236</line>
           <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
