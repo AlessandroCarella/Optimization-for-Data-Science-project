@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.sparse.linalg import svds
 
+"""
 def findopt(q, u, lam, E, mu):  
     # twoQ = 2*Q
     # twoMuId = 2 * mu * np.identity(Q.shape[0], dtype = float)
@@ -22,7 +23,7 @@ def findopt(q, u, lam, E, mu):
 
     # x_star = (E.T.dot(lam) + q) / (2*mu)
     return np.clip(x_star, 0, u)
-
+"""
 """
 @DeprecationWarning
 # old findopt in fast gradient method
@@ -82,7 +83,7 @@ def findIndexesForLamiff(q, E):
 
 def computeGradient(E, x_star, b):
     # Using the sparse matrix E for the multiplication.
-    grad_lambda = b - E.dot(x_star)
+    grad_lambda = -b + E.dot(x_star)
     return grad_lambda
 
 
