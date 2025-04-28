@@ -83,7 +83,7 @@ def findIndexesForLamiff(q, E):
 
 def computeGradient(E, x_star, b):
     # Using the sparse matrix E for the multiplication.
-    grad_lambda = -b + E.dot(x_star)
+    grad_lambda = -b + E @ x_star
     return grad_lambda
 
 
