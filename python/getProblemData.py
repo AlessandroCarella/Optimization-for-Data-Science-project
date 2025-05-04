@@ -36,8 +36,8 @@ def build_incidence_matrix(from_, to_, nodes_number, arcs_number):
     E = sp.lil_matrix((nodes_number, arcs_number))
 
     for j in range(arcs_number):
-        E[from_[j] - 1, j] = -1
-        E[to_[j] - 1, j] = 1
+        E[from_[j] - 1, j] = 1
+        E[to_[j] - 1, j] = -1
     
     return E.tocsr()  
 
