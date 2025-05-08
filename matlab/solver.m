@@ -43,7 +43,10 @@ disp(problemMdxFilePath);
 
 %%%%%%%%%%%%%%%%%%%SOLVER CALL%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Set solver options 
-ops = sdpsettings('solver', 'sdpt3', 'verbose', 2);
+ops = sdpsettings('solver', 'sdpt3');
+% ops = sdpsettings('solver', 'quadprog');
+% ops = sdpsettings('solver', 'linprog');
+% ops = sdpsettings('solver', 'fmincon');
 
 % Define decision variable using sdpvar
 x = sdpvar(size(E, 2), 1); % Decision variable vector for flows
