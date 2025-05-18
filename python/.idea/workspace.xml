@@ -5,15 +5,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f053ef67-c6fd-4d11-8d25-eef50d8bc1dc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/normal gradientWolfeDic.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Normal gradient Back-Armijo Finito.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradientUtils.py" beforeDir="false" afterPath="$PROJECT_DIR$/gradientUtils.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/normal gradientWolfe.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OLD FILE normal gradient.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/fast gradient method.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/fast gradient method.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient backtracking armijo copia 1.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient backtracking armijo.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient dichotomic_search.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient only q x.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradientWolfeDic.ipynb" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Jupyter Notebook" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -81,6 +96,8 @@
       <workItem from="1745571017350" duration="255000" />
       <workItem from="1745571345882" duration="7948000" />
       <workItem from="1745854778091" duration="9448000" />
+      <workItem from="1747564030180" duration="96000" />
+      <workItem from="1747564174737" duration="2624000" />
     </task>
     <servers />
   </component>
@@ -92,7 +109,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="jupyter-line">
           <url>notebook:///Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/python/normal gradient.ipynb</url>
-          <line>237</line>
+          <line>239</line>
           <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
