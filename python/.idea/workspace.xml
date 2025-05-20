@@ -5,18 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f053ef67-c6fd-4d11-8d25-eef50d8bc1dc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Normal gradient Back-Armijo Finito.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OLD FILE normal gradient.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Normal gradient Back-Armijo Finito.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/Normal gradient Back-Armijo Finito.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/fast gradient method.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/fast gradient method.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradient backtracking armijo copia 1.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradient backtracking armijo.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradient dichotomic_search.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradient only q x.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradient2.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradientWolfe.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/normal gradientWolfeDic.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/normal gradient.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/normal gradient.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,6 +38,9 @@
     &quot;accountId&quot;: &quot;91d442ff-f26a-4331-8a06-7ccead3c61ab&quot;
   }
 }</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
 }</component>
@@ -98,6 +94,9 @@
       <workItem from="1745854778091" duration="9448000" />
       <workItem from="1747564030180" duration="96000" />
       <workItem from="1747564174737" duration="2624000" />
+      <workItem from="1747676780109" duration="1009000" />
+      <workItem from="1747678186798" duration="614000" />
+      <workItem from="1747732529246" duration="1541000" />
     </task>
     <servers />
   </component>
@@ -108,9 +107,14 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="jupyter-line">
-          <url>notebook:///Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/python/normal gradient.ipynb</url>
-          <line>239</line>
-          <option name="timeStamp" value="7" />
+          <url>notebook:///Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/python/Normal gradient Back-Armijo Finito2.ipynb</url>
+          <line>241</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="jupyter-line">
+          <url>notebook:///Users/simonaminelli/Desktop/UniPi/Optimization/progetto/oppimizascion/python/Normal gradient Back-Armijo Finito2.ipynb</url>
+          <line>240</line>
+          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
