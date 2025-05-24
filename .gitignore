@@ -76,3 +76,6 @@ codegen/
 octave-workspace
 
 __pycache__
+python/.idea/workspace.xml
+python/.idea/workspace.xml
+*.xml

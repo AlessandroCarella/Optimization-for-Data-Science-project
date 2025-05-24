@@ -14,17 +14,23 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o'):
     plt.grid(True)
     plt.show()
 
-def plot_theoretical_and_real_convergence(E, lambda_opt, grad_norms, lipschitz_constant, max_iter):
+
+def plot_theoretical_and_real_convergence(E, lambda_opt, phi_values, stepsize):
     n, _ = E.shape
-    k_values = np.arange(1, len(grad_norms) + 1)
-    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (1 / lipschitz_constant * (k_values + 1) ** 2)
-    
+    k_values = np.arange(1, len(phi_values) + 1)
+    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
+    phi_values = np.array(phi_values)
+    valore = -phi_values - 277.91897889792915
+
     plt.figure()
-    plt.semilogy(k_values, grad_norms, '-o', label='Actual convergence')
-    plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
+    #plt.semilogy(k_values, valore, '-o', label='Actual convergence')
+    #plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
+    plt.plot(k_values, valore, '-o', label='Actual convergence')
+    plt.plot(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
     plt.xlabel('Iterations')
-    plt.ylabel("Gradient's norm")
+    plt.ylabel("- phi_val - 277.91897889792915")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
     plt.show()
+
