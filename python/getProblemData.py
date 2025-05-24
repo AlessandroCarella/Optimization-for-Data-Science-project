@@ -17,7 +17,14 @@ def generateQ(alpha, u, q, matrixDimension, rho):
     Q_diag = []
 
     for i in range(matrixDimension):
-        Q_i = abs(random.uniform((-q[i] / u[i] * alpha), (q[i] / u[i] * alpha)))
+        if u[i] == 0 or np.isnan(u[i]) or np.isnan(q[i]) or np.isinf(u[i]) or np.isinf(q[i]):
+            Q_i = 0
+        else:
+            bound = q[i] / u[i] * alpha
+            if np.isnan(bound) or np.isinf(bound):
+                Q_i = 0
+            else:
+                Q_i = abs(random.uniform(-bound, bound))
         Q_diag.append(Q_i)
     
     Q = sp.lil_matrix((matrixDimension, matrixDimension))
