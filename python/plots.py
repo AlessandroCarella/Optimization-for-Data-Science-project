@@ -20,13 +20,12 @@ def plot_theoretical_and_real_convergence(E, lambda_opt, phi_values, stepsize):
     k_values = np.arange(1, len(phi_values) + 1)
     theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
     phi_values = np.array(phi_values)
-    valore = -phi_values - 277.91897889792915
+    valore = -phi_values + 277.91897889792915
 
     plt.figure()
-    #plt.semilogy(k_values, valore, '-o', label='Actual convergence')
-    #plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
-    plt.plot(k_values, valore, '-o', label='Actual convergence')
-    plt.plot(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
+    plt.semilogy(k_values, valore, '-o', label='Actual convergence')
+    plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
+
     plt.xlabel('Iterations')
     plt.ylabel("- phi_val - 277.91897889792915")
     plt.title('Theoretical convergence vs Actual convergence')
