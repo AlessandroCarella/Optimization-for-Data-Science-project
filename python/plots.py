@@ -16,12 +16,12 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o'):
     plt.show()
 
 
-def plot_theoretical_and_real_convergence_mu_fixed(E, lambda_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu'):
+def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, lambda_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu'):
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
     theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
     phi_values = np.array(phi_values)
-    valore = -phi_values + 277.91897889792915
+    valore = -phi_values + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
