@@ -1,7 +1,18 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o'):
+def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False):
+    """
+    Plots data over iterations and saves it as a PNG image.
+
+    Args:
+        data (list or ndarray): Data to plot.
+        x_label (str): X-axis label.
+        y_label (str): Y-axis label.
+        plot_title (str): Plot title and filename.
+        log (bool): Whether to use log scale.
+        line_style (str): Style of the plot line.
+    """
     x_values = np.arange(1, len(data) + 1)
     plt.figure()
     if log:
@@ -12,53 +23,65 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o'):
     plt.ylabel(y_label)
     plt.title(plot_title)
     plt.grid(True)
-    plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
+    if savePlot:
+        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
     plt.show()
 
+def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu', savePlot=False):
+    """
+    Plots actual vs theoretical convergence assuming constant mu.
 
-##QUando si lavora con le matrici grandi, al posto di lamda_opt ci vuole il valore di x_opt dato dal solver
-def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, lambda_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu'):
+    Args:
+        E (sparse matrix): Incidence matrix.
+        f_opt (float): Optimal function value.
+        x_opt (ndarray): Optimal solution.
+        phi_values (list): Observed phi values.
+        stepsize (float): Gradient step size.
+        plot_title (str): Title for the plot.
+    """
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
-    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
-    phi_values = np.array(phi_values)
-    valore = -phi_values + f_opt
+    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - x_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
+    valore = -np.array(phi_values) + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
-
     plt.xlabel('Iterations')
-    plt.ylabel(f"- phi_val - {lambda_opt}")
+    plt.ylabel(f"- phi_val - {f_opt}")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
-    plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
+    if savePlot:
+        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
     plt.show()
 
+def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence with mu changes', savePlot=False):
+    """
+    Plots actual vs theoretical convergence under changing mu values.
 
-
-##Quando si lavora con le matrici grandi, al posto di lamda_opt ci vuole il valore di x_opt dato dal solver
-def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, lambda_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence with mu changes'):
+    Args:
+        E (sparse matrix): Incidence matrix.
+        u (ndarray): Upper bounds.
+        f_opt (float): Optimal objective value.
+        x_opt (ndarray): Optimal solution.
+        phi_values (list): Observed phi values.
+        plot_title (str): Title for the plot.
+    """
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
-    theoretical_convergence = (4 * np.linalg.norm(E)) * np.sqrt(0.5 * (np.linalg.norm(lambda_opt - (u / 2)) ** 2) * (np.linalg.norm(u) ** 2)) / (k_values + 1)
-    #theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - lambda_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
-    phi_values = np.array(phi_values)
-    valore = -phi_values + f_opt  ## CAMBIATO
+
+    theoretical_convergence = 4 * np.linalg.norm(E.toarray()) * np.sqrt(0.5 * (np.linalg.norm(x_opt - (u / 2)) ** 2)) * (np.linalg.norm(u) ** 2) / (k_values + 1)
+    valore = -np.array(phi_values) + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
-
     plt.xlabel('Iterations')
-    plt.ylabel(f"- phi_val - {lambda_opt}")
+    plt.ylabel(f"- phi_val - {f_opt}")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
-    plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
+    if savePlot:
+        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
     plt.show()
-
-
-
-

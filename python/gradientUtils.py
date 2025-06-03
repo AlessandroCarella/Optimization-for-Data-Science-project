@@ -1,188 +1,136 @@
-#computeGradient, computeLagrangian
 import numpy as np
 from scipy.sparse.linalg import svds
 
-"""
-def findopt(q, u, lam, E, mu):  
-    # twoQ = 2*Q
-    # twoMuId = 2 * mu * np.identity(Q.shape[0], dtype = float)
-    # denom = twoQ + twoMuId
+def findopt(Q, q, u, lam, E, mu):
+    """
+    Solves the regularized quadratic optimization problem with box constraints.
 
-    print ("\t---------------------------------")
-    print ("\tIn find opt")    
-    print ("\tThe denominator value is", 2*mu)
+    Args:
+        Q (ndarray): Quadratic coefficient matrix.
+        q (ndarray): Linear coefficient vector.
+        u (ndarray): Upper bounds for box constraints.
+        lam (ndarray): Lagrange multipliers.
+        E (sparse matrix): Constraint matrix.
+        mu (float): Regularization parameter.
 
-    lamda_E_prod = E.T.dot(lam)
-    
-    nom = -lamda_E_prod - q
-    print ("\tThe nominator value is", nom)
+    Returns:
+        ndarray: Optimal solution x*.
+    """
+    # Compute the regularized Hessian matrix
+    denom = 2 * Q + 2 * mu * np.eye(Q.shape[0])
 
-    x_star = nom/(2*mu)
-    print ("\tThe found x* is", x_star)
-    print ("\t---------------------------------")
+    # Compute the numerator term
+    num = q + E.T @ lam
 
-    # x_star = (E.T.dot(lam) + q) / (2*mu)
-    return np.clip(x_star, 0, u)
-"""
-"""
-@DeprecationWarning
-# old findopt in fast gradient method
-def findopt(q, u, Q, mu, lam_i, lam_j, nodes_start, nodes_end, lam):
-    print ("\t-------------------------------------")
-    print ("\tRemember, the value of q is", q)
-    diag_Q = Q.diagonal()
-    print ("\tRemember, the diagonal of Q is", diag_Q)
-    
-    print ("\tThe inflows at this iteration are", lam_i)
-    print ("\tThe outflows at this iteration are", lam_j) 
-    
-    numer = -(q - lam_i + lam_j)
-    print ("\tThe computed nominator is", numer)
+    # Solve the linear system for x*
+    x_star = np.linalg.solve(denom, -num)
 
-    denom = 2.0 * (diag_Q + mu)
-    print ("\tThe computed denominator is", denom)
+    # Apply box constraints (0 <= x <= u)
+    x_star = np.clip(x_star, 0, u)
 
-    x_star = numer / denom
-    print ("\tSo the value of x_star is", x_star)
-    x_star = np.clip(x_star, 0.0, u)
-    print ("\tBut the value actually stored in x_star is", x_star)
     return x_star
-"""
-
-def computeMu(u, epsilon):
-    K = np.linalg.norm(u, 2) ** 2
-    return epsilon / (2 * K)
-
-def getLipschitzConstant(E, mu):
-    sigma_max = svds(E, k=1, return_singular_vectors=False)[0]
-    
-    return (sigma_max ** 2) / mu
-
-#secondo me non ci serve piu
-def findIndexesForLamiff(q, E):
-    # For each column i of E, find the row index where the value is 1 (outgoing)
-    # and the row index where the value is -1 (incoming).
-    n_cols = len(q)
-    nodes_start = np.zeros(n_cols, dtype=int)
-    nodes_end = np.zeros(n_cols, dtype=int)
-    
-    # Loop over each column of E
-    for i in range(n_cols):
-        # Convert the i-th column to a dense array for searching.
-        col = E.getcol(i).toarray().flatten()
-    
-        # Outgoing node
-        start_indices = np.where(col == 1)[0]
-        nodes_start[i] = start_indices[0]
-        
-        # Incoming node
-        end_indices = np.where(col == -1)[0]
-        nodes_end[i] = end_indices[0]
-    
-    return nodes_start, nodes_end
-
-def computeGradient(E, x_star, b):
-    # Using the sparse matrix E for the multiplication.
-    grad_lambda = -b + E @ x_star
-    return grad_lambda
-
 
 def phi_lambda(Q, q, u, E, b, mu, lam):
     """
-    Calcola la funzione φ(λ) come definita:
-    φ(λ) = -λᵗb + sommatoria in tre casi basata sui valori di x*
+    Computes the smoothed dual function φ(λ).
 
-    Parametri:
-    - Q, q, u: dati del problema
-    - E, b: vincoli lineari
-    - mu: parametro di penalizzazione
-    - lam: moltiplicatori di Lagrange
+    φ(λ) = -λᵗb + Σ over cases based on x*
 
-    Ritorna:
-    - valore scalare di φ(λ)
+    Args:
+        Q (sparse matrix): Quadratic matrix.
+        q (ndarray): Linear cost vector.
+        u (ndarray): Upper bounds.
+        E (sparse matrix): Constraint matrix.
+        b (ndarray): RHS of constraints.
+        mu (float): Smoothing parameter.
+        lam (ndarray): Lagrange multipliers.
+
+    Returns:
+        float: Value of φ(λ).
     """
-    # Calcola x*
     x_star = findopt(Q, q, u, lam, E, mu)
-
-    # Parte costante
     phi = -np.dot(lam, b)
-
-    # Diagonale di Q
     Q_diag = np.array(Q.diagonal()).flatten()
+    grad_x = q + E.T @ lam
 
-    # Gradiente della lagrangiana
-    grad = q + E.T @ lam  # (q - Eᵗλ)
+    term_over = ((Q_diag + mu) * u + grad_x) * u
+    term_mid  = -(grad_x**2) / (4 * (Q_diag + mu))
 
-    # Calcola termini per i diversi casi
-    term_over = ((Q_diag + mu) * u + grad) * u
-    term_mid = -(grad ** 2) / (4 * (Q_diag + mu))
-
-    # Maschere
     mask_over = x_star >= u
-    mask_mid = (x_star > 0) & (x_star < u)
+    mask_mid  = (x_star > 0) & (x_star < u)
 
-    # Aggiungi i contributi
     phi += term_over[mask_over].sum()
     phi += term_mid[mask_mid].sum()
 
     return phi
 
-'''
-@DeprecationWarning
-def computeLagrangian(Q, x_star, b, u, q, mu, E, lam_i, lam_j, lam, nodes_start=None, nodes_end=None):
-    L_mu = -np.dot(lam, b)
+def computeMu(u, epsilon):
+    """
+    Computes the smoothing parameter mu based on epsilon and vector u.
 
-    Q_diag = Q.diagonal()
+    Args:
+        u (ndarray): Upper bounds.
+        epsilon (float): Desired precision.
 
-    grad = q + E.T.dot(lam)
+    Returns:
+        float: Computed mu.
+    """
+    K = np.linalg.norm(u, 2) ** 2
+    return epsilon / (2 * K)
 
-    # pre‑compute both “over‑upper” and “interior” terms
-    term_over = ((Q_diag + mu) * u + grad) * u
-    term_mid  = -(grad**2) / (4 * (Q_diag + mu))
+def getLipschitzConstant(E, mu):
+    """
+    Computes the Lipschitz constant of the gradient of the smoothed dual function.
 
-    # build masks
-    mask_over = x_star > u
-    mask_mid  = (x_star >= 0) & (x_star <= u)
+    Args:
+        E (sparse matrix): Constraint matrix.
+        mu (float): Regularization parameter.
 
-    # sum up only the entries that apply
-    L_mu += term_over[mask_over].sum()
-    L_mu += term_mid[mask_mid].sum()
+    Returns:
+        float: Lipschitz constant.
+    """
+    sigma_max = svds(E, k=1, return_singular_vectors=False)[0]
+    return (sigma_max ** 2) / mu
 
-    return L_mu
-'''
+def findIndexesForLamiff(q, E):
+    """
+    Finds the start and end node indices for each arc (based on E's column structure).
 
-"""
-@DeprecationWarning
-# old version with iterations isntead of vectorization
-def computeLagrangian(Q, x_star, b, u, q, mu, lam_i, lam_j, lam, nodes_start=[], nodes_end=[]):
-    L_mu = -np.dot(lam, b)
-    
-    n = len(q)
-    for i in range(n):
-        if x_star[i] < 0:
-            continue
-        
-        elif x_star[i] > u[i]:
-            # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += ((Qij + mu) * u[i] + (q[i] - lam_i[i] + lam_j[i])) * u[i]
-            
-            L_mu += ((Q[i, i] + mu) * u[i] + (q[i] - lam_i[i] + lam_j[i])) * u[i]
-        
-            # L_mu += ((Q[i, i] + mu) * u[i] + (q[i] - lam[i])) * u[i]
-            
-            # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += ((Qij + mu) * u[i] + (q[i] - lam[i])) * u[i]
-            
-        else:
-            # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += -((q[i] - lam_i[i] + lam_j[i]) ** 2) / (4 * (Qij + mu))
-    
-            L_mu += -((q[i] - lam_i[i] + lam_j[i]) ** 2) / (4 * (Q[i,i] + mu))
+    Args:
+        q (ndarray): Cost vector (used to infer number of arcs).
+        E (sparse matrix): Incidence matrix.
 
-            # L_mu += -((q[i] - lam[i]) ** 2) / (4 * (Q[i,i] + mu))
+    Returns:
+        tuple: (nodes_start, nodes_end), arrays of start and end indices for each arc.
+    """
+    n_cols = len(q)
+    nodes_start = np.zeros(n_cols, dtype=int)
+    nodes_end = np.zeros(n_cols, dtype=int)
 
-            # Qij = Q[nodes_start[i], nodes_end[i]]
-            # L_mu += -((q[i] - lam[i]) ** 2) / (4 * (Qij + mu))
+    for i in range(n_cols):
+        col = E.getcol(i).toarray().flatten()
 
-    return L_mu
-"""
+        # Outgoing node
+        start_indices = np.where(col == 1)[0]
+        nodes_start[i] = start_indices[0]
+
+        # Incoming node
+        end_indices = np.where(col == -1)[0]
+        nodes_end[i] = end_indices[0]
+
+    return nodes_start, nodes_end
+
+def computeGradient(E, x_star, b):
+    """
+    Computes the gradient of the dual function with respect to lambda.
+
+    Args:
+        E (sparse matrix): Incidence matrix.
+        x_star (ndarray): Primal solution vector.
+        b (ndarray): RHS of equality constraints.
+
+    Returns:
+        ndarray: Gradient with respect to lambda.
+    """
+    grad_lambda = -b + E @ x_star
+    return grad_lambda
