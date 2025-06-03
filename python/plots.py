@@ -28,7 +28,7 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, lambda_opt, phi_val
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
 
     plt.xlabel('Iterations')
-    plt.ylabel("- phi_val - 277.91897889792915")
+    plt.ylabel(f"- phi_val - {lambda_opt}")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
