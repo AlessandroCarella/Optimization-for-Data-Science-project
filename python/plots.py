@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False):
     """
-    Plots data over iterations and saves it as a PNG image.
+    Plots data over iterations and, optionally, saves it as a PNG image (defaults to no).
 
     Args:
         data (list or ndarray): Data to plot.
@@ -12,6 +12,7 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
         plot_title (str): Plot title and filename.
         log (bool): Whether to use log scale.
         line_style (str): Style of the plot line.
+        savePlot (bool): Whether to save the plot to file.
     """
     x_values = np.arange(1, len(data) + 1)
     plt.figure()
@@ -38,6 +39,7 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_opt, phi_values, 
         phi_values (list): Observed phi values.
         stepsize (float): Gradient step size.
         plot_title (str): Title for the plot.
+        savePlot (bool): Whether to save the plot to file.
     """
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
@@ -67,6 +69,7 @@ def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_opt, phi_val
         x_opt (ndarray): Optimal solution.
         phi_values (list): Observed phi values.
         plot_title (str): Title for the plot.
+        savePlot (bool): Whether to save the plot to file.
     """
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
