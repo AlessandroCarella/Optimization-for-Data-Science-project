@@ -28,7 +28,7 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
         plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
     plt.show()
 
-def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu', savePlot=False):
+def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu', savePlot=False):
     """
     Plots actual vs theoretical convergence assuming constant mu.
 
@@ -43,14 +43,14 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_opt, phi_values, 
     """
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
-    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - x_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
+    theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - x_o_lam_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
     valore = -np.array(phi_values) + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
     plt.xlabel('Iterations')
-    plt.ylabel(f"- phi_val - {f_opt}")
+    plt.ylabel(f"{f_opt} - phi_val")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
@@ -58,7 +58,7 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_opt, phi_values, 
         plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
     plt.show()
 
-def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence with mu changes', savePlot=False):
+def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence with mu changes', savePlot=False):
     """
     Plots actual vs theoretical convergence under changing mu values.
 
@@ -74,14 +74,14 @@ def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_opt, phi_val
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
 
-    theoretical_convergence = 4 * np.linalg.norm(E.toarray()) * np.sqrt(0.5 * (np.linalg.norm(x_opt - (u / 2)) ** 2)) * (np.linalg.norm(u) ** 2) / (k_values + 1)
+    theoretical_convergence = 4 * np.linalg.norm(E.toarray()) * np.sqrt(0.5 * (np.linalg.norm(x_o_lam_opt - (u / 2)) ** 2)) * (np.linalg.norm(u) ** 2) / (k_values + 1)
     valore = -np.array(phi_values) + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
     plt.xlabel('Iterations')
-    plt.ylabel(f"- phi_val - {f_opt}")
+    plt.ylabel(f"{f_opt} - phi_val")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
