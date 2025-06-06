@@ -1,7 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from os import path
 
-def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False):
+def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False, plotFolder=None):
     """
     Plots data over iterations and, optionally, saves it as a PNG image (defaults to no).
 
@@ -25,10 +26,12 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
     plt.title(plot_title)
     plt.grid(True)
     if savePlot:
-        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
-    plt.show()
+        plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
+    # plt.show()
+    plt.close()
 
-def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu', savePlot=False):
+
+def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, phi_values, stepsize, plot_title='Theoretical convergence vs Actual convergence with constant mu', savePlot=False, plotFolder=None):
     """
     Plots actual vs theoretical convergence assuming constant mu.
 
@@ -44,21 +47,23 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, phi_va
     n, _ = E.shape
     k_values = np.arange(1, len(phi_values) + 1)
     theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - x_o_lam_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
-    valore = -np.array(phi_values) + f_opt
+    valore = np.abs(-np.array(phi_values) + f_opt)
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
     plt.xlabel('Iterations')
-    plt.ylabel(f"{f_opt} - phi_val")
+    plt.ylabel(f"Convergence value: |f_opt - phi_val|")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
     if savePlot:
-        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
-    plt.show()
+        plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
+    # plt.show()
+    plt.close()
 
-def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence with mu changes', savePlot=False):
+
+def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, phi_values, plot_title='Theoretical convergence vs Actual convergence', savePlot=False, plotFolder=None):
     """
     Plots actual vs theoretical convergence under changing mu values.
 
@@ -75,16 +80,19 @@ def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, p
     k_values = np.arange(1, len(phi_values) + 1)
 
     theoretical_convergence = 4 * np.linalg.norm(E.toarray()) * np.sqrt(0.5 * (np.linalg.norm(x_o_lam_opt - (u / 2)) ** 2)) * (np.linalg.norm(u) ** 2) / (k_values + 1)
+    # valore = np.abs(-np.array(phi_values) + f_opt)
     valore = -np.array(phi_values) + f_opt
 
     plt.figure()
     plt.semilogy(k_values, valore, '-o', label='Actual convergence')
     plt.semilogy(k_values, theoretical_convergence, '--r', label='Theoretical convergence')
     plt.xlabel('Iterations')
-    plt.ylabel(f"{f_opt} - phi_val")
+    plt.ylabel(f"Convergence value: |f_opt - phi_val|")
     plt.title('Theoretical convergence vs Actual convergence')
     plt.legend()
     plt.grid(True)
     if savePlot:
-        plt.savefig(f"{plot_title.replace(' ', '_').lower()}.png", dpi=300, bbox_inches='tight')
-    plt.show()
+        plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
+    # plt.show()
+    plt.close()
+
