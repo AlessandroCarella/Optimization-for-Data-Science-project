@@ -27,7 +27,8 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
     plt.grid(True)
     if savePlot:
         plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
-    # plt.show()
+    else:
+        plt.show()
     plt.close()
 
 
@@ -59,7 +60,8 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, phi_va
     plt.grid(True)
     if savePlot:
         plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
-    # plt.show()
+    else:
+        plt.show()
     plt.close()
 
 
@@ -93,6 +95,7 @@ def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, p
     plt.grid(True)
     if savePlot:
         plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
-    # plt.show()
+    else:
+        plt.show()
     plt.close()
 
