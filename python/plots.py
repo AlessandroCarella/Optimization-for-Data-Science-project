@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from os import path
 
-def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False, plotFolder=None):
+def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', savePlot=False, plotFolder=None, xlimVal=None):
     """
     Plots data over iterations and, optionally, saves it as a PNG image (defaults to no).
 
@@ -25,6 +25,9 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
     plt.ylabel(y_label)
     plt.title(plot_title)
     plt.grid(True)
+    if xlimVal != None:
+        plt.xlim(xlimVal)
+
     if savePlot:
         plt.savefig(path.join(plotFolder, f"{plot_title.replace(' ', '_').lower()}.png"), dpi=300, bbox_inches='tight')
     else:
