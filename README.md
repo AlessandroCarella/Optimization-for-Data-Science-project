@@ -12,9 +12,9 @@ This repository contains the implementation and analysis for **Project 41** of t
 
 The project addresses a **quadratic minimum-cost flow problem** on a directed graph, characterized by:
 
-- A **convex separable quadratic objective function**.
+- A **convex separable quadratic function**.
 - **Linear equality constraints** representing flow conservation.
-- **Box constraints** (lower and upper bounds) on the decision variables.
+- **Box constraints** (lower and upper bounds) on the decision variable.
 
 The problem formulation is as follows:
 

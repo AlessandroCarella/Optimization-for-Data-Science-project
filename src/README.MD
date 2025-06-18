@@ -2,9 +2,9 @@
 
 The codebase is organized into multiple Jupyter notebooks, each corresponding to a specific variant of the developed method:
 
-- **`fastGradientMethod.ipynb`**: Contains the initial implementation of the fast gradient method as described in the report.
-- **`fastGradientMethodWithOpt.ipynb`**: Implements a custom solver that uses the optimal value of the objective function dynamically approximate the parameter `μ`.
-- **`fastGradientMethodWithoutOpt.ipynb`**: Implements a variant that dynamically approximates `μ` at each iteration.
+- **`fastGradientMethod.ipynb`**: Contains the standard implementation of the fast gradient method.
+- **`fastGradientMethodWithOpt.ipynb`**: Uses the optimal value of the objective function to dynamically choose the parameter `μ` at each iteration.
+- **`fastGradientMethodWithoutOpt.ipynb`**: Implements a variant that dynamically chooses `μ` at each iteration, without using the optimal value.
 
 ## Supplementary Notebooks
 
@@ -24,7 +24,7 @@ Three utility scripts support the main notebooks:
 The `results` folder contains all output data from the experiments. Each result is stored as a `.pkl` file containing a dictionary data structure for easy inspection and further analysis. The files are organized into subfolders according to the method used and the instance name.
 
 - The root of the `results` directory contains the outputs produced by `solver.ipynb`, which include results from the `SCS` solver.
-- The subdirectories `fastGradientClassic`, `fastGradientWithOpt`, and `fastGradientWithoutOpt` correspond to the three variants of the fast gradient method. Each of these subdirectories contains:
+- The subdirectories `fastGradientClassic`, `fastGradientWithOpt`, and `fastGradientWithoutOpt` correspond to the classic and two variants of the fast gradient method. Each of these subdirectories contains:
   - A folder for each problem instance, named accordingly.
   - Inside each instance folder:
     - A `.pkl` file containing the results.
