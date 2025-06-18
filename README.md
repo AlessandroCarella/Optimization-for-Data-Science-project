@@ -39,4 +39,6 @@ Where:
    pip install -r requirements.txt
 ````
 
-3. Run any of the Fast Gradient notebooks to test optimization performance.
+3. Run the main.py script first (suggested to run only the test run, since the computation takes a long time on the bigger matrices).
+
+4. Run the plots.py script to recreate the plots present in the report.
