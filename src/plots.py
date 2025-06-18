@@ -12,14 +12,17 @@ def plot_values(data, x_label, y_label, plot_title, log=False, line_style='-o', 
     Plots data over iterations and, optionally, saves it as a PNG image (defaults to no).
 
     Args:
-        data (list or ndarray): Data to plot.
-        x_label (str): X-axis label.
-        y_label (str): Y-axis label.
-        plot_title (str): Plot title and filename.
-        log (bool): Whether to use log scale.
-        line_style (str): Style of the plot line.
-        savePlot (bool): Whether to save the plot to file.
+        data (list or ndarray):         Data to plot.
+        x_label (str):                  X-axis label.
+        y_label (str):                  Y-axis label.
+        plot_title (str):               Plot title and filename.
+        log (bool):                     Whether to use log scale.
+        line_style (str):               Style of the plot line.
+        savePlot (bool):                Whether to save the plot to file.
+        plotFolder (str):               Path to the folder where the plot will be saved.
+        xlimVal (tuple, optional):      Limits for the x-axis. If None, no limits are set.
     """
+
     x_values = np.arange(1, len(data) + 1)
     plt.figure()
     if log:
@@ -44,14 +47,16 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, functi
     Plots actual vs theoretical convergence assuming constant mu.
 
     Args:
-        E (sparse matrix): Incidence matrix.
-        f_opt (float): Optimal function value.
-        x_opt (ndarray): Optimal solution.
-        phi_values (list): Observed phi values.
-        stepsize (float): Gradient step size.
-        plot_title (str): Title for the plot.
-        savePlot (bool): Whether to save the plot to file.
+        E (array_like or scipy.sparse matrix):              Incidence matrix.
+        f_opt (float):                                      Optimal function value.
+        x_o_lam_opt (ndarray):                              Optimal solution found by the method or the solver.
+        function_values (list):                             Observed phi values.
+        stepsize (float):                                   Gradient step size.
+        plot_title (str):                                   Title for the plot.
+        savePlot (bool):                                    Whether to save the plot to file.
+        plotFolder (str):                                   Path to the folder where the plot will be saved.
     """
+    
     n, _ = E.shape
     k_values = np.arange(1, len(function_values) + 1)
     theoretical_convergence = (2 * np.linalg.norm(np.zeros(n) - x_o_lam_opt) ** 2) / (stepsize * ((k_values + 1) ** 2))
@@ -73,17 +78,20 @@ def plot_theoretical_and_real_convergence_mu_fixed(E, f_opt, x_o_lam_opt, functi
 
 def plot_theoretical_and_real_convergence_mu_changes(E, u, f_opt, x_o_lam_opt, function_values, plot_title='Theoretical convergence vs Actual convergence', savePlot=False, plotFolder=None):
     """
-    Plots actual vs theoretical convergence under changing mu values.
+    Plots actual vs theoretical convergence assuming constant mu.
 
     Args:
-        E (sparse matrix): Incidence matrix.
-        u (ndarray): Upper bounds.
-        f_opt (float): Optimal objective value.
-        x_opt (ndarray): Optimal solution.
-        phi_values (list): Observed phi values.
-        plot_title (str): Title for the plot.
-        savePlot (bool): Whether to save the plot to file.
+        E (array_like or scipy.sparse matrix):              Incidence matrix.
+        u (ndarray):                                        Upper bounds.
+        f_opt (float):                                      Optimal function value.
+        x_o_lam_opt (ndarray):                              Optimal solution found by the method or the solver.
+        function_values (list):                             Observed phi values.
+        stepsize (float):                                   Gradient step size.
+        plot_title (str):                                   Title for the plot.
+        savePlot (bool):                                    Whether to save the plot to file.
+        plotFolder (str):                                   Path to the folder where the plot will be saved.
     """
+    
     n, _ = E.shape
     k_values = np.arange(1, len(function_values) + 1)
 

@@ -10,21 +10,22 @@ def fastGradientMethod(E, q, u, b, Q, max_iter, epsilon):
 
     Args:
         E (array_like or scipy.sparse matrix):  Constraint matrix of shape (n, m).
-        q (array_like):                          Linear cost vector of length m.
-        u (array_like):                          Upper bound vector for primal variables, length m.
-        b (array_like):                          Right-hand side vector for equality constraints, length n.
+        q (array_like):                         Linear cost vector of length m.
+        u (array_like):                         Upper bound vector for primal variables, length m.
+        b (array_like):                         Right-hand side vector for equality constraints, length n.
         Q (array_like or scipy.sparse matrix):  Quadratic cost matrix of shape (m, m).
         max_iter (int):                         Maximum number of iterations.
         epsilon (float):                        Termination tolerance on gradient norm.
 
     Returns:
-        converged (bool):           True if convergence criterion met before max_iter.
-        lam (numpy.ndarray):        Final dual variable lambda of length m.
-        grad_norms (list of float): Norm of the dual gradient at each iteration.
-        f_obbs (list of float):     Primal objective estimates at each iteration.
-        phi_values (list of float):  Dual objective values at each iteration.
-        x_stars (list of float):     Norms of the corresponding primal solutions at each iteration.
-        k (int):                    Index of the last iteration performed.
+        converged (bool):             True if convergence criterion met before max_iter.
+        lam (numpy.ndarray):          Final dual variable lambda of length m.
+        grad_norms (list of float):   Norm of the dual gradient at each iteration.
+        f_obbs (list of float):       Primal objective estimates at each iteration.
+        phi_values (list of float):   Dual objective values at each iteration.
+        x_stars (list):               List of optimal solution candidates found.
+        k (int):                      Index of the last iteration performed.
+        
     """
     
     # 0) Find stepsize
@@ -99,25 +100,25 @@ def fastGradientMethodWithOpt(E, q, u, b, Q, max_iter, epsilon, f_opt):
     Fast gradient method that dynamically updates smoothing parameter mu using a known optimal objective.
 
     Args:
-        E (array_like or scipy.sparse matrix):  Constraint matrix of shape (n, m).
+        E (array_like or scipy.sparse matrix):   Constraint matrix of shape (n, m).
         q (array_like):                          Linear cost vector of length m.
         u (array_like):                          Upper bound vector for primal variables, length m.
         b (array_like):                          Right-hand side vector for equality constraints, length n.
-        Q (array_like or scipy.sparse matrix):  Quadratic cost matrix of shape (m, m).
-        max_iter (int):                         Maximum number of iterations.
-        epsilon (float):                       Tolerance on gradient norm for convergence.
-        f_opt (float):                         Known optimal value of the primal objective.
+        Q (array_like or scipy.sparse matrix):   Quadratic cost matrix of shape (m, m).
+        max_iter (int):                          Maximum number of iterations.
+        epsilon (float):                         Tolerance on gradient norm for convergence.
+        f_opt (float):                           Known optimal value of the primal objective.
 
     Returns:
-        converged (bool):           True if converged before max_iter.
-        lam (numpy.ndarray):        Final dual variable lambda.
-        grad_norms (list of float): Norms of the dual gradient.
-        f_obbs (list of float):     Primal objective estimates.
-        phi_values (list of float): Dual objective values.
-        x_stars (list of float):    Norms of primal solutions.
-        step_sizes (list of float): Step sizes used each iteration.
-        mu_values (list of float):  Smoothing parameters mu used each iteration.
-        k (int):                    Last iteration index.
+        converged (bool):            True if converged before max_iter.
+        lam (numpy.ndarray):         Final dual variable lambda.
+        grad_norms (list of float):  Norms of the dual gradient.
+        f_obbs (list of float):      Primal objective estimates.
+        phi_values (list of float):  Dual objective values.
+        x_stars (list):              List of optimal solution candidates found.
+        step_sizes (list of float):  Step sizes used each iteration.
+        mu_values (list of float):   Smoothing parameters mu used each iteration.
+        k (int):                     Last iteration index.
     """
 
     # Trackers initialization
@@ -206,23 +207,23 @@ def fastGradientMethodWithoutOpt(E, q, u, b, Q, max_iter, epsilon):
     Fast gradient method that adapts smoothing parameter mu from theoretical bound without f_opt.
 
     Args:
-        E (array_like or scipy.sparse matrix):  Constraint matrix of shape (n, m).
+        E (array_like or scipy.sparse matrix):   Constraint matrix of shape (n, m).
         q (array_like):                          Linear cost vector of length m.
         u (array_like):                          Upper bound vector for primal variables, length m.
         b (array_like):                          Right-hand side vector for equality constraints, length n.
-        Q (array_like or scipy.sparse matrix):  Quadratic cost matrix of shape (m, m).
-        max_iter (int):                         Maximum number of iterations.
-        epsilon (float):                       Tolerance on gradient norm for convergence.
+        Q (array_like or scipy.sparse matrix):   Quadratic cost matrix of shape (m, m).
+        max_iter (int):                          Maximum number of iterations.
+        epsilon (float):                         Tolerance on gradient norm for convergence.
 
     Returns:
-        converged (bool):           True if converged before max_iter.
-        lam (numpy.ndarray):        Final dual variable lambda.
-        grad_norms (list of float): Norms of dual gradients.
-        f_obbs (list of float):     Primal objective estimates.
-        phi_values (list of float): Dual objective values.
-        x_stars (list of float):    Norms of primal solutions.
-        step_sizes (list of float): Step sizes per iteration.
-        k (int):                    Last iteration index.
+        converged (bool):             True if converged before max_iter.
+        lam (numpy.ndarray):          Final dual variable lambda.
+        grad_norms (list of float):   Norms of dual gradients.
+        f_obbs (list of float):       Primal objective estimates.
+        phi_values (list of float):   Dual objective values.
+        x_stars (list):               List of optimal solution candidates found.
+        step_sizes (list of float):   Step sizes per iteration.
+        k (int):                      Last iteration index.
     """
         
     # 0) Find theoretical mu

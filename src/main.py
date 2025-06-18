@@ -23,7 +23,27 @@ probelm_paths = [
     "instances generation\\rmfgen\\dmx\\4-16-500.dmx",
 ]
 
+# Function to save the results of the fast gradient methods
 def saveDataFG (methodName, problemMdxFilePath, converged, lam_final, grad_norms, f_obbs, x_stars, phi_values, numIter):
+    """
+    Parameters:
+        methodName (str):                    Name of the optimization method used.
+        problemMdxFilePath (str):            Path to the problem definition file (.mdx).
+        converged (bool):                    True if converged before max_iter.
+        lam_final (numpy.ndarray):           Final dual variable lambda.
+        grad_norms (list of float):          Norms of the dual gradient.
+        f_obbs (list):                       Primal objective estimates.
+        x_stars (list):                      List of optimal solution candidates found.
+        phi_values (list of float):          Dual objective values.
+        numIter (int):                       Total number of iterations performed.
+
+    Results:
+        - Creates the result directory if it doesn't exist.
+        - Serializes and saves the data as a pickle file named
+        "<problem_name> saveData.pkl" in the appropriate "results" subfolder.
+
+    """
+
     resultFolder = path.join("results", methodName, path.basename(problemMdxFilePath))
     if not path.exists (resultFolder): 
         os.makedirs(resultFolder, exist_ok=True)
@@ -41,7 +61,21 @@ def saveDataFG (methodName, problemMdxFilePath, converged, lam_final, grad_norms
     with open(path.join(resultFolder, f'{path.basename(problemMdxFilePath)} saveData.pkl'), 'wb') as f:
         pickle.dump(saveData, f)
 
+# Save the solver results
 def saveDataSolver (problemMdxFilePath, solverResult, solverX):
+    """
+    Parameters:
+        problemMdxFilePath (str):            Path to the problem definition file (.mdx).
+        solverResult (cvxpy.Problem):        Result object returned by the solver,
+                                                containing the optimal value.
+        solverX (numpy.ndarray):             Optimal solution returned by the solver.
+
+    Results:
+        - Creates the result directory if it doesn't exist.
+        - Serializes and saves the data as a pickle file named
+            "<problem_name> solver results.pkl" in the "results" folder.
+    """
+    
     resultFolder = path.join("results")
     if not path.exists (resultFolder): 
         os.makedirs(resultFolder, exist_ok=True)
@@ -53,6 +87,7 @@ def saveDataSolver (problemMdxFilePath, solverResult, solverX):
             "num_iters": solverResult.solver_stats.num_iters
             }, f)
 
+# Main function to run the solvers and fast gradient methods on the problem instances
 if __name__ == "__main__":
     for problemMdxFilePath in probelm_paths:
         print('Loading data from:');
