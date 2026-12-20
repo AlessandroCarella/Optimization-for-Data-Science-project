@@ -73,3 +73,7 @@ __pycache__
 python/.idea/workspace.xml
 python/.idea/workspace.xml
 *.xml
+.DS_Store
+.vscode/
+.claude/
+instances generation/rmfgen/src/genrmf
